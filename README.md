@@ -22,6 +22,11 @@ dimensions so that loading images does not move the reader's place.
 Only `build/site` belongs on GitHub Pages. The build uses Node's standard library.
 Browsers receive static HTML, CSS, SVG and a small optional script.
 
+The [Pages workflow](.github/workflows/pages.yml) validates and packages the guide
+on pull requests to `main`. After merge, the push to `main` rebuilds the site and
+deploys that run's artifact to https://hvtk-lab.github.io/game-companion/.
+Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
+
 ## Interactive dashboard
 
 The Compose Multiplatform desktop/web app uses the local AI server.
