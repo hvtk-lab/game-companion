@@ -14,4 +14,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "game-companion"
-includeBuild("../hero-ai-contract")
+include(":guide")
+if (file("../hero-ai-contract").isDirectory) {
+    includeBuild("../hero-ai-contract")
+}

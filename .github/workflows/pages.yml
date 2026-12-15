@@ -18,17 +18,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-java@v5
         with:
-          node-version: 24
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Validate content and generate static pages
-        run: node site/build.mjs
+        run: ./gradlew :guide:generateSite
 
       - name: Check published entry points
         run: |
-          test -s build/site/index.html
-          cd build/site/guide/heroes-have-souls
+          test -s guide/build/site/index.html
+          cd guide/build/site/guide/heroes-have-souls
           test -s index.html
           for lang in en zh-Hans zh-Hant ja ko vi; do
             grep -Fq "<html lang=\"$lang\">" "$lang/index.html"
@@ -37,7 +40,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: build/site
+          path: guide/build/site
 
   deploy:
     name: Deploy to GitHub Pages

@@ -1,0 +1,206 @@
+{
+  "version": "v1.1.0",
+  "features": {
+    "compatibility": {
+      "api": "POST /api/v1/events/batch · day_tick",
+      "urls": [
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/compatibility/CompatibilityCalculator.kt",
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/model/Relationship.kt"
+      ]
+    },
+    "rivals": {
+      "api": "POST /api/v1/events/batch · player_decision",
+      "urls": [
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalEvaluator.kt",
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/rivalry/LoveRivalDecisionHandler.kt"
+      ]
+    },
+    "start": {
+      "api": "GET /ready → POST /api/v1/session/sync",
+      "urls": [
+        "game-bridge/blob/{version}/src/Hvtk.Bridge.Core/Sync/BridgeConnection.cs"
+      ]
+    },
+    "visits": {
+      "api": "POST /api/v1/events/batch · day_tick",
+      "urls": [
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/interaction/DailySocialProcessor.kt",
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/interaction/SocialInteractionResolver.kt"
+      ]
+    },
+    "friendship": {
+      "api": "POST /api/v1/events/batch · day_tick",
+      "urls": [
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/decay/MonthlyDecayProcessor.kt"
+      ]
+    },
+    "battle": {
+      "api": "POST /api/v1/events/batch · battle_ended",
+      "urls": [
+        "game-bridge/blob/{version}/src/Hvtk.Bridge.Plugin/Capture/BattleEventCapturer.cs",
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/battle/BattleBondProcessor.kt"
+      ]
+    },
+    "proposals": {
+      "api": "POST /api/v1/events/batch · player_decision",
+      "urls": [
+        "hero-ai-server/blob/{version}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/MonthlyMajorEventsProcessor.kt",
+        "game-bridge/blob/{version}/src/Hvtk.Bridge.Plugin/Lifecycle/SocialSession.cs"
+      ]
+    },
+    "journal": {
+      "api": "GET / POST /api/v1/social/journal",
+      "urls": [
+        "game-bridge/blob/{version}/src/Hvtk.Bridge.Plugin/Lifecycle/SocialSession.cs"
+      ]
+    },
+    "settings": {
+      "api": "PUT /api/v1/social/settings",
+      "urls": [
+        "game-bridge/blob/{version}/src/Hvtk.Bridge.Plugin/Lifecycle/SimulationSettingsBinder.cs"
+      ]
+    },
+    "help": {
+      "api": "GET /ready → GET /api/v1/status",
+      "urls": [
+        "game-bridge/blob/{version}/src/Hvtk.Bridge.Core/Sync/BridgeHttpClient.cs"
+      ]
+    }
+  },
+  "matrices": {
+    "settings": [
+      [
+        "InteractionsPerHeroPerYear",
+        "15",
+        "6–30"
+      ],
+      [
+        "SocialIntervalDays",
+        "7",
+        "3–30"
+      ],
+      [
+        "ConflictLevel",
+        "2",
+        "1–3"
+      ],
+      [
+        "MaxSwornSiblings",
+        "3",
+        "1–10"
+      ],
+      [
+        "MaxRomanceAgeGap",
+        "15",
+        "5–50"
+      ],
+      [
+        "AnnualDecayRatePercent",
+        "5%",
+        "0–20%"
+      ]
+    ],
+    "presets": [
+      [
+        "20 / 7 / 2"
+      ],
+      [
+        "15 / 7 / 1"
+      ],
+      [
+        "20 / 7 / 3"
+      ]
+    ],
+    "thresholds": [
+      [
+        "600",
+        "14"
+      ],
+      [
+        "1000",
+        "20"
+      ],
+      [
+        "1000",
+        "16"
+      ]
+    ],
+    "battle": [
+      [
+        "+4–8",
+        "+1–3"
+      ],
+      [
+        "+2–5",
+        "0"
+      ],
+      [
+        "+1–4",
+        "+1–2"
+      ],
+      [
+        "+1–3",
+        "0"
+      ],
+      [
+        "+3",
+        "+1"
+      ]
+    ],
+    "base": [
+      [
+        "+18 / +12 / +6"
+      ],
+      [
+        "+10"
+      ],
+      [
+        "+6 × 1–3"
+      ],
+      [
+        "−12"
+      ],
+      [
+        "−10"
+      ],
+      [
+        "−10"
+      ],
+      [
+        "−4"
+      ]
+    ],
+    "risk": [
+      [
+        "−3"
+      ],
+      [
+        "−1 / 250"
+      ],
+      [
+        "+15"
+      ],
+      [
+        "+4 / −2"
+      ]
+    ]
+  },
+  "riskBase": [
+    [
+      "C ≥ 25",
+      "5%"
+    ],
+    [
+      "10 ≤ C ≤ 24",
+      "8%"
+    ],
+    [
+      "−4 ≤ C ≤ 9",
+      "12%"
+    ],
+    [
+      "C ≤ −5",
+      "16% + 2 × (−5 − C)%"
+    ]
+  ]
+}
