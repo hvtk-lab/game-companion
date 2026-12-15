@@ -8,6 +8,10 @@
     "emptyState": "Không tìm thấy. Thử từ khác nhé.",
     "tryItLabel": "Thử ngay",
     "sourceLabel": "Xem mã nguồn",
+    "theme": "Giao diện",
+    "system": "Theo hệ thống",
+    "light": "Sáng",
+    "dark": "Tối",
     "close": "Đóng ảnh"
   },
   "groups": [

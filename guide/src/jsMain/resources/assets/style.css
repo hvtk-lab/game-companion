@@ -7,15 +7,13 @@
   --badge:#88301d;--badge-bg:#fae7d4;--lead:#823720;--marker:#a5622c;
   --tip:#874524;--tip-bg:#f6efdf;
 }
-@media (prefers-color-scheme: dark){
-  :root{
+:root[data-theme="dark"]{
     color-scheme:dark;
     --page:#0b191b;--surface:#132729;--menu:#1a3032;--selected:#303d37;
     --ink:#f4efdf;--muted:#b4c9c5;--line:#385354;--table-head:#203c3c;
     --rust:#ffb18e;--category:#d9c7a3;--number:#efbd79;
     --badge:#ffd3a7;--badge-bg:#51362a;--lead:#ffca9f;--marker:#efb16f;
     --tip:#f8d394;--tip-bg:#2a332e;
-  }
 }
 input[type=search]::placeholder{color:var(--muted);opacity:1}
 body{margin:0;background:var(--page);color:var(--ink);font:17px/1.65 system-ui,sans-serif}
@@ -27,7 +25,7 @@ nav i{background:#b5452b;border:2px solid #e08a66;outline:1px solid #b5452b;font
 summary,button,label,input[type=checkbox]{cursor:pointer}
 summary{list-style:none}
 summary::-webkit-details-marker{display:none}
-nav details{position:relative}
+nav details{position:relative;margin-left:auto}
 nav div{position:absolute;right:0;top:2.4em;z-index:2;background:var(--menu);color:var(--ink);padding:8px;box-shadow:0 8px 25px #001d2455;width:170px}
 nav a{display:block;padding:7px 14px}
 nav a:hover,[aria-current]{background:var(--selected);color:var(--rust)}
@@ -106,4 +104,19 @@ body{font-size:16px}
 h2{font-size:22px}
 td,th{font-size:13px;padding:6px}
 footer{gap:12px}
+}
+.themes{display:flex;padding:3px;gap:2px;border:1px solid #fff8df55;border-radius:24px;background:#081f23aa}
+.themes button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;color:#fff8df;background:transparent}
+.themes button:hover{background:#ffffff26}
+.themes button[aria-pressed=true]{color:#103336;background:var(--gold)}
+.themes button:focus-visible{outline:2px solid white;outline-offset:2px}
+.themes button::before{content:"";width:20px;height:20px;background:currentColor;mask:var(--icon) center/contain no-repeat}
+#theme-system{--icon:url(system.svg)}
+#theme-light{--icon:url(light.svg)}
+#theme-dark{--icon:url(dark.svg)}
+@media(max-width:520px){
+  nav b span{display:none}
+  nav div{right:auto;left:-24px}
+  nav summary{white-space:nowrap}
+  nav{flex-wrap:wrap}
 }

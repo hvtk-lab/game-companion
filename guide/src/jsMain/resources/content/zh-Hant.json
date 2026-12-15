@@ -8,6 +8,10 @@
     "emptyState": "找不到結果，請換個關鍵字。",
     "tryItLabel": "試試看",
     "sourceLabel": "檢視原始碼",
+    "theme": "外觀",
+    "system": "跟隨系統",
+    "light": "淺色",
+    "dark": "深色",
     "close": "關閉圖片"
   },
   "groups": [
