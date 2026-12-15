@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "hero-ai-dashboard"
+rootProject.name = "game-companion"
 includeBuild("../hero-ai-contract")
