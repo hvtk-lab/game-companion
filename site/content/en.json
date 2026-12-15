@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "title": "Player guide",
+    "intro": "Two weeks on the road. Who became friends while you were away?",
+    "searchPlaceholder": "Search this guide",
+    "devToggle": "Technical details",
+    "tocTitle": "Contents",
+    "emptyState": "No matches. Try another word.",
+    "tryItLabel": "Try it",
+    "sourceLabel": "View source",
+    "close": "Close image"
+  },
+  "groups": [
+    {
+      "id": "start",
+      "label": "Getting started"
+    },
+    {
+      "id": "mechanics",
+      "label": "How relationships work"
+    },
+    {
+      "id": "milestones",
+      "label": "Milestones & rivals"
+    },
+    {
+      "id": "tuning",
+      "label": "Tuning & help"
+    }
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "group": "start",
+      "title": "Install & connect",
+      "question": "How do I start?",
+      "tldr": "Enable both mods, restart and open Alt+U in a campaign.",
+      "bullets": [
+        "Follow the TKUIKit installation guide to set up the loader.",
+        "Subscribe to Heroes Have Souls on Steam, enable both mods, then restart the game.",
+        "Load a campaign and press Alt+U. You can close the panel while officers keep meeting."
+      ],
+      "tryIt": "Look up a familiar officer, then refresh the Journal to check the connection."
+    },
+    {
+      "id": "journal",
+      "group": "start",
+      "title": "Lookup & Journal",
+      "question": "How do I follow a family or faction?",
+      "tldr": "Alt+U shows live scores with your character.",
+      "bullets": [
+        "The Journal records past events.",
+        "Choose a family or faction, advance time and refresh.",
+        "Change the panel language independently of the game."
+      ],
+      "tryIt": "With Vietnamese names, type Lo Tuc to find Lỗ Túc. Pause before comparing the four scores with the character screen."
+    },
+    {
+      "id": "visits",
+      "group": "mechanics",
+      "title": "Visits & conflict",
+      "question": "Who meets while I travel?",
+      "tldr": "A visit can strengthen a friendship or end in an argument.",
+      "bullets": [
+        "Officers need to be in the same province.",
+        "Each officer can visit once per round.",
+        "The default interval is seven days.",
+        "Long trips catch up at most eight rounds using the roster and locations at your destination.",
+        "Same city multiplies selection weight by 1.5, same faction by 1.35. These affect who meets, not the outcome.",
+        "Harmony gives 15–35 favor plus compatibility divided by 4 (truncate, then limit to −10…+15). Lovers multiply by 1.35 and round. Minimum gain is 6. Social compatibility rises by 1 only if total compatibility is nonnegative.",
+        "Conflict costs up to 15 favor (floor 0) and 2 social compatibility. A roll of 20 with compatibility 20 gives +25 on a friendly visit between non-lovers.",
+        "Add the modifiers to the base, multiply by ConflictLevel, round and limit to 5–50%. Each full 250 points reduces risk by one point for friends and lovers."
+      ],
+      "tryIt": "Travel from day 100 just after a round to day 117. Look for entries on days 107 and 114. The next round is due on day 121.",
+      "table": {
+        "key": "risk",
+        "head": [
+          "Compatibility (C)",
+          "Argument risk"
+        ],
+        "labels": [
+          "Family, sworn or married",
+          "Friends, close friends or lovers",
+          "Rivals",
+          "Hot-tempered / calm per officer"
+        ],
+        "example": "At compatibility 10, two friends with 500 points and no trait modifiers have a base risk of 8%. Subtract 2 points. Conflict levels 1, 2 and 3 give 5%, 6% and 9% after applying the minimum."
+      },
+      "figure": {
+        "src": "images/02-journal-conflict.png",
+        "alt": "Yuan Shao and Ju Shou disagree during a visit (−15).",
+        "caption": "Yuan Shao and Ju Shou disagree during a visit (−15). The Journal shows the actual favor lost. With 8 favor, the same argument would show −8."
+      }
+    },
+    {
+      "id": "compatibility",
+      "group": "mechanics",
+      "title": "Compatibility",
+      "question": "What makes two officers compatible?",
+      "tldr": "Compatibility changes how visits go and whether a pair can reach a milestone. It is separate from relationship points.",
+      "bullets": [
+        "Add the base score (−100 to +100), social history (−10 to +6) and shared battles (0 to +18).",
+        "Within one tier, use the first matching specialty bonus. A gap of two tiers costs 6 points, a wider gap costs 14 instead."
+      ],
+      "tryIt": "Two officers serving the same lord with one shared hobby start with +16 before other factors. One victory brings that to +19.",
+      "table": {
+        "key": "base",
+        "head": [
+          "Compatibility",
+          "Δ"
+        ],
+        "labels": [
+          "Complementary / same track / same branch",
+          "Same faction",
+          "Shared hobby",
+          "Wine lover vs. abstainer",
+          "Two proud officers",
+          "Jealous of a higher tier",
+          "Indifference"
+        ]
+      }
+    },
+    {
+      "id": "battle",
+      "group": "mechanics",
+      "title": "Battlefield bonds",
+      "question": "Do battles bring officers closer?",
+      "tldr": "Yes, even on the losing side.",
+      "bullets": [
+        "Victory gives a larger boost.",
+        "Tactical battles, auto-resolved battles and AI battles on the world map all count.",
+        "Each side needs at least two eligible participants to form a pair.",
+        "Only officers on the same side gain bonds together."
+      ],
+      "tryIt": "Note a companion’s scores before a battle. Compare the scores and the Journal after it ends.",
+      "badge": "v1.1.0",
+      "table": {
+        "key": "battle",
+        "head": [
+          "Points",
+          "Victory",
+          "Defeat"
+        ],
+        "labels": [
+          "Favor",
+          "Respect",
+          "Gratitude",
+          "Approval",
+          "Battle compatibility"
+        ]
+      },
+      "figure": {
+        "src": "images/03-journal-battle.png",
+        "alt": "Twelve officers won together at Shangdang.",
+        "caption": "Twelve officers won together at Shangdang. An auto-resolved world-map victory in the Journal. Twelve eligible allies produce 66 distinct pairs."
+      }
+    },
+    {
+      "id": "friendship",
+      "group": "mechanics",
+      "title": "Friendship & decay",
+      "question": "Can close friends drift apart?",
+      "tldr": "Ordinary friendships reach acquaintance at 100 points, friend at 300 and close friend at 600.",
+      "bullets": [
+        "Arguments can cost points.",
+        "After more than 372 days apart, monthly checks may reduce positive scores.",
+        "Spouses, sworn siblings, parents, children and siblings are exempt."
+      ],
+      "tryIt": "Follow a pair just above 600 points. Check their last visit before blaming time apart."
+    },
+    {
+      "id": "proposals",
+      "group": "milestones",
+      "title": "Proposals",
+      "question": "When can officers confess, marry or swear an oath?",
+      "tldr": "Each month both officers must be present and eligible.",
+      "bullets": [
+        "Close relatives, existing oaths or marriages between the two, and cooldowns can block proposals.",
+        "Romance is checked first.",
+        "It requires opposite genders, ages 18+ when known, and by default an age gap of at most 15 years when known.",
+        "Existing partners matter.",
+        "Marriage can happen without a confession.",
+        "Oaths require age 16+ when known and NPCs have three slots by default."
+      ],
+      "tryIt": "Compare the minimum effective points and compatibility below. Passing both checks still leaves a chance of no proposal. You decide how to answer.",
+      "table": {
+        "key": "thresholds",
+        "head": [
+          "Proposals",
+          "Points",
+          "Compatibility"
+        ],
+        "labels": [
+          "Confession",
+          "Marriage",
+          "Sworn siblings"
+        ]
+      }
+    },
+    {
+      "id": "rivals",
+      "group": "milestones",
+      "title": "Love rivals",
+      "question": "Can a rival pursue someone I like?",
+      "tldr": "Yes. During a monthly NPC romance check, a prompt can appear before the success roll.",
+      "bullets": [
+        "The player and the person of interest must have known, opposite genders. Close Friend or Lover qualifies, as does a total of at least 600 in the game or mod. Below 600 with neither bond, a proposal can pass without a prompt.",
+        "Trust their heart compares points and compatibility.",
+        "Challenge simulates a single contest.",
+        "Bless lets the couple proceed.",
+        "Planned, not in v1.1.0: mark a crush and contest a successful proposal in a best-of-three duel, debate and army battle."
+      ],
+      "tryIt": "Check the relationship and points with the person being pursued, not just with the rival."
+    },
+    {
+      "id": "settings",
+      "group": "tuning",
+      "title": "F10 settings",
+      "question": "How do I change the pace?",
+      "tldr": "Open F10 → Heroes Have Souls in TKManager.",
+      "bullets": [
+        "Settings apply to upcoming rounds across campaigns.",
+        "A shorter interval spreads the yearly target over more rounds.",
+        "Conflict levels 1, 2 and 3 mean fewer, normal and more arguments.",
+        "Set annual decay to zero to stop it."
+      ],
+      "tryIt": "Try 20 visits per year and conflict level 1 for a few rounds. Restore your settings afterward.",
+      "table": {
+        "key": "settings",
+        "head": [
+          "F10",
+          "Default",
+          "Range"
+        ]
+      },
+      "presets": {
+        "key": "presets",
+        "head": [
+          "Suggested presets",
+          "Visits per year / days / conflict level"
+        ],
+        "labels": [
+          "Lively",
+          "Peaceful",
+          "Drama"
+        ]
+      }
+    },
+    {
+      "id": "help",
+      "group": "tuning",
+      "title": "Troubleshooting",
+      "question": "Alt+U does nothing or the Journal is empty",
+      "tldr": "Clear the filters and refresh after one full round.",
+      "bullets": [
+        "Oaths and marriages are written to the game.",
+        "Lovers are tracked by the mod, so the character screen can still show friendship.",
+        "Officers on the march can appear in visits.",
+        "Check both mods and restart.",
+        "Reloading an earlier save may remove future events.",
+        "Close the game before updating or removing the mod.",
+        "Restart after disabling it."
+      ],
+      "tryIt": "Report the language, reproduction steps and relevant BepInEx/LogOutput.log lines on Steam. Remove personal data first."
+    }
+  ]
+}

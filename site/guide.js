@@ -1,44 +1,88 @@
-const topics = [...document.querySelectorAll('main details')]
+const articles = [...document.querySelectorAll('article')]
+const links = [...document.querySelectorAll('aside a')]
 const search = document.querySelector('[type=search]')
-const button = document.querySelector('button')
 const dev = document.querySelector('#dev')
+const toc = document.querySelector('aside details')
+const mobile = matchMedia('(max-width:860px)')
 const fold = text => text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d')
-search.hidden = button.hidden = false
+search.hidden = false
 try {
   localStorage.setItem('guide.lang',document.documentElement.lang)
   dev.checked = localStorage.getItem('guide.dev') === 'true'
 } catch {}
-dev.onchange = () => { try { localStorage.setItem('guide.dev',dev.checked) } catch {} }
-function update() {
-  const visible = topics.filter(t=>!t.hidden)
-  document.querySelector('#empty').hidden = visible.length>0
-  button.hidden = !visible.length
-  button.textContent = visible.every(t=>t.open)?button.dataset.close:button.dataset.open
+function showTech() {
+  for(const d of document.querySelectorAll('.tech')) d.open=dev.checked
 }
-function filter() {
-  const query = fold(search.value.trim())
-  for(const t of topics) t.hidden = !fold(t.textContent).includes(query)
-  update()
+showTech()
+dev.onchange = () => {
+  showTech()
+  try { localStorage.setItem('guide.dev',dev.checked) } catch {}
 }
-search.oninput = filter
-button.onclick = () => {
-  const open = button.textContent===button.dataset.open
-  for(const t of topics) if(!t.hidden) t.open=open
+
+function highlight(){
+  const visible=articles.filter(a=>!a.hidden)
+  const last=innerHeight+scrollY>=document.documentElement.scrollHeight-2
+  const current=last?visible.at(-1):visible.filter(a=>a.getBoundingClientRect().top<=innerHeight*.28).at(-1)??visible[0]
+  for(const link of links){
+    if(link.hash==='#'+current?.id) link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
+  }
 }
-for(const t of topics) t.ontoggle=update
-function jump() {
-  const topic = topics.find(t=>'#'+t.id===location.hash)
-  if(topic){
+function filter(){
+  const query=fold(search.value.trim())
+  articles.forEach((a,i)=>{
+    a.hidden=links[i].hidden=!fold(a.textContent+' '+links[i].textContent).includes(query)
+  })
+  for(const group of toc.querySelectorAll('div')) group.hidden=!group.querySelector('a:not([hidden])')
+  document.querySelector('#empty').hidden=articles.some(a=>!a.hidden)
+  highlight()
+}
+search.oninput=filter
+function resize(){
+  toc.open=!mobile.matches
+  highlight()
+}
+resize()
+mobile.addEventListener('change',resize)
+toc.addEventListener('click',event=>{
+  if(mobile.matches && event.target.closest('a')) toc.open=false
+})
+function jump(){
+  const hash=location.hash==='#limits'?'#help':location.hash
+  const target=articles.find(a=>'#'+a.id===hash)
+  if(target){
     search.value=''
     filter()
-    topic.open=true
-    topic.scrollIntoView()
+    target.scrollIntoView()
   }
-  for(const a of document.querySelectorAll('nav a')) a.hash=location.hash
+  for(const a of document.querySelectorAll('nav a')) a.hash=hash
 }
 window.addEventListener('hashchange',jump)
-document.addEventListener('click',e=>{
-  const menu=document.querySelector('nav details')
-  if(!menu.contains(e.target)) menu.open=false
-})
+window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('load',jump)
 jump()
+
+const dialog=document.querySelector('dialog')
+for(const a of document.querySelectorAll('figure a')){
+  a.onclick=event=>{
+    if(event.ctrlKey || event.metaKey || !dialog.showModal) return
+    event.preventDefault()
+    const img=dialog.querySelector('img')
+    img.src=a.href
+    img.alt=a.querySelector('img').alt
+    dialog.showModal()
+  }
+}
+const zoom=dialog.querySelector('.zoom')
+zoom.onclick=event=>{
+  event.stopPropagation()
+  const full=zoom.getAttribute('aria-pressed')!=='true'
+  zoom.setAttribute('aria-pressed',String(full))
+  if(full) dialog.scrollTo((dialog.scrollWidth-dialog.clientWidth)/2,(dialog.scrollHeight-dialog.clientHeight)/2)
+}
+dialog.onclose=()=>zoom.setAttribute('aria-pressed','false')
+dialog.onclick=()=>dialog.close()
+document.addEventListener('click',event=>{
+  const menu=document.querySelector('nav details')
+  if(!menu.contains(event.target)) menu.open=false
+})
