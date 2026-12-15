@@ -56,7 +56,7 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
             nav {
                 b { i { +"義" }; span { +"HVTK Companion" } }
                 details {
-                    summary { +"◎　${languages.getValue(locale)}　⌄" }
+                    summary { +languages.getValue(locale) }
                     div {
                         for ((key, label) in languages) a("../$key/index.html") {
                             lang = key
