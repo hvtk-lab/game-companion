@@ -1,0 +1,265 @@
+{
+  "meta": {
+    "title": "Cẩm nang người chơi",
+    "intro": "Hai tuần xa nhà, những ai đã trở thành bạn bè?",
+    "searchPlaceholder": "Tìm trong cẩm nang",
+    "devToggle": "Chi tiết kỹ thuật",
+    "tocTitle": "Mục lục",
+    "emptyState": "Không tìm thấy. Thử từ khác nhé.",
+    "tryItLabel": "Thử ngay",
+    "sourceLabel": "Xem mã nguồn",
+    "close": "Đóng ảnh"
+  },
+  "groups": [
+    {
+      "id": "start",
+      "label": "Bắt đầu"
+    },
+    {
+      "id": "mechanics",
+      "label": "Cơ chế quan hệ"
+    },
+    {
+      "id": "milestones",
+      "label": "Cột mốc và tình địch"
+    },
+    {
+      "id": "tuning",
+      "label": "Tùy chỉnh và hỗ trợ"
+    }
+  ],
+  "sections": [
+    {
+      "id": "start",
+      "group": "start",
+      "title": "Cài đặt và kết nối",
+      "question": "Làm sao để bắt đầu?",
+      "tldr": "Bật cả hai mod, khởi động lại game rồi bấm Alt+U trong chiến dịch.",
+      "bullets": [
+        "Làm theo hướng dẫn cài bộ nạp của TKUIKit.",
+        "Đăng ký Heroes Have Souls trên Steam, bật cả hai mod rồi khởi động lại game.",
+        "Vào một chiến dịch và bấm Alt+U. Đóng bảng rồi, các tướng vẫn tiếp tục giao lưu."
+      ],
+      "tryIt": "Tra cứu một tướng quen, sau đó mở Nhật ký và bấm Làm mới để kiểm tra kết nối."
+    },
+    {
+      "id": "journal",
+      "group": "start",
+      "title": "Tra cứu và Nhật ký",
+      "question": "Theo dõi một phe hoặc gia tộc thế nào?",
+      "tldr": "Alt+U hiển thị điểm hiện tại với nhân vật chính.",
+      "bullets": [
+        "Nhật ký ghi lại sự kiện đã xảy ra.",
+        "Chọn Phe & Gia tộc, cho thời gian trôi rồi bấm Làm mới.",
+        "Có thể đổi tiếng Việt ngay trên bảng mà vẫn giữ ngôn ngữ game."
+      ],
+      "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Tạm dừng game khi đối chiếu bốn chỉ số với Chi tiết nhân vật."
+    },
+    {
+      "id": "visits",
+      "group": "mechanics",
+      "title": "Gặp gỡ và xung đột",
+      "question": "Khi bạn đi xa, ai sẽ ghé thăm ai?",
+      "tldr": "Một cuộc gặp có thể giúp hai người thân hơn hoặc khiến họ cãi nhau.",
+      "bullets": [
+        "Hai tướng phải ở cùng châu.",
+        "Mỗi tướng chỉ gặp một người mỗi lượt, mặc định 7 ngày một lượt.",
+        "Khi bạn đi xa, mod tính bù tối đa 8 lượt dựa trên danh sách và vị trí các tướng lúc bạn đến nơi.",
+        "Cùng thành nhân trọng số chọn đối tác với 1,5, cùng phe nhân với 1,35. Hai hệ số này giúp họ dễ gặp nhau hơn.",
+        "Hòa thuận được 15–35 thiện cảm cộng độ tương hợp chia 4 (bỏ phần lẻ, giới hạn từ −10 đến +15). Người yêu nhân kết quả với 1,35 rồi làm tròn. Tối thiểu +6. Chỉ cộng 1 tương hợp giao lưu khi tổng tương hợp không âm.",
+        "Cãi vã mất tối đa 15 thiện cảm (không thấp hơn 0) và 2 tương hợp giao lưu. Ví dụ hai người bạn có tương hợp 20, nếu gặp vui vẻ và rút được 20 thì tăng 25 thiện cảm.",
+        "Cộng các điều chỉnh vào mức cơ bản, nhân hệ số ConflictLevel, làm tròn rồi giới hạn trong 5–50%. Với bạn bè, tri kỷ và người yêu, mỗi 250 điểm tròn giảm 1 điểm phần trăm."
+      ],
+      "tryIt": "Nếu vừa qua lượt ngày 100 rồi đi đến ngày 117, hãy tìm các mục ngày 107 và 114. Lượt kế tiếp là ngày 121.",
+      "table": {
+        "key": "risk",
+        "head": [
+          "Tương hợp (C)",
+          "Xác suất cãi vã"
+        ],
+        "labels": [
+          "Gia đình, kết nghĩa hoặc vợ chồng",
+          "Bạn bè, tri kỷ hoặc người yêu",
+          "Đối thủ",
+          "Nóng nảy / điềm tĩnh mỗi người"
+        ],
+        "example": "Ví dụ hai người bạn có tương hợp 10, quan hệ 500 điểm và không có tính cách gây ảnh hưởng. Mức cơ bản 8% giảm còn 6%. Ở mức xung đột 1, 2 và 3, xác suất lần lượt là 5%, 6% và 9% vì mức thấp nhất là 5%."
+      },
+      "figure": {
+        "src": "images/02-journal-conflict.png",
+        "alt": "Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15).",
+        "caption": "Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15). Nhật ký ghi số thiện cảm mất thực tế. Nếu chỉ còn 8 điểm thì cùng cuộc cãi vã này sẽ hiện −8."
+      }
+    },
+    {
+      "id": "compatibility",
+      "group": "mechanics",
+      "title": "Độ tương hợp",
+      "question": "Hai tướng hợp nhau ở điểm nào?",
+      "tldr": "Độ tương hợp ảnh hưởng đến kết quả gặp gỡ và khả năng tiến xa hơn. Chỉ số này được tính riêng với điểm quan hệ.",
+      "bullets": [
+        "Cộng điểm cơ bản (−100 đến +100), lịch sử giao lưu (−10 đến +6) và cùng chiến đấu (0 đến +18).",
+        "Khi chênh tối đa một bậc, chỉ lấy thưởng chuyên môn đầu tiên phù hợp. Chênh hai bậc bị trừ 6, chênh nhiều hơn bị trừ 14 thay cho thưởng."
+      ],
+      "tryIt": "Cùng phe và chung một sở thích được +16 trước khi xét yếu tố khác. Thắng cùng nhau một trận thì thành +19.",
+      "table": {
+        "key": "base",
+        "head": [
+          "Độ tương hợp",
+          "Δ"
+        ],
+        "labels": [
+          "Bổ trợ / cùng hướng / cùng nhánh",
+          "Cùng phe",
+          "Chung sở thích",
+          "Thích rượu gặp ghét rượu",
+          "Cả hai kiêu ngạo",
+          "Đố kỵ người bậc cao hơn",
+          "Thờ ơ"
+        ]
+      }
+    },
+    {
+      "id": "battle",
+      "group": "mechanics",
+      "title": "Đồng đội trên chiến trường",
+      "question": "Cùng ra trận có tăng tình cảm không?",
+      "tldr": "Có, kể cả bên thua.",
+      "bullets": [
+        "Bên thắng được cộng nhiều hơn.",
+        "Mod ghi nhận trận chiến thuật, trận tự động và cả trận giữa các phe AI trên bản đồ.",
+        "Mỗi bên cần ít nhất hai tướng hợp lệ để tạo thành cặp.",
+        "Chỉ đồng đội cùng bên mới được tính với nhau."
+      ],
+      "tryIt": "Ghi lại điểm của một đồng đội trước trận. Sau trận, đối chiếu điểm và Nhật ký.",
+      "badge": "v1.1.0",
+      "table": {
+        "key": "battle",
+        "head": [
+          "Điểm",
+          "Thắng",
+          "Thua"
+        ],
+        "labels": [
+          "Thiện cảm",
+          "Tôn trọng",
+          "Biết ơn",
+          "Tán đồng",
+          "Tương hợp chiến đấu"
+        ]
+      },
+      "figure": {
+        "src": "images/03-journal-battle.png",
+        "alt": "Mười hai tướng cùng chiến thắng ở Thượng Đảng.",
+        "caption": "Mười hai tướng cùng chiến thắng ở Thượng Đảng. Nhật ký ghi một trận tự động trên bản đồ. Nếu cả 12 đồng đội đều hợp lệ, họ tạo thành 66 cặp khác nhau."
+      }
+    },
+    {
+      "id": "friendship",
+      "group": "mechanics",
+      "title": "Tình bạn và xa cách",
+      "question": "Tri kỷ lâu ngày có thể xa cách không?",
+      "tldr": "Quan hệ thông thường đạt Quen biết ở 100 điểm, Bạn bè ở 300 và Tri kỷ ở 600.",
+      "bullets": [
+        "Cãi vã có thể làm mất điểm.",
+        "Sau hơn 372 ngày không liên lạc, điểm dương có thể giảm khi sang tháng.",
+        "Vợ chồng, anh em kết nghĩa, cha mẹ, con cái và anh chị em ruột được miễn."
+      ],
+      "tryIt": "Theo dõi một cặp vừa vượt 600 điểm và xem lần gặp gần nhất trước khi kết luận vì sao điểm giảm."
+    },
+    {
+      "id": "proposals",
+      "group": "milestones",
+      "title": "Các lời đề nghị",
+      "question": "Khi nào tướng tỏ tình, kết hôn hoặc kết nghĩa?",
+      "tldr": "Mỗi tháng, cả hai phải có mặt và đủ điều kiện.",
+      "bullets": [
+        "Họ hàng gần, đã kết nghĩa hoặc kết hôn với nhau, hay còn trong thời gian chờ đều có thể chặn đề nghị.",
+        "Tình duyên được xét trước, yêu cầu khác giới và đủ 18 tuổi nếu biết tuổi.",
+        "Mặc định chênh tối đa 15 tuổi khi biết tuổi cả hai.",
+        "Người yêu hiện tại cũng ảnh hưởng.",
+        "Có thể cưới mà chưa tỏ tình.",
+        "Kết nghĩa yêu cầu đủ 16 tuổi nếu biết tuổi, mỗi NPC mặc định có tối đa 3 anh em kết nghĩa."
+      ],
+      "tryIt": "Đối chiếu điểm hiệu dụng và độ tương hợp tối thiểu bên dưới. Đạt ngưỡng vẫn chưa chắc có đề nghị. Bạn quyết định cách trả lời.",
+      "table": {
+        "key": "thresholds",
+        "head": [
+          "Các lời đề nghị",
+          "Điểm",
+          "Tương hợp"
+        ],
+        "labels": [
+          "Tỏ tình",
+          "Kết hôn",
+          "Kết nghĩa"
+        ]
+      }
+    },
+    {
+      "id": "rivals",
+      "group": "milestones",
+      "title": "Tình địch",
+      "question": "Người khác có thể cưới người mình thích không?",
+      "tldr": "Có. Khi xét tình duyên giữa hai NPC hằng tháng, mod có thể hỏi bạn trước khi quay xác suất thành công.",
+      "bullets": [
+        "Bạn và người mình thích phải khác giới và đều đã xác định giới tính. Chỉ cần là Tri kỷ, Người yêu hoặc đạt tổng từ 600 điểm trong game hay trong mod. Dưới 600 và chưa có hai quan hệ này, bạn có thể không được báo.",
+        "Tin vào lựa chọn của người ấy sẽ so điểm và tương hợp.",
+        "Thách đấu mô phỏng một cuộc so tài.",
+        "Chúc phúc để hai người đến với nhau.",
+        "Dự kiến sau v1.1.0 mới cho đánh dấu người thương và đấu ba vòng thắng hai (đấu tay đôi, biện luận, giao chiến) khi đề nghị vượt qua lượt xét xác suất."
+      ],
+      "tryIt": "Xem điểm và quan hệ với người được theo đuổi, đừng chỉ xem điểm với tình địch."
+    },
+    {
+      "id": "settings",
+      "group": "tuning",
+      "title": "Thiết lập F10",
+      "question": "Muốn giao lưu nhiều hơn thì chỉnh gì?",
+      "tldr": "Mở F10 → Heroes Have Souls trong TKManager.",
+      "bullets": [
+        "Thay đổi áp dụng từ lượt sau và dùng chung cho các chiến dịch.",
+        "Giảm số ngày mỗi lượt sẽ chia chỉ tiêu năm ra nhiều lượt hơn.",
+        "Mức xung đột 1, 2, 3 lần lượt là ít, bình thường và nhiều.",
+        "Đặt mức giảm hằng năm về 0 để ngừng giảm điểm."
+      ],
+      "tryIt": "Thử 20 lượt mỗi năm và xung đột mức 1 trong vài lượt, sau đó trả về thiết lập cũ.",
+      "table": {
+        "key": "settings",
+        "head": [
+          "F10",
+          "Mặc định",
+          "Khoảng"
+        ]
+      },
+      "presets": {
+        "key": "presets",
+        "head": [
+          "Gợi ý thiết lập",
+          "Lượt mỗi năm / số ngày / xung đột"
+        ],
+        "labels": [
+          "Sôi nổi",
+          "Êm đềm",
+          "Kịch tính"
+        ]
+      }
+    },
+    {
+      "id": "help",
+      "group": "tuning",
+      "title": "Giới hạn và xử lý lỗi",
+      "question": "Alt+U không mở bảng hoặc Nhật ký trống?",
+      "tldr": "Xóa bộ lọc và làm mới Nhật ký sau một lượt giao lưu.",
+      "bullets": [
+        "Mod ghi kết nghĩa và hôn nhân vào game, còn trạng thái người yêu được lưu riêng.",
+        "Tướng hành quân vẫn có thể ghé thăm.",
+        "Kiểm tra hai mod rồi khởi động lại game.",
+        "Tải lại save cũ có thể xóa sự kiện thuộc tương lai.",
+        "Thoát game trước khi cập nhật hoặc gỡ mod.",
+        "Khởi động lại sau khi tắt mod."
+      ],
+      "tryIt": "Khi báo lỗi trên Steam, ghi ngôn ngữ game, cách tái hiện và dòng liên quan trong BepInEx/LogOutput.log. Xóa thông tin cá nhân trước khi đăng."
+    }
+  ]
+}
