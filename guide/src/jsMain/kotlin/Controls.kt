@@ -5,7 +5,7 @@ import org.w3c.dom.events.MouseEvent
 
 fun stored(key: String) = runCatching { window.localStorage.getItem(key) }.getOrNull()
 
-private fun save(key: String, value: String) {
+fun save(key: String, value: String) {
     runCatching { window.localStorage.setItem(key, value) }
 }
 

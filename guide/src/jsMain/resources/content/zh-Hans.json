@@ -8,6 +8,10 @@
     "emptyState": "没有匹配项，请换个词。",
     "tryItLabel": "试一试",
     "sourceLabel": "查看源码",
+    "theme": "外观",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色",
     "close": "关闭图片"
   },
   "groups": [

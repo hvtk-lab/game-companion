@@ -8,6 +8,10 @@
     "emptyState": "別の言葉で検索してください。",
     "tryItLabel": "試してみよう",
     "sourceLabel": "ソースを見る",
+    "theme": "外観",
+    "system": "システム設定に従う",
+    "light": "ライト",
+    "dark": "ダーク",
     "close": "画像を閉じる"
   },
   "groups": [

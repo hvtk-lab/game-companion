@@ -37,7 +37,9 @@ jobs:
           for lang in en zh-Hans zh-Hant ja ko vi; do
             google-chrome --headless --virtual-time-budget=5000 --dump-dom \
               "$base/guide/heroes-have-souls/$lang/#battle" > "$RUNNER_TEMP/page.html"
-            grep -Fq "<html lang=\"$lang\">" "$RUNNER_TEMP/page.html"
+            grep -Eq "<html [^>]*lang=\"$lang\"" "$RUNNER_TEMP/page.html"
+            grep -Eq '<html [^>]*data-theme="(light|dark)"' "$RUNNER_TEMP/page.html"
+            grep -Fq 'id="theme-system"' "$RUNNER_TEMP/page.html"
             grep -Fq 'id="battle"' "$RUNNER_TEMP/page.html"
           done
 

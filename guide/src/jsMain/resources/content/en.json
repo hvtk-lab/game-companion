@@ -8,6 +8,10 @@
     "emptyState": "No matches. Try another word.",
     "tryItLabel": "Try it",
     "sourceLabel": "View source",
+    "theme": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
     "close": "Close image"
   },
   "groups": [

@@ -27,6 +27,7 @@ private fun load(file: String): Promise<String> =
     }.unsafeCast<Promise<String>>()
 
 fun main() {
+    initTheme()
     val location = window.location
     val folder = location.pathname.removeSuffix("index.html").trimEnd('/').substringAfterLast('/')
     if (folder !in languages) {
@@ -53,7 +54,7 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
     document.body!!.append {
         header {
             nav {
-                b { i { +"義" }; +" HVTK Companion" }
+                b { i { +"義" }; span { +"HVTK Companion" } }
                 details {
                     summary { +"◎　${languages.getValue(locale)}　⌄" }
                     div {
@@ -64,6 +65,7 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
                         }
                     }
                 }
+                themePicker(labels)
             }
             div("hero") {
                 div("kicker") {
