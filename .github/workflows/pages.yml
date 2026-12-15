@@ -22,8 +22,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v5
+          cache: gradle
 
       - name: Validate content and generate static pages
         run: ./gradlew :guide:generateSite
