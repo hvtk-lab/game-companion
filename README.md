@@ -4,27 +4,25 @@ Player guides and companion tools for Heroes' Vow: Three Kingdoms.
 
 ## Heroes Have Souls guide
 
-Run `./gradlew :guide:generateSite` with JDK 21 (use `gradlew.bat :guide:generateSite` on Windows). Open
-`guide/build/site/guide/heroes-have-souls/vi/index.html` or serve `guide/build/site` on localhost.
-The root suggests a language from browser preferences. Direct links such as
-`guide/heroes-have-souls/en/#battle` always use the requested locale.
+Run `./gradlew :guide:jsBrowserDistribution` with JDK 21. On Windows use
+`gradlew.bat :guide:jsBrowserDistribution`. Gradle manages Node.js and Yarn.
+For local development run `./gradlew :guide:jsBrowserDevelopmentRun`.
 
-Edit the six UTF-8 JSON files in `guide/src/main/resources/content`. Keep the same group and topic IDs
-in every language so links survive language changes. Each section has a short
-answer, bullet points and an in-game example. Table values and source links
-are shared in `guide/src/main/resources/rules.json`.
+Kotlin/JS builds the interface with kotlinx.html in the browser. Serve
+`guide/build/dist/js/productionExecutable` over HTTP to preview the release.
+Opening files directly from disk will block the JSON requests. JavaScript is required.
 
-Screenshots are optional. Place a PNG in `guide/src/main/resources/assets/images` and add a `figure` object
-to the section in each locale, following the battle example. Use localized
-`alt` and `caption` text. The build checks each referenced PNG and reserves its
-dimensions so that loading images does not move the reader's place.
+The root picks the saved language or browser language, with English as fallback.
+Direct links such as `guide/heroes-have-souls/vi/#battle` override that choice.
 
-Only `guide/build/site` belongs on GitHub Pages. Kotlin/JVM renders HTML with kotlinx.html at build time.
-Browsers receive static HTML, CSS, SVG and a small optional script.
+Edit translations in `guide/src/jsMain/resources/content`. Keep group and topic IDs
+consistent across locales. Shared values and source links live in `rules.json`.
+Place optional screenshots in `assets/images` and add a `figure` with translated
+alt text and caption in each locale.
 
-The [Pages workflow](.github/workflows/pages.yml) validates and packages the guide
-on pull requests to `main`. After merge, the push to `main` rebuilds the site and
-deploys that run's artifact to https://hvtk-lab.github.io/game-companion/.
+The [Pages workflow](.github/workflows/pages.yml) builds the browser distribution
+and checks all six translations in headless Chrome on pull requests to main.
+After merge, the push to main deploys its own artifact to https://hvtk-lab.github.io/game-companion/.
 Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
 
 ## Interactive dashboard

@@ -82,7 +82,6 @@ fun TableSpec.rows(rules: Rules): List<List<String>> {
     return result
 }
 
-fun resource(path: String) = requireNotNull(Guide::class.java.getResourceAsStream("/$path")) { "Missing $path" }
 
 @PublishedApi internal fun validateText(value: JsonElement) {
     when (value) {
@@ -92,8 +91,7 @@ fun resource(path: String) = requireNotNull(Guide::class.java.getResourceAsStrea
     }
 }
 
-inline fun <reified T> readContent(path: String): T {
-    val json = resource(path).bufferedReader().use { it.readText() }
+inline fun <reified T> readContent(json: String): T {
     validateText(Json.parseToJsonElement(json))
     return Json.decodeFromString<T>(json)
 }

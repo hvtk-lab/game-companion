@@ -1,94 +1,56 @@
+import kotlinx.browser.document
+import kotlinx.browser.window
 import kotlinx.html.*
-import kotlinx.html.stream.createHTML
-import java.io.File
-import javax.imageio.ImageIO
+import kotlinx.html.dom.append
+import kotlin.js.Promise
 
 private const val git = "https://github.com/hvtk-lab/"
 private const val workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3855394991"
-private const val path = "guide/heroes-have-souls"
 private val languages = mapOf(
     "en" to "English", "zh-Hans" to "简体中文", "zh-Hant" to "繁體中文",
     "ja" to "日本語", "ko" to "한국어", "vi" to "Tiếng Việt"
 )
 
-fun main(args: Array<String>) {
-    val site = File(args.single())
-    val root = site.resolve(path)
-    val rules = readContent<Rules>("rules.json")
-    val pages = languages.keys.associateWith { lang ->
-        try {
-            readContent<Guide>("content/$lang.json").also { it.validate(rules.version) }
-        } catch (error: Exception) {
-            throw IllegalArgumentException("Invalid content/$lang.json", error)
-        }
+private fun preferredLanguage(): String {
+    stored("guide.lang")?.takeIf { it in languages }?.let { return it }
+    val browser = window.navigator.language.lowercase()
+    if (browser.startsWith("zh")) {
+        return if (Regex("hant|tw|hk|mo").containsMatchIn(browser)) "zh-Hant" else "zh-Hans"
     }
-    val assets = pages.values.flatMap { it.sections }.mapNotNull { it.figure?.src }.distinct()
-    val sizes = assets.associateWith { src ->
-        resource("assets/$src").use { stream ->
-            ImageIO.createImageInputStream(stream).use { input ->
-                val reader = ImageIO.getImageReadersByFormatName("png").next()
-                try {
-                    reader.input = input
-                    reader.getWidth(0) to reader.getHeight(0)
-                } finally {
-                    reader.dispose()
-                }
-            }
-        }
+    return browser.substringBefore('-').takeIf { it in languages } ?: "en"
+}
+
+private fun load(file: String): Promise<String> =
+    window.fetch("../../../$file").then { response ->
+        check(response.ok) { "Cannot load $file (${response.status})" }
+        response.text()
+    }.unsafeCast<Promise<String>>()
+
+fun main() {
+    val location = window.location
+    val folder = location.pathname.removeSuffix("index.html").trimEnd('/').substringAfterLast('/')
+    if (folder !in languages) {
+        val prefix = if (folder == "heroes-have-souls") "" else "guide/heroes-have-souls/"
+        location.replace("$prefix${preferredLanguage()}/index.html${location.hash}")
+        return
     }
-    for (file in assets + listOf("style.css", "guide.js", "hills.svg")) {
-        val target = root.resolve(file)
-        target.parentFile.mkdirs()
-        resource("assets/$file").use { input -> target.outputStream().use { input.copyTo(it) } }
-    }
-    site.writePage { landing("$path/") }
-    root.writePage { landing("./") }
-    for ((lang, guide) in pages) {
-        root.resolve(lang).writePage(lang) { renderGuide(lang, guide, rules, sizes) }
+    Promise.all(arrayOf(load("rules.json"), load("content/$folder.json"))).then { (data, translation) ->
+        val rules = readContent<Rules>(data)
+        val guide = readContent<Guide>(translation)
+        guide.validate(rules.version)
+        document.documentElement!!.setAttribute("lang", folder)
+        document.title = "Heroes Have Souls · ${guide.meta.title}"
+        renderGuide(folder, guide, rules)
+        bindControls(folder)
+    }.catch { error ->
+        console.error(error)
+        document.body!!.textContent = "Could not load Heroes Have Souls. Please reload the page."
     }
 }
 
-private fun File.writePage(language: String? = null, render: HTML.() -> Unit) {
-    mkdirs()
-    val html = createHTML(prettyPrint = false).html {
-        language?.let { lang = it }
-        render()
-    }
-    resolve("index.html").writeText("<!doctype html>\n$html")
-}
-
-private fun HEAD.metadata() {
-    meta(charset = "utf-8")
-    meta(name = "viewport", content = "width=device-width,initial-scale=1")
-}
-
-private fun HTML.landing(prefix: String) {
-    head {
-        metadata()
-        title { +"Heroes Have Souls" }
-        base { href = prefix }
-    }
-    body {
-        h1 { +"Heroes Have Souls" }
-        for ((key, label) in languages) {
-            if (key != "en") +" · "
-            a("$key/index.html") { lang = key; +label }
-        }
-        script { unsafe { +resource("redirect.js").bufferedReader().use { it.readText() } } }
-    }
-}
-
-private fun HTML.renderGuide(
-    locale: String, guide: Guide, rules: Rules, sizes: Map<String, Pair<Int, Int>>
-) {
+private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
     val labels = guide.meta
-    head {
-        metadata()
-        title { +"Heroes Have Souls · ${labels.title}" }
-        link(rel = "stylesheet", href = "../style.css")
-        script(src = "../guide.js") { defer = true }
-    }
-    body {
+    document.body!!.append {
         header {
             nav {
                 b { i { +"義" }; +" HVTK Companion" }
@@ -137,7 +99,7 @@ private fun HTML.renderGuide(
                 div("articles") {
                     p { hidden = true; id = "empty"; attributes["role"] = "status"; +labels.emptyState }
                     guide.sections.forEachIndexed { index, section ->
-                        article { topic(index, section, labels, rules, sizes) }
+                        article { topic(index, section, labels, rules) }
                     }
                 }
             }
@@ -160,7 +122,7 @@ private fun FlowOrPhrasingContent.topicLink(topic: String, index: Int, text: Str
 }
 
 private fun ARTICLE.topic(
-    index: Int, section: Section, labels: Labels, rules: Rules, sizes: Map<String, Pair<Int, Int>>
+    index: Int, section: Section, labels: Labels, rules: Rules
 ) {
     id = section.id
     h2 {
@@ -184,13 +146,13 @@ private fun ARTICLE.topic(
         spec.example?.let { p("example") { +it } }
     }
     section.figure?.let { shot ->
-        val (w, h) = sizes.getValue(shot.src)
+
         figure {
-            a("../${shot.src}") {
-                img(shot.alt, "../${shot.src}") {
+            a("../../../assets/${shot.src}") {
+                img(shot.alt, "../../../assets/${shot.src}") {
                     attributes["loading"] = "lazy"
-                    width = w.toString()
-                    height = h.toString()
+                    width = "1024"
+                    height = "576"
                 }
             }
             figcaption { +shot.caption }

@@ -24,22 +24,26 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: Validate content and generate static pages
-        run: ./gradlew :guide:generateSite
+      - name: Build the Kotlin/JS guide
+        run: ./gradlew :guide:jsBrowserDistribution
 
-      - name: Check published entry points
+      - name: Check all six guides in Chrome
+        working-directory: guide/build/dist/js/productionExecutable
         run: |
-          test -s guide/build/site/index.html
-          cd guide/build/site/guide/heroes-have-souls
-          test -s index.html
+          python3 -m http.server 8080 --bind 127.0.0.1 &
+          trap 'kill "$!"' EXIT
+          base=http://127.0.0.1:8080
+          curl --retry 5 --retry-connrefused -fsS "$base/" > /dev/null
           for lang in en zh-Hans zh-Hant ja ko vi; do
-            grep -Fq "<html lang=\"$lang\">" "$lang/index.html"
-            grep -Fq 'id="battle"' "$lang/index.html"
+            google-chrome --headless --virtual-time-budget=5000 --dump-dom \
+              "$base/guide/heroes-have-souls/$lang/#battle" > "$RUNNER_TEMP/page.html"
+            grep -Fq "<html lang=\"$lang\">" "$RUNNER_TEMP/page.html"
+            grep -Fq 'id="battle"' "$RUNNER_TEMP/page.html"
           done
 
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: guide/build/site
+          path: guide/build/dist/js/productionExecutable
 
   deploy:
     name: Deploy to GitHub Pages
