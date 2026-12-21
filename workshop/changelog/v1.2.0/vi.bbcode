@@ -1,0 +1,29 @@
+[h2]v1.2.0 — Cấp độ quan hệ, Crush & Sửa lỗi Kết nghĩa[/h2]
+
+[b]Tính năng mới[/b]
+[list]
+[*]Cấp độ quan hệ từ -3 (Thù địch) đến 5, giờ được theo dõi tách biệt với loại quan hệ (bond), và tự động ghi nhận quan hệ HOSTILE gốc từ game.
+[*]Mục Known NPC Connections trong tab Tra cứu: xem các mối quan hệ đang hoạt động giữa vị tướng đó với các tướng khác, không chỉ với bạn.
+[*]Nhật ký giờ hiển thị kết quả và lý do có cấu trúc cho từng sự kiện giao lưu.
+[*]Đánh dấu một vị tướng là Crush trong tab Tra cứu; lời ngỏ của tình địch nhắm vào crush sẽ có thêm lựa chọn thứ 4: Từ chối.
+[/list]
+
+[b]Sửa lỗi[/b]
+[list]
+[*]Các sự kiện quan hệ của người chơi giờ kích hoạt đúng nghi thức gốc của game (trước đây bị chặn), và quan hệ kết nghĩa được lưu đúng định dạng gốc.
+[*]Quan hệ kết nghĩa được chuẩn hóa hai chiều: giao diện gốc hiển thị Sworn (5), và tải lại bản lưu không còn làm mất quan hệ hoặc phát lại nghi thức.
+[/list]
+
+[b]Cải thiện nội bộ[/b]
+[list]
+[*]Gộp thành một điểm vào plugin BepInEx duy nhất để không còn hiển thị nhiều phiên bản mod trong F10.
+[*]Tự động dò tìm dự phòng khi chạy và tóm tắt trạng thái khi khởi động để nhận diện trong game ổn định hơn.
+[*]Các lệnh đang chờ thử lại theo cơ chế backoff thay vì mỗi khung hình; tách thời gian chờ HTTP sync (4s nhanh / 15s nặng).
+[/list]
+
+[b]Lưu ý[/b]
+[list]
+[*]Cơ sở dữ liệu chiến dịch tự động chuyển đổi từ v4 lên v6 ở lần chạy đầu (lưu Crush và lý do Nhật ký có cấu trúc). Hạ cấp về 1.1.0 sẽ làm mất dữ liệu mới đó.
+[/list]
+
+Ghi chú phát hành đầy đủ: [url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.2.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.2.0[/url]

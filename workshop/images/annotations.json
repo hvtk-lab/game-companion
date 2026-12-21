@@ -1,0 +1,92 @@
+[
+  {
+    "file": "01-GroupJournal_Campaign.png",
+    "group": "Journal",
+    "hl": [392, 340, 1152, 468],
+    "box": [1195, 340, 520],
+    "arrow": [[1152, 404], [1195, 404]],
+    "title": "Campaign Journal",
+    "body": "Track friendly visits and disagreements across the map, including compatibility, risk, and favor changes."
+  },
+  {
+    "file": "06-GroupProposal_Marriage.png",
+    "group": "Proposal",
+    "hl": [635, 445, 1285, 660],
+    "box": [1345, 445, 490],
+    "arrow": [[1285, 552], [1345, 552]],
+    "title": "Marriage Proposal",
+    "body": "Officers can propose marriage directly without an earlier confession once eligible."
+  },
+  {
+    "file": "07-GroupMilestone_Spouse.png",
+    "group": "Milestone",
+    "hl": [700, 415, 1220, 625],
+    "box": [650, 690, 620],
+    "arrow": [[960, 625], [960, 690]],
+    "title": "Marriage Milestone",
+    "body": "Marriages are written directly to the game, linking both officers as spouses."
+  },
+  {
+    "file": "08-GroupProposal_Sworn.png",
+    "group": "Proposal",
+    "hl": [635, 445, 1285, 660],
+    "box": [1345, 445, 490],
+    "arrow": [[1285, 552], [1345, 552]],
+    "title": "Sworn Sibling Proposal",
+    "body": "Close allies can propose a sworn oath regardless of gender, using up to three NPC slots."
+  },
+  {
+    "file": "09-GroupMilestone_Sworn.png",
+    "group": "Milestone",
+    "hl": [490, 485, 1430, 580],
+    "box": [650, 645, 620],
+    "arrow": [[960, 580], [960, 645]],
+    "title": "Sworn Oath Cutscene",
+    "body": "Sworn siblings trigger the in-game oath event and are exempt from relationship decay."
+  },
+  {
+    "file": "10-GroupRival_JournalCrush.png",
+    "group": "Rival",
+    "hl": [705, 282, 1215, 380],
+    "box": [1275, 282, 540],
+    "arrow": [[1215, 331], [1275, 331]],
+    "title": "Mark Crush & Lookup",
+    "body": "Mark an officer as a Crush in Lookup to track their scores, NPC connections, and rival events."
+  },
+  {
+    "file": "11-GroupRival_Prompt.png",
+    "group": "Rival",
+    "hl": [635, 400, 1285, 705],
+    "box": [1345, 425, 490],
+    "arrow": [[1285, 552], [1345, 552]],
+    "title": "Love Rival Event",
+    "body": "When an NPC pursues someone you care about, choose to let them decide, challenge, bless, or reject."
+  },
+  {
+    "file": "12-GroupRival_ProfileSpouse.png",
+    "group": "Rival",
+    "hl": [1055, 550, 1160, 675],
+    "box": [1235, 545, 560],
+    "arrow": [[1160, 612], [1235, 612]],
+    "title": "Rival Outcome in Profile",
+    "body": "If a rival succeeds or is blessed, their new bond (such as Spouse) appears in the officer's Profile."
+  },
+  {
+    "file": "14-GroupNPCRelation_NPCSpouse.png",
+    "group": "NPCRelation",
+    "hl": [1182, 558, 1278, 682],
+    "box": [1340, 535, 520],
+    "arrow": [[1278, 620], [1340, 620]],
+    "title": "NPC Spouse Connection",
+    "body": "NPC marriages appear directly under Connections and are recorded in the game's relationship system."
+  },
+  {
+    "file": "15-GroupNPCRelation_NPCSworn.png",
+    "group": "NPCRelation",
+    "hl": [1180, 550, 1390, 675],
+    "box": [1440, 545, 450],
+    "arrow": [[1390, 612], [1440, 612]],
+    "title": "NPC Sworn Bond",
+    "body": "NPCs can swear oaths with other officers, filling up to three sworn sibling slots."
+  }
+]

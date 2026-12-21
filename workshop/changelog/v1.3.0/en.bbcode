@@ -1,0 +1,29 @@
+[h2]v1.3.0 — Native Bond Priority & NPC Romance Fixes[/h2]
+
+[b]Bug Fixes[/b]
+[list]
+[*]Marriages between two NPCs now apply correctly and show as Spouse in their profiles.
+[*]Confessions between two NPCs now work properly and save as Lover in their profiles.
+[*]Accepted confession and marriage proposals now apply the bond to the hero you accepted. Before, the bond could silently fail to apply.
+[*]Wedding ceremonies no longer show the wrong person as the other participant.
+[*]A hero can no longer be both a sworn sibling and a lover or spouse. Stale sworn proposals and commands for such pairs are rejected and cleaned up.
+[*]Confession and marriage proposals can no longer overwrite an existing sworn bond.
+[*]Fixed sworn NPC pairs appearing twice in the relationship panel.
+[*]Journal entries now show city names in your language, including entries from before this update.
+[*]You will no longer receive sworn-brotherhood proposals with a hero you marked as your crush.
+[*]Fixed duplicate confession proposals for heroes who are already lovers in the game but not yet recorded as lovers by the mod.
+[/list]
+
+[b]Internal Improvements[/b]
+[list]
+[*]All mod settings are now managed in one place by the Social window. Sidecar port and path overrides are read from environment variables or hvtk.env, including quoted Windows paths.
+[/list]
+
+[b]Note[/b]
+[list]
+[*]Existing saves fix themselves when loaded: outdated sworn bonds that clash with a spouse or lover bond, and duplicate level entries on NPC sworn pairs, are removed automatically. No save migration is required.
+[*]Old bridge config keys (Enabled, Port, ScenarioId, BranchId, and sidecar paths) are no longer read. Set HVTK_PORT, HVTK_LAUNCHER_PATH, and HVTK_DB_PATH in the environment or BepInEx/config/hvtk.env.
+[*]Known issue: if you and your spouse had an outdated sworn bond that gets corrected, the stage header may still show Sworn (5), even though the Connections list shows the correct spouse type.
+[/list]
+
+Full release notes: [url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.3.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.3.0[/url]
