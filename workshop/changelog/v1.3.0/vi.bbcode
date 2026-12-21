@@ -1,0 +1,29 @@
+[h2]v1.3.0 — Ưu tiên quan hệ gốc & Sửa lỗi tình duyên NPC[/h2]
+
+[b]Sửa lỗi[/b]
+[list]
+[*]Hôn nhân giữa hai NPC giờ được áp dụng chính xác và hiển thị là Phu thê trong hồ sơ của họ.
+[*]Tỏ tình giữa hai NPC giờ hoạt động đúng và lưu là Người yêu trong hồ sơ của họ.
+[*]Các lời tỏ tình và cầu hôn được chấp nhận giờ áp dụng đúng mối quan hệ cho vị tướng bạn đã đồng ý. Trước đây mối quan hệ có thể âm thầm không được áp dụng.
+[*]Lễ cưới không còn hiển thị sai người còn lại tham gia.
+[*]Một vị tướng không thể vừa là huynh đệ kết nghĩa vừa là người yêu hoặc phu thê. Các lời mời/lệnh kết nghĩa cũ bị xung đột sẽ bị từ chối và dọn dẹp.
+[*]Lời tỏ tình và cầu hôn không còn ghi đè lên mối quan hệ kết nghĩa đang có.
+[*]Sửa lỗi các cặp NPC kết nghĩa hiển thị hai lần trong bảng quan hệ.
+[*]Nhật ký giờ hiển thị tên thành theo ngôn ngữ của bạn, bao gồm cả các mục từ trước bản cập nhật này.
+[*]Bạn sẽ không còn nhận lời mời kết nghĩa từ vị tướng mà bạn đã đánh dấu là Người trong mộng (Crush).
+[*]Sửa lỗi trùng lời tỏ tình đối với các tướng đã là người yêu trong game nhưng chưa được mod ghi nhận.
+[/list]
+
+[b]Cải thiện nội bộ[/b]
+[list]
+[*]Tất cả cài đặt mod giờ được quản lý tập trung trong cửa sổ Social. Các tùy chọn ghi đè cổng và đường dẫn sidecar được đọc từ biến môi trường hoặc hvtk.env, hỗ trợ cả đường dẫn Windows có dấu ngoặc kép.
+[/list]
+
+[b]Lưu ý[/b]
+[list]
+[*]Các bản lưu cũ sẽ tự sửa khi tải: các mối quan hệ kết nghĩa lỗi thời xung đột với quan hệ phu thê/người yêu và các mục trùng cấp độ trên cặp NPC kết nghĩa sẽ tự động được gỡ bỏ. Không cần chuyển đổi bản lưu.
+[*]Các khóa cấu hình bridge cũ (Enabled, Port, ScenarioId, BranchId và đường dẫn sidecar) không còn được đọc. Hãy đặt HVTK_PORT, HVTK_LAUNCHER_PATH và HVTK_DB_PATH trong biến môi trường hoặc BepInEx/config/hvtk.env.
+[*]Lỗi đã biết: nếu bạn và phu thê có một mối quan hệ kết nghĩa cũ được sửa lại, tiêu đề giai đoạn vẫn có thể hiển thị Sworn (5), dù danh sách Connections đã hiển thị đúng loại phu thê.
+[/list]
+
+Ghi chú phát hành đầy đủ: [url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.3.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.3.0[/url]

@@ -1,0 +1,24 @@
+{
+  "rawDir": "raw",
+  "outputDir": "../../guide/src/jsMain/resources/assets/images",
+  "colors": {
+    "accent": [235, 64, 52, 255],
+    "boxBackground": [17, 23, 31, 245],
+    "bodyText": [255, 255, 255, 255]
+  },
+  "fonts": {
+    "bold": "/usr/share/fonts/rsms-inter-fonts/Inter-Bold.ttf",
+    "regular": "/usr/share/fonts/rsms-inter-fonts/Inter-Regular.ttf",
+    "titleSize": 38,
+    "bodySize": 28
+  },
+  "layout": {
+    "borderWidth": 5,
+    "paddingX": 28,
+    "paddingY": 24,
+    "titleGap": 14,
+    "lineGap": 8,
+    "arrowHeadLength": 22,
+    "arrowHeadWidth": 16
+  }
+}

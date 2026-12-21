@@ -1,0 +1,29 @@
+[h2]v1.2.0 — Relationship Tiers, Crush & Sworn Bond Fixes[/h2]
+
+[b]New Features[/b]
+[list]
+[*]Relationship levels from -3 (Antagonistic) to 5, now tracked separately from bond types, with native HOSTILE relationships captured from the game.
+[*]Known NPC Connections in the Lookup tab: see a hero's active relationships with other officers, not just with you.
+[*]Journal now shows structured outcomes and reasons for social events.
+[*]Mark a hero as your Crush in Lookup; rival proposals targeting your crush gain a 4th option: Reject.
+[/list]
+
+[b]Bug Fixes[/b]
+[list]
+[*]Player bond events now trigger the vanilla ceremony events correctly (previously blocked), and sworn bonds persist in the native format.
+[*]Sworn bonds are normalized both ways: the native UI shows Sworn (5), and reloading a save no longer loses the bond or replays the ceremony.
+[/list]
+
+[b]Internal Improvements[/b]
+[list]
+[*]Single BepInEx plugin entry point so you don't see multiple versions of this mod in F10 anymore.
+[*]Runtime fallback discovery and a startup health summary for more resilient in-game detection.
+[*]Pending commands retry with backoff instead of every frame; HTTP sync timeouts split (4s fast / 15s heavy).
+[/list]
+
+[b]Note[/b]
+[list]
+[*]Campaign databases auto-migrate from v4 to v6 on first launch (crush storage and structured journal reasons). Downgrading to 1.1.0 will lose that new data.
+[/list]
+
+Full release notes: [url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.2.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.2.0[/url]
