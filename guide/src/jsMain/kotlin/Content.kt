@@ -23,6 +23,7 @@ data class Group(val id: String, val label: String)
 data class Section(
     val id: String, val group: String, val title: String, val question: String,
     val tldr: String, val bullets: List<String>, val tryIt: String,
+    val badge: String? = null,
     val table: TableSpec? = null,
     val presets: TableSpec? = null,
     val figure: Screenshot? = null,
@@ -66,7 +67,7 @@ fun Guide.validate(version: String) {
     require(sections.map { it.group to it.id } == expected) { "Unexpected topic order or group" }
     for (section in sections) with(section) {
         require(bullets.isNotEmpty()) { "Missing bullets in $id" }
-        badge?.let { require(it.matches(Regex("v\\d+\\.\\d+\\.\\d+"))) { "Wrong badge in $id: $it" } }
+        badge?.let { require(it.matches(Regex("\\d+\\.\\d+\\.\\d+"))) { "Wrong badge in $id: $it" } }
         require(table?.key == tables[id]) { "Wrong table in $id" }
         require(presets?.key == (if (id == "settings") "presets" else null)) { "Wrong presets in $id" }
         allFigures().forEach { require(it.src.matches(Regex("images/[A-Za-z0-9_-]+\\.png"))) { it.src } }

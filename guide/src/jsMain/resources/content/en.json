@@ -43,10 +43,10 @@
         "Follow the TKUIKit installation guide to set up the loader.",
         "Subscribe to Heroes Have Souls on Steam, enable both mods, then restart the game.",
         "Load a campaign and press Alt+U. You can close the panel while officers keep meeting.",
-        "Since v1.2.0, the mod uses a single BepInEx entry point in TKManager (F10)."
+        "Since 1.2.0, the mod uses a single BepInEx entry point in TKManager (F10)."
       ],
       "tryIt": "Look up a familiar officer, then refresh the Journal to check the connection.",
-      "badge": "v1.2.0"
+      "badge": "1.2.0"
     },
     {
       "id": "journal",
@@ -61,7 +61,7 @@
         "Choose a family or faction filter, advance time and refresh. Change the panel language independently of the game."
       ],
       "tryIt": "With Vietnamese names, type Lo Tuc to find Lỗ Túc. Pause before comparing the four scores with the character screen.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "figures": [
         {
           "src": "images/01-GroupJournal_Campaign.png",
@@ -97,7 +97,7 @@
         "Add the modifiers to the base, multiply by ConflictLevel, round and limit to 5–50%. Each full 250 points reduces risk by one point for friends and lovers."
       ],
       "tryIt": "Travel from day 100 just after a round to day 117. Look for entries on days 107 and 114. The next round is due on day 121.",
-      "badge": "v1.2.0",
+      "badge": "1.2.0",
       "table": {
         "key": "risk",
         "head": [
@@ -115,7 +115,7 @@
       "figure": {
         "src": "images/02-journal-conflict.png",
         "alt": "Yuan Shao and Ju Shou disagree during a visit (−15).",
-        "caption": "Deprecated v1.0 screenshot — Yuan Shao and Ju Shou disagree during a visit (−15). The Journal shows the actual favor lost. With 8 favor, the same argument would show −8."
+        "caption": "Deprecated 1.0 screenshot — Yuan Shao and Ju Shou disagree during a visit (−15). The Journal shows the actual favor lost. With 8 favor, the same argument would show −8."
       }
     },
     {
@@ -159,7 +159,7 @@
         "Only officers on the same side gain bonds together."
       ],
       "tryIt": "Note a companion’s scores before a battle. Compare the scores and the Journal after it ends.",
-      "badge": "v1.1.0",
+      "badge": "1.1.0",
       "table": {
         "key": "battle",
         "head": [
@@ -178,7 +178,7 @@
       "figure": {
         "src": "images/03-journal-battle.png",
         "alt": "Twelve officers won together at Shangdang.",
-        "caption": "Deprecated v1.1 screenshot — Twelve officers won together at Shangdang. An auto-resolved world-map victory in the Journal. Twelve eligible allies produce 66 distinct pairs."
+        "caption": "Deprecated 1.1 screenshot — Twelve officers won together at Shangdang. An auto-resolved world-map victory in the Journal. Twelve eligible allies produce 66 distinct pairs."
       }
     },
     {
@@ -194,7 +194,7 @@
         "Spouses, sworn siblings, parents, children and siblings are exempt from decay."
       ],
       "tryIt": "Follow a pair just above 600 points. Check their last visit before blaming time apart.",
-      "badge": "v1.2.0"
+      "badge": "1.2.0"
     },
     {
       "id": "proposals",
@@ -211,7 +211,7 @@
         "Oaths require age 16+ when known and NPCs have three slots by default. Player and NPC bonds apply directly to the accepted officer and persist across reloads."
       ],
       "tryIt": "Compare the NPC and Player columns below. If a player pair meets the threshold with no cooldown or conflicting bond, the prompt arrives next month.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "table": {
         "key": "thresholds",
         "head": [
@@ -261,10 +261,10 @@
         "Without a Crush mark, the player and target must have known opposite genders and either be Close Friend or Lover or reach 600+ points in the game or mod.",
         "Let them decide compares points and compatibility. Challenge simulates a single contest. Bless lets the couple proceed.",
         "Reject blocks the rival's proposal for 3 months with no relationship penalty.",
-        "Planned (not in v1.3.0): contest a successful proposal in a best-of-three duel, debate and army battle."
+        "Planned (not in 1.3.0): contest a successful proposal in a best-of-three duel, debate and army battle."
       ],
       "tryIt": "Mark an officer as a Crush in Lookup, then watch for the four-option rival prompt during monthly romance checks.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "figures": [
         {
           "src": "images/10-GroupRival_JournalCrush.png",
@@ -296,7 +296,7 @@
         "Legacy [Bridge] Enabled/Port, [Campaign] ScenarioId/BranchId and [Ceremonies] SkipWeddingCeremony config keys are no longer read."
       ],
       "tryIt": "Try 20 visits per year and conflict level 1 for a few rounds. Restore your settings afterward.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "table": {
         "key": "settings",
         "head": [
@@ -326,14 +326,14 @@
       "tldr": "Clear the filters and refresh after one full round.",
       "bullets": [
         "Existing saves self-correct on load: stale sworn bonds that clash with a spouse or lover bond, and duplicate level entries on NPC sworn pairs, are removed automatically.",
-        "Known issue in v1.3.0: if you and your spouse had an outdated sworn bond that gets corrected, the stage header may still show Sworn (5), even though Connections shows Spouse.",
-        "Campaign databases auto-migrate from v4 to v6 (crush storage and structured journal reasons). Downgrading to v1.1.0 will lose that new data.",
+        "Known issue in 1.3.0: if you and your spouse had an outdated sworn bond that gets corrected, the stage header may still show Sworn (5), even though Connections shows Spouse.",
+        "Campaign databases auto-migrate from v4 to v6 (crush storage and structured journal reasons). Downgrading to 1.1.0 will lose that new data.",
         "Officers on the march can still appear in visits.",
         "Check both mods and restart. Reloading an earlier save may remove future events.",
         "Close the game before updating or removing the mod. Restart after disabling it."
       ],
       "tryIt": "Report the language, reproduction steps and relevant BepInEx/LogOutput.log lines on Steam. Remove personal data first.",
-      "badge": "v1.3.0"
+      "badge": "1.3.0"
     }
   ]
 }

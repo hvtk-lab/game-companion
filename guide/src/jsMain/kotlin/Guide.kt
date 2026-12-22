@@ -70,7 +70,7 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
             div("hero") {
                 div("kicker") {
                     +"${labels.title}　·　"
-                    a("${git}game-bridge/releases/tag/${rules.version}") { +"${rules.version} ↗" }
+                    a("${git}game-bridge/releases/tag/v${rules.version}") { +"${rules.version} ↗" }
                 }
                 h1 { +"Heroes Have Souls" }
                 p { +labels.intro }
@@ -166,8 +166,8 @@ private fun ARTICLE.topic(
         code { +feature.api }
         for (url in feature.urls) {
             val resolved = url
-                .replace("{version}", rules.version)
-                .replace("{serverVersion}", rules.serverVersion)
+                .replace("{version}", "v${rules.version}")
+                .replace("{serverVersion}", "v${rules.serverVersion}")
             a(git + resolved) {
                 +"${labels.sourceLabel} · ${url.substringAfterLast('/')} ↗"
             }

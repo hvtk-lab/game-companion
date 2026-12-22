@@ -43,10 +43,10 @@
         "Làm theo hướng dẫn cài bộ nạp của TKUIKit.",
         "Đăng ký Heroes Have Souls trên Steam, bật cả hai mod rồi khởi động lại game.",
         "Vào một chiến dịch và bấm Alt+U. Đóng bảng rồi, các tướng vẫn tiếp tục giao lưu.",
-        "Từ v1.2.0, mod chỉ còn một mục BepInEx duy nhất trong TKManager (F10)."
+        "Từ 1.2.0, mod chỉ còn một mục BepInEx duy nhất trong TKManager (F10)."
       ],
       "tryIt": "Tra cứu một tướng quen, sau đó mở Nhật ký và bấm Làm mới để kiểm tra kết nối.",
-      "badge": "v1.2.0"
+      "badge": "1.2.0"
     },
     {
       "id": "journal",
@@ -61,7 +61,7 @@
         "Chọn Phe & Gia tộc, cho thời gian trôi rồi bấm Làm mới. Có thể đổi tiếng Việt ngay trên bảng mà vẫn giữ ngôn ngữ game."
       ],
       "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Tạm dừng game khi đối chiếu bốn chỉ số với Chi tiết nhân vật.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "figures": [
         {
           "src": "images/01-GroupJournal_Campaign.png",
@@ -96,7 +96,7 @@
         "Cộng các điều chỉnh vào mức cơ bản, nhân hệ số ConflictLevel, làm tròn rồi giới hạn trong 5–50%. Với bạn bè, tri kỷ và người yêu, mỗi 250 điểm tròn giảm 1 điểm phần trăm."
       ],
       "tryIt": "Nếu vừa qua lượt ngày 100 rồi đi đến ngày 117, hãy tìm các mục ngày 107 và 114. Lượt kế tiếp là ngày 121.",
-      "badge": "v1.2.0",
+      "badge": "1.2.0",
       "table": {
         "key": "risk",
         "head": [
@@ -114,7 +114,7 @@
       "figure": {
         "src": "images/02-journal-conflict.png",
         "alt": "Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15).",
-        "caption": "Ảnh cũ v1.0 (đã ngừng cập nhật) — Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15). Nhật ký ghi số thiện cảm mất thực tế. Nếu chỉ còn 8 điểm thì cùng cuộc cãi vã này sẽ hiện −8."
+        "caption": "Ảnh cũ 1.0 (đã ngừng cập nhật) — Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15). Nhật ký ghi số thiện cảm mất thực tế. Nếu chỉ còn 8 điểm thì cùng cuộc cãi vã này sẽ hiện −8."
       }
     },
     {
@@ -158,7 +158,7 @@
         "Chỉ đồng đội cùng bên mới được tính với nhau."
       ],
       "tryIt": "Ghi lại điểm của một đồng đội trước trận. Sau trận, đối chiếu điểm và Nhật ký.",
-      "badge": "v1.1.0",
+      "badge": "1.1.0",
       "table": {
         "key": "battle",
         "head": [
@@ -177,7 +177,7 @@
       "figure": {
         "src": "images/03-journal-battle.png",
         "alt": "Mười hai tướng cùng chiến thắng ở Thượng Đảng.",
-        "caption": "Ảnh cũ v1.1 (đã ngừng cập nhật) — Mười hai tướng cùng chiến thắng ở Thượng Đảng. Nhật ký ghi một trận tự động trên bản đồ. Nếu cả 12 đồng đội đều hợp lệ, họ tạo thành 66 cặp khác nhau."
+        "caption": "Ảnh cũ 1.1 (đã ngừng cập nhật) — Mười hai tướng cùng chiến thắng ở Thượng Đảng. Nhật ký ghi một trận tự động trên bản đồ. Nếu cả 12 đồng đội đều hợp lệ, họ tạo thành 66 cặp khác nhau."
       }
     },
     {
@@ -193,7 +193,7 @@
         "Vợ chồng, anh em kết nghĩa, cha mẹ, con cái và anh chị em ruột được miễn giảm điểm."
       ],
       "tryIt": "Theo dõi một cặp vừa vượt 600 điểm và xem lần gặp gần nhất trước khi kết luận vì sao điểm giảm.",
-      "badge": "v1.2.0"
+      "badge": "1.2.0"
     },
     {
       "id": "proposals",
@@ -210,7 +210,7 @@
         "Kết nghĩa yêu cầu đủ 16 tuổi nếu biết tuổi, mỗi NPC mặc định tối đa 3 anh em kết nghĩa. Quan hệ và lễ nghi áp dụng đúng cho tướng bạn chọn và được lưu bền qua các lần tải lại."
       ],
       "tryIt": "So sánh cột NPC và Người chơi bên dưới. Nếu cặp liên quan đến người chơi đạt ngưỡng mà không vướng thời gian chờ hay quan hệ xung đột, lời đề nghị sẽ xuất hiện ở tháng kế tiếp.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "table": {
         "key": "thresholds",
         "head": [
@@ -260,10 +260,10 @@
         "Nếu không đánh dấu, hai người cần khác giới đã xác định và là Tri kỷ, Người yêu hoặc đạt tổng từ 600 điểm trong game hay trong mod.",
         "Tin vào lựa chọn của người ấy sẽ so điểm và tương hợp. Thách đấu mô phỏng một cuộc so tài. Chúc phúc để hai người đến với nhau.",
         "Từ chối sẽ chặn lời đề nghị của tình địch trong 3 tháng mà không bị trừ điểm quan hệ.",
-        "Dự kiến (chưa có trong v1.3.0): đấu ba vòng thắng hai (đấu tay đôi, biện luận, giao chiến) khi đề nghị vượt qua lượt xét xác suất."
+        "Dự kiến (chưa có trong 1.3.0): đấu ba vòng thắng hai (đấu tay đôi, biện luận, giao chiến) khi đề nghị vượt qua lượt xét xác suất."
       ],
       "tryIt": "Thử đánh dấu một tướng làm Người thương trong Tra cứu rồi chờ hộp thoại tình địch bốn lựa chọn khi xét tình duyên hằng tháng.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "figures": [
         {
           "src": "images/10-GroupRival_JournalCrush.png",
@@ -295,7 +295,7 @@
         "Các khóa cấu hình cũ [Bridge] Enabled/Port, [Campaign] ScenarioId/BranchId và [Ceremonies] SkipWeddingCeremony không còn được đọc."
       ],
       "tryIt": "Thử 20 lượt mỗi năm và xung đột mức 1 trong vài lượt, sau đó trả về thiết lập cũ.",
-      "badge": "v1.3.0",
+      "badge": "1.3.0",
       "table": {
         "key": "settings",
         "head": [
@@ -325,14 +325,14 @@
       "tldr": "Xóa bộ lọc và làm mới Nhật ký sau một lượt giao lưu.",
       "bullets": [
         "Save cũ tự sửa khi tải: các quan hệ kết nghĩa cũ xung đột với vợ chồng hoặc người yêu, cùng các mục cấp độ trùng lặp trên cặp kết nghĩa NPC, sẽ tự động bị xóa.",
-        "Lỗi còn tồn tại ở v1.3.0: nếu bạn và phối ngẫu từng có quan hệ kết nghĩa cũ được sửa lại, dòng tiêu đề giai đoạn có thể vẫn hiện Kết nghĩa (5) dù mục Kết nối hiển thị đúng Vợ chồng.",
-        "Cơ sở dữ liệu chiến dịch tự nâng cấp từ v4 lên v6 (lưu Người thương và chi tiết Nhật ký). Hạ cấp về v1.1.0 sẽ mất dữ liệu mới này.",
+        "Lỗi còn tồn tại ở 1.3.0: nếu bạn và phối ngẫu từng có quan hệ kết nghĩa cũ được sửa lại, dòng tiêu đề giai đoạn có thể vẫn hiện Kết nghĩa (5) dù mục Kết nối hiển thị đúng Vợ chồng.",
+        "Cơ sở dữ liệu chiến dịch tự nâng cấp từ v4 lên v6 (lưu Người thương và chi tiết Nhật ký). Hạ cấp về 1.1.0 sẽ mất dữ liệu mới này.",
         "Tướng hành quân vẫn có thể ghé thăm.",
         "Kiểm tra hai mod rồi khởi động lại game. Tải lại save cũ có thể xóa sự kiện thuộc tương lai.",
         "Thoát game trước khi cập nhật hoặc gỡ mod. Khởi động lại sau khi tắt mod."
       ],
       "tryIt": "Khi báo lỗi trên Steam, ghi ngôn ngữ game, cách tái hiện và dòng liên quan trong BepInEx/LogOutput.log. Xóa thông tin cá nhân trước khi đăng.",
-      "badge": "v1.3.0"
+      "badge": "1.3.0"
     }
   ]
 }

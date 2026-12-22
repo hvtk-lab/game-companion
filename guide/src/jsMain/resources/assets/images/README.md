@@ -2,7 +2,7 @@
 
 ## Deprecated files
 
-These screenshots are from `v1.0.0` / `v1.1.0` and are kept temporarily until replacements are captured:
+These screenshots are from `1.0.0` / `1.1.0` and are kept temporarily until replacements are captured:
 
 - `02-journal-conflict.png` (used by `visits`)
 - `03-journal-battle.png` (used by `battle`)
