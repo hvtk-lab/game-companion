@@ -147,8 +147,7 @@ private fun ARTICLE.topic(
         }
         spec.example?.let { p("example") { +it } }
     }
-    section.figure?.let { shot ->
-
+    for (shot in section.allFigures()) {
         figure {
             a("../../../assets/${shot.src}") {
                 img(shot.alt, "../../../assets/${shot.src}") {
@@ -166,7 +165,10 @@ private fun ARTICLE.topic(
         summary { +labels.devToggle }
         code { +feature.api }
         for (url in feature.urls) {
-            a(git + url.replace("{version}", rules.version)) {
+            val resolved = url
+                .replace("{version}", rules.version)
+                .replace("{serverVersion}", rules.serverVersion)
+            a(git + resolved) {
                 +"${labels.sourceLabel} · ${url.substringAfterLast('/')} ↗"
             }
         }
