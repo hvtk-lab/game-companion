@@ -9,9 +9,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -31,23 +35,35 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.nio.file.Files
+import java.nio.file.Path
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+private val FileTimestampFormatter: DateTimeFormatter =
+    DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss").withZone(ZoneId.systemDefault())
 
 /**
  * Developer-only Command Playground: sends one metric delta for one NPC
  * toward the player through the bridge devtools IPC and shows the
- * before/after counters the game thread read back. Reached only via
- * `--devtools` on desktop; never part of the player dashboard.
+ * before/after counters, stage, level, type, and profile limits read back
+ * on the game thread. Reached only via `--devtools` on desktop; never part
+ * of the player dashboard.
  */
 @Composable
 internal fun CommandPlayground(client: DevToolsClient) {
     var health by remember { mutableStateOf(BridgeHealth()) }
     var roster by remember { mutableStateOf<BridgeRoster?>(null) }
+    var rosterQuery by remember { mutableStateOf("") }
     var selectedHeroId by remember { mutableStateOf("") }
     var metric by remember { mutableStateOf(BridgeMetric.FAVOR) }
     var deltaText by remember { mutableStateOf("10") }
     var adjust by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<MetricAdjustResult?>(null) }
+    var history by remember { mutableStateOf<List<ProbeHistoryEntry>>(emptyList()) }
+    var exportStatus by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
@@ -71,8 +87,27 @@ internal fun CommandPlayground(client: DevToolsClient) {
         }
     }
 
+    fun exportEvidence(extension: String, content: String) {
+        try {
+            val dir = Path.of(System.getProperty("user.home"), "hvtk-devtools-evidence")
+            Files.createDirectories(dir)
+            val file = dir.resolve("devtools-probes-${FileTimestampFormatter.format(Instant.now())}.$extension")
+            Files.writeString(file, content)
+            exportStatus = "Exported ${history.size} probe(s) to $file"
+        } catch (e: Exception) {
+            exportStatus = "Export failed: ${e.message}"
+        }
+    }
+
     LaunchedEffect(health.worldReady) {
         if (health.worldReady && roster == null) loadRoster()
+    }
+
+    val filteredHeroes = remember(roster, rosterQuery) {
+        val heroes = roster?.heroes.orEmpty()
+        val q = rosterQuery.trim()
+        if (q.isEmpty()) heroes
+        else heroes.filter { it.name.contains(q, ignoreCase = true) || it.heroId.contains(q, ignoreCase = true) }
     }
 
     val delta = deltaText.toIntOrNull()
@@ -81,7 +116,7 @@ internal fun CommandPlayground(client: DevToolsClient) {
     MaterialTheme {
         Surface(Modifier.fillMaxSize()) {
             Column(
-                Modifier.padding(24.dp),
+                Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text("Command Playground", style = MaterialTheme.typography.headlineMedium)
@@ -89,12 +124,12 @@ internal fun CommandPlayground(client: DevToolsClient) {
                     when {
                         !health.bridgeOnline -> "Bridge devtools endpoint unreachable. Is the game running a DevTools build?"
                         !health.worldReady -> "Bridge online — waiting for a loaded world."
-                        else -> "World ready. Pick an NPC, a metric, a delta and the native adjust flag."
+                        else -> "World ready (player ${health.playerId ?: "?"}). Pick an NPC, a metric, a delta and the native adjust flag."
                     },
                     style = MaterialTheme.typography.bodyMedium,
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
                         value = selectedHeroId,
                         onValueChange = { selectedHeroId = it },
@@ -108,15 +143,22 @@ internal fun CommandPlayground(client: DevToolsClient) {
                 }
 
                 roster?.let { snapshot ->
+                    OutlinedTextField(
+                        value = rosterQuery,
+                        onValueChange = { rosterQuery = it },
+                        label = { Text("Search NPC by name or ID") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                    )
                     Text(
-                        "${snapshot.heroes.size} heroes. Tap one to select it.",
+                        "Showing ${filteredHeroes.size} of ${snapshot.heroes.size} heroes. Tap one to select it.",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     LazyColumn(
-                        Modifier.fillMaxWidth().heightIn(max = 180.dp),
+                        Modifier.fillMaxWidth().heightIn(max = 160.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        items(snapshot.heroes, key = { it.heroId }) { hero ->
+                        items(filteredHeroes, key = { it.heroId }) { hero ->
                             TextButton(onClick = { selectedHeroId = hero.heroId }) {
                                 Text("${hero.name} (${hero.heroId})")
                             }
@@ -153,19 +195,28 @@ internal fun CommandPlayground(client: DevToolsClient) {
                 Button(
                     enabled = canExecute,
                     onClick = {
-                        val heroId = selectedHeroId
+                        val heroId = selectedHeroId.trim()
                         val value = delta ?: return@Button
+                        val heroName = roster?.heroes?.firstOrNull { it.heroId == heroId }?.name
                         busy = true
                         error = null
                         scope.launch {
                             try {
-                                result = client.adjustMetrics(
+                                val outcome = client.adjustMetrics(
                                     MetricAdjustRequest(
                                         heroId = heroId,
                                         delta = BridgeMetrics().with(metric, value),
                                         adjust = adjust,
                                     ),
                                 )
+                                result = outcome
+                                history = listOf(
+                                    ProbeHistoryEntry(
+                                        timestamp = Instant.now().toString(),
+                                        heroName = heroName,
+                                        result = outcome,
+                                    ),
+                                ) + history
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (e: Exception) {
@@ -186,21 +237,67 @@ internal fun CommandPlayground(client: DevToolsClient) {
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text("Result for ${outcome.heroId}", style = MaterialTheme.typography.titleMedium)
-                            Text(
-                                "adjust=${outcome.adjust} · requested ${outcome.requestedDelta[metric]} ${metric.label}",
-                            )
+                            Text("adjust=${outcome.adjust} · requested ${outcome.requestedDelta.requestedSummary()}")
                             BridgeMetric.entries.forEach { option ->
                                 val before = outcome.before[option]
                                 val after = outcome.after[option]
                                 Text("${option.label}: $before → $after (${after - before})")
                             }
+                            if (outcome.beforeState != null || outcome.afterState != null) {
+                                Text(
+                                    "Stage: ${outcome.beforeState?.stageCode ?: "?"} → ${outcome.afterState?.stageCode ?: "?"} · " +
+                                        "Level: ${outcome.beforeState?.playerLevel ?: "?"} → ${outcome.afterState?.playerLevel ?: "?"} · " +
+                                        "Type: ${outcome.beforeState?.displayedRelationType ?: "?"} → ${outcome.afterState?.displayedRelationType ?: "?"}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            outcome.profileLimits?.let { limits ->
+                                Text(
+                                    "Caps: Respect ${limits.respectCap} · Gratitude ${limits.gratitudeCap} · " +
+                                        "Approval ${limits.approvalCap} · Social Effects ${limits.socialEffectsPercent}%",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
                         }
                     }
                 }
 
+                if (history.isNotEmpty()) {
+                    HorizontalDivider()
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("Probe history (${history.size})", style = MaterialTheme.typography.titleMedium)
+                        OutlinedButton(onClick = { exportEvidence("jsonl", formatEvidenceJsonl(history.reversed())) }) {
+                            Text("Export JSONL")
+                        }
+                        OutlinedButton(onClick = { exportEvidence("md", formatEvidenceMarkdown(history.reversed())) }) {
+                            Text("Export Markdown")
+                        }
+                        TextButton(onClick = {
+                            history = emptyList()
+                            exportStatus = null
+                        }) {
+                            Text("Clear")
+                        }
+                    }
+                    exportStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    history.take(10).forEach { entry ->
+                        val r = entry.result
+                        val label = if (entry.heroName.isNullOrBlank()) r.heroId else "${entry.heroName} (${r.heroId})"
+                        Text(
+                            "• $label | adjust=${r.adjust} | req ${r.requestedDelta.requestedSummary()} | " +
+                                "F:${r.before.favor}→${r.after.favor} R:${r.before.respect}→${r.after.respect} " +
+                                "G:${r.before.gratitude}→${r.after.gratitude} A:${r.before.approval}→${r.after.approval}",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                }
+
                 Text(
-                    "Dev builds only: this mutates the loaded save through the native setters. " +
-                        "Production commands keep adjust=false; use this screen to verify what true changes.",
+                    "Dev builds only: this mutates the loaded save directly through the requested native setter(s) " +
+                        "without production Favor compensation. Production commands keep adjust=false.",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

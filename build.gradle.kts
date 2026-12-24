@@ -31,6 +31,11 @@ kotlin {
                 implementation("io.ktor:ktor-client-cio:3.6.2")
             }
         }
+        named("desktopTest") {
+            dependencies {
+                implementation(kotlin("test"))
+            }
+        }
         wasmJsMain.dependencies {
             implementation("io.ktor:ktor-client-js:3.6.2")
         }
