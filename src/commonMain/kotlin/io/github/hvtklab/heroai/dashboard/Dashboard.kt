@@ -78,9 +78,10 @@ internal fun Dashboard(client: HttpClient, baseUrl: String) {
                             if (overview.relationships.isEmpty()) item { Text("No relationships recorded yet.") }
                             items(overview.relationships) { relation ->
                                 val metrics = relation.metrics
+                                val label = (relation.specialRole?.name ?: relation.relationLevel?.name ?: "UNACQUAINTED").title()
                                 Entry(
                                     "${relation.heroA.name} & ${relation.heroB.name}",
-                                    "${relation.relationType.name.title()} · ${metrics.total} points",
+                                    "$label · ${metrics.total} points",
                                     "Favor ${metrics.favor} · Respect ${metrics.respect} · " +
                                         "Gratitude ${metrics.gratitude} · Approval ${metrics.approval}",
                                 )
