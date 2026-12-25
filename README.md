@@ -25,6 +25,17 @@ and checks all six translations in headless Chrome on pull requests to main.
 After merge, the push to main deploys its own artifact to https://hvtk-lab.github.io/game-companion/.
 Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
 
+## Developer tools (desktop)
+
+Run the desktop app with `--devtools` to open the Command Playground instead
+of the player dashboard. It talks directly to the bridge plugin's loopback
+devtools endpoint (`127.0.0.1:18421` by default, override with
+`--bridge-port`) to probe the four native relationship metric setters on a
+loaded save and read back before/after counters. The bridge side only exists
+in dev builds (`-p:DevTools=true`); see `docs/native/devtools-ipc.md` in
+`game-bridge`. Never point it at a save you care about until the probe
+behavior is understood.
+
 ## Interactive dashboard
 
 The Compose Multiplatform desktop/web app uses the local AI server.
