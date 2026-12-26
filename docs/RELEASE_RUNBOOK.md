@@ -1,0 +1,174 @@
+# HVTK Lab — Release Runbook
+
+Step-by-step release procedure for the Hero AI Suite (`hero-ai-contract`, `hero-ai-server`, `game-bridge`, and `game-companion`).
+
+> **Multi-mod note:** `game-bridge` may host more than one mod package over time. Keep **technical releases** per component/mod package on GitHub, and keep **player-facing assets** (changelog, Workshop description, screenshots, known issues, Player Guide) unified **per mod** in `game-companion` (currently `workshop/` and `guide/` for *Heroes Have Souls*; when a second mod is added, nest per-mod assets under `workshop/<mod-slug>/`).
+
+---
+
+## Step 0 — Freeze & Pre-Release QA Gate
+
+- [ ] Confirm all milestone PRs are merged to `main` across the affected repos (`hero-ai-contract`, `hero-ai-server`, `game-bridge`).
+- [ ] Drop or revert any temporary diagnostic/debug branches (`git status` clean on `main`).
+- [ ] Complete all manual in-game QA checks listed in the Milestone Issue (owner verifies directly — G3).
+- [ ] Check that `DevTools` is **not** enabled in release builds (`game-bridge/release/Build-Workshop.ps1`).
+
+---
+
+## Step 1 — Audit & Clean PR Changelog Labels (All Component Repos)
+
+Before cutting tags, re-label any PR that was **superseded, reverted, beta-pin only, or dev-only** within the same unreleased milestone as `skip-changelog`, and fix misclassified `bug` / `enhancement` / `change` labels.
+
+### 1A. List merged PRs since the previous stable release
+```powershell
+# Adjust the ISO timestamps to the previous stable release date of each repo
+$repos = @(
+  @{ name = 'hero-ai-contract'; since = '<YYYY-MM-DDTHH:MM:SSZ>' },
+  @{ name = 'hero-ai-server';   since = '<YYYY-MM-DDTHH:MM:SSZ>' },
+  @{ name = 'game-bridge';      since = '<YYYY-MM-DDTHH:MM:SSZ>' }
+)
+foreach ($r in $repos) {
+  Write-Output "=== $($r.name) ==="
+  $prs = gh pr list -R "hvtk-lab/$($r.name)" --state merged -L 60 --json number,title,mergedAt,labels | ConvertFrom-Json
+  $prs | Where-Object { $_.mergedAt -gt $r.since } | Sort-Object number | ForEach-Object {
+    $lbls = ($_.labels | ForEach-Object { $_.name }) -join ','
+    Write-Output ("#{0}`t[{1}]`t{2}" -f $_.number, $lbls, $_.title)
+  }
+}
+```
+
+### 1B. Preset AI Prompt — PR Label Audit
+```text
+Audit the merged PR list since the last stable release for hero-ai-contract, hero-ai-server, and game-bridge.
+Identify:
+1. PRs that were superseded, reverted, intermediate beta pins, or dev-only chores -> propose re-labeling to `skip-changelog`.
+2. PRs with a wrong category label (`bug` vs `enhancement` vs `change`).
+Present the exact list first and wait for my "apply labels" approval before calling `gh pr edit`.
+```
+
+---
+
+## Step 2 — Cut Technical Releases in Dependency Order
+
+Always publish upstream before downstream so every SHA-256 and commit pin is immutable.
+
+### 2A. `hero-ai-contract` (`vX.Y.Z`)
+1. Confirm `main` is green.
+2. Tag & push `vX.Y.Z` (GitHub Actions `publish.yml` builds, attests, and creates the draft/pre-release).
+3. Promote the GitHub Release to Latest once verified.
+
+### 2B. `hero-ai-server` (`vX.Y.Z`)
+1. Open a PR bumping `contract = "<X.Y.Z>"` in `hero-ai-server/gradle/libs.versions.toml` (label: `skip-changelog`), verify CI, merge to `main`.
+2. Tag & push `vX.Y.Z` on `main`; wait for `publish.yml` to attach the attested server ZIP.
+3. Promote the GitHub Release to Latest once verified.
+
+### 2C. `game-bridge` Mod Package (`vX.Y.Z`)
+1. Open a PR updating:
+   - `game-bridge/release/inputs.json` (`contract` and `server` version, commit SHA, and ZIP SHA-256).
+   - `VersionPrefix` in the mod's `.csproj` (e.g., `src/Hvtk.Social.UI/Hvtk.Social.UI.csproj`) so `Check-VersionBump.ps1` passes.
+   - Label the version-bump PR `skip-changelog`, wait for CI, and merge to `main`.
+2. Start the disposable self-hosted release runner locally (in `game-bridge`):
+   ```powershell
+   ./release/Start-ReleaseRunner.ps1
+   ```
+3. Tag & push `vX.Y.Z` on the reviewed `main` commit (`workshop-release.yml` builds, attests, and stages a draft GitHub Release).
+4. In the draft GitHub Release body, prepend a 2-line **Bundled Components & Player Notes** header linking to the pinned `hero-ai-contract`, `hero-ai-server`, and the Steam Workshop change notes.
+5. Publish the GitHub Release after passing **Step 4A** ZIP verification.
+
+---
+
+## Step 3 — Audit & Update `game-companion` Assets (Per Mod)
+
+> **Golden Rule:** Never draft player notes by dumping 20 raw PRs into an AI. Always work from **English SSOT first**, backed by the Milestone Exit Criteria and the net `git diff <last-tag>..HEAD`.
+
+### 3A. Detect Stale Screenshots Mechanically
+Run the manifest checker against `game-bridge` (`<last-tag>..HEAD`):
+```powershell
+./scripts/Check-StaleImages.ps1 -BridgeRepo "..\game-bridge" -SinceTag "v1.3.0"
+```
+- Capture fresh raw PNGs only for screenshots flagged **STALE** (plus any new major UI screen, e.g., F10 Settings).
+- Update `capturedAt`, `uiFiles`, `hl`/`box`/`arrow`, and copy in `workshop/images/annotations.json`.
+- Re-render annotated images:
+  ```powershell
+  python ./workshop/images/annotate.py
+  ```
+
+### 3B. Draft Unified Player Changelog (English SSOT First)
+1. Check `workshop/known-issues.md` and update any newly fixed or discovered limitations.
+2. Run this preset AI prompt:
+```text
+Draft `workshop/changelog/v<X.Y.Z>/en.bbcode` for <Mod Name> using ONLY these 3 inputs:
+1. Final Milestone Exit Criteria: <link to Milestone Issue>
+2. Net diff / cleaned PR list since <last-tag> across `hero-ai-server` and `game-bridge` (excluding `skip-changelog`)
+3. Previous player changelog: `workshop/changelog/v<prev>/en.bbcode` (match tone, BBCode formatting, and 4-7 highlight bullets)
+
+Do NOT list reverted or intermediate experiments. Keep it player-facing and concise. Stop for my review before translating.
+```
+
+### 3C. Audit Mod Description & Player Guide for Staleness
+Run this preset AI prompt:
+```text
+Compare `git diff <last-tag>..HEAD --stat` (plus the Milestone Exit Criteria) against:
+- `workshop/description/en.bbcode`
+- `guide/src/jsMain/resources/content/en/` and `guide/src/jsMain/resources/content/rules.json`
+- `workshop/known-issues.md`
+
+Answer only 3 questions:
+1. Which existing statement is now FALSE?
+2. Which new player-visible feature, setting, or hotkey is MISSING?
+3. Which limitation belongs in `workshop/known-issues.md`?
+
+Propose minimal edits to the English SSOT files first and wait for my approval.
+```
+
+### 3D. Sync Approved English SSOT to All Other Locales
+Once `en.bbcode` and English guide content are approved, run this preset AI prompt:
+```text
+Translate the approved English SSOT changes in:
+- `workshop/changelog/v<X.Y.Z>/en.bbcode`
+- `workshop/description/en.bbcode`
+- `guide/src/jsMain/resources/content/en/`
+into `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko`.
+Preserve Steam BBCode tags, real newlines, topic IDs, and key parity across all 6 locales.
+```
+
+### 3E. Verify Player Guide Build Locally (G3)
+```powershell
+.\gradlew.bat :guide:jsBrowserDistribution
+```
+Open a PR in `game-companion`, wait for `.github/workflows/pages.yml` (6-locale headless Chrome check), and merge to `main` to deploy the updated Player Guide.
+
+---
+
+## Step 4 — Final Verification (G3), Steam Upload & Close Milestone
+
+### 4A. Verify Exact GitHub Release ZIP (Owner Runs Directly)
+Download the Workshop ZIP from the draft GitHub Release into `game-bridge`, then run:
+```powershell
+$ref = 'refs/tags/v<X.Y.Z>'
+$commit = '<reviewed main commit SHA>'
+$zip = '.\heroes-have-souls-<X.Y.Z>.zip'
+
+gh attestation verify $zip --repo hvtk-lab/game-bridge `
+  --signer-workflow hvtk-lab/game-bridge/.github/workflows/workshop-release.yml `
+  --source-ref $ref --source-digest $commit
+
+./release/Test-Workshop.ps1 -Package $zip -SourceRef $ref -SourceCommit $commit -SmokeTest
+```
+- [ ] Extract and run a 2-minute live in-game smoke test (clean launch, UI opens, save/reload works).
+
+### 4B. Publish & Upload to Steam Workshop
+- [ ] Publish the draft GitHub Release for `game-bridge vX.Y.Z`.
+- [ ] Upload the **exact unchanged ZIP contents** to Steam Workshop.
+- [ ] Upload updated screenshots from `workshop/images/` (replacing stale ones).
+- [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/v<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
+- [ ] Verify the unpacked Steam Workshop download matches the verified ZIP:
+  ```powershell
+  ./release/Test-Workshop.ps1 -Package $zip -SourceRef $ref -SourceCommit $commit `
+    -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3856046172"
+  ```
+
+### 4C. Close the Milestone
+- [ ] Check off all remaining Exit Criteria on the Milestone Issue (e.g., `hvtk-lab/hero-ai-contract#27`) and close it.
+- [ ] Update local tracking notes (e.g., `session-status-vi.md`) if used.
+- [ ] Optional 30s G4 check: log any new release/engineering insight to `anki-inbox.tsv`.
