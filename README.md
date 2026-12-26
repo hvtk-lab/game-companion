@@ -25,6 +25,13 @@ and checks all six translations in headless Chrome on pull requests to main.
 After merge, the push to main deploys its own artifact to https://hvtk-lab.github.io/game-companion/.
 Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
 
+## Workshop & Known Issues
+
+Steam Workshop descriptions (`workshop/description/*.bbcode`), release changelogs
+(`workshop/changelog/`), and player-facing limitations live under `workshop/`.
+See [workshop/known-issues.md](workshop/known-issues.md) for the current list
+of known issues and limitations synced to the Workshop description and Player Guide.
+
 ## Developer tools (desktop)
 
 Run the desktop app with `--devtools` to open the Command Playground instead
