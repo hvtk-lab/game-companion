@@ -1,85 +1,48 @@
+package hvtk.guide.ui
+
+import hvtk.guide.config.GuideLanguage
+import hvtk.guide.config.GuideLinks
+import hvtk.guide.model.Guide
+import hvtk.guide.model.Labels
+import hvtk.guide.model.ReleaseTag
+import hvtk.guide.model.Rules
+import hvtk.guide.model.Section
+import hvtk.guide.model.TableSpec
+import hvtk.guide.model.rows
 import kotlinx.browser.document
-import kotlinx.browser.window
 import kotlinx.html.*
 import kotlinx.html.dom.append
-import kotlin.js.Promise
 
-private const val git = "https://github.com/hvtk-lab/"
-private const val workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3855394991"
-private val languages = mapOf(
-    "en" to "English", "zh-Hans" to "简体中文", "zh-Hant" to "繁體中文",
-    "ja" to "日本語", "ko" to "한국어", "vi" to "Tiếng Việt"
-)
-
-private fun preferredLanguage(): String {
-    stored("guide.lang")?.takeIf { it in languages }?.let { return it }
-    val browser = window.navigator.language.lowercase()
-    if (browser.startsWith("zh")) {
-        return if (Regex("hant|tw|hk|mo").containsMatchIn(browser)) "zh-Hant" else "zh-Hans"
-    }
-    return browser.substringBefore('-').takeIf { it in languages } ?: "en"
-}
-
-private fun load(file: String): Promise<String> =
-    window.fetch("../../../$file").then { response ->
-        check(response.ok) { "Cannot load $file (${response.status})" }
-        response.text()
-    }.unsafeCast<Promise<String>>()
-
-fun main() {
-    initTheme()
-    val location = window.location
-    val folder = location.pathname.removeSuffix("index.html").trimEnd('/').substringAfterLast('/')
-    if (folder !in languages) {
-        val prefix = if (folder == "heroes-have-souls") "" else "guide/heroes-have-souls/"
-        location.replace("$prefix${preferredLanguage()}/index.html${location.hash}")
-        return
-    }
-    Promise.all(arrayOf(load("rules.json"), load("content/$folder.json"))).then { (data, translation) ->
-        val rules = readContent<Rules>(data)
-        val guide = readContent<Guide>(translation)
-        guide.validate(rules.version)
-        document.documentElement!!.setAttribute("lang", folder)
-        document.title = "Heroes Have Souls · ${guide.meta.title}"
-        renderGuide(folder, guide, rules)
-        bindControls(folder)
-    }.catch { error ->
-        console.error(error)
-        document.body!!.textContent = "Could not load Heroes Have Souls. Please reload the page."
-    }
-}
-
-private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
+fun renderGuide(language: GuideLanguage, guide: Guide, rules: Rules, theme: ThemeController) {
     val labels = guide.meta
     document.body!!.append {
         header {
             nav {
                 b { i { +"義" }; span { +"HVTK Companion" } }
                 details {
-                    summary { +languages.getValue(locale) }
+                    summary { +language.label }
                     div {
-                        for ((key, label) in languages) a("../$key/index.html") {
-                            lang = key
-                            if (key == locale) attributes["aria-current"] = "page"
-                            +label
+                        for (option in GuideLanguage.entries) a("../${option.code}/index.html") {
+                            lang = option.code
+                            if (option == language) attributes["aria-current"] = "page"
+                            +option.label
                         }
                     }
                 }
-                themePicker(labels)
+                theme.renderPicker(this, labels)
             }
             div("hero") {
+                val bridgeRelease = ReleaseTag(rules.version)
                 div("kicker") {
                     +"${labels.title}　·　"
-                    a("${git}game-bridge/releases/tag/v${rules.version}") { +"${rules.version} ↗" }
+                    a(GuideLinks.bridgeReleaseTag(bridgeRelease)) { +"${bridgeRelease.version} ↗" }
                 }
                 h1 { +"Heroes Have Souls" }
                 p { +labels.intro }
                 details("upgrade") {
                     summary { +guide.upgrade.title }
                     ul { guide.upgrade.notes.forEach { li { +it } } }
-                    a("https://steamcommunity.com/sharedfiles/filedetails/changelog/3855394991") {
-                        +"${guide.upgrade.changelogLabel} ↗"
-                    }
+                    a(GuideLinks.STEAM_CHANGELOG) { +"${guide.upgrade.changelogLabel} ↗" }
                 }
             }
         }
@@ -118,9 +81,9 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
                 button(classes = "zoom") { attributes["aria-pressed"] = "false"; img(alt = "") }
             }
             footer {
-                a(workshop) { +"Steam Workshop ↗" }
-                a("${git}hero-ai-contract/blob/main/docs/architecture/feature-map.md") { +"Feature Map ↗" }
-                a("${git}game-companion") { +"GitHub ↗" }
+                a(GuideLinks.STEAM_WORKSHOP) { +"Steam Workshop ↗" }
+                a(GuideLinks.FEATURE_MAP) { +"Feature Map ↗" }
+                a(GuideLinks.COMPANION_REPO) { +"GitHub ↗" }
             }
         }
     }
@@ -130,9 +93,7 @@ private fun FlowOrPhrasingContent.topicLink(topic: String, index: Int, text: Str
     a("#$topic") { span { +(index + 1).toString().padStart(2, '0') }; +text }
 }
 
-private fun ARTICLE.topic(
-    index: Int, section: Section, labels: Labels, rules: Rules
-) {
+private fun ARTICLE.topic(index: Int, section: Section, labels: Labels, rules: Rules) {
     id = section.id
     attributes["data-search-aliases"] = section.searchAliases.joinToString(" ")
     h2 {
@@ -147,12 +108,12 @@ private fun ARTICLE.topic(
     if (section.id == "start") {
         ol { section.bullets.forEach { li { +it } } }
         p {
-            a("https://steamcommunity.com/sharedfiles/filedetails/?id=3815704903") { +"TKUIKit ↗" }
+            a(GuideLinks.TKUIKIT_GUIDE) { +"TKUIKit ↗" }
             +"　"
-            a(workshop) { +"Steam Workshop ↗" }
+            a(GuideLinks.STEAM_WORKSHOP) { +"Steam Workshop ↗" }
         }
     } else ul { section.bullets.forEach { li { +it } } }
-    section.roadmapLabel?.let { label -> p { a("${git}hero-ai-contract/issues/32") { +"$label ↗" } } }
+    section.roadmapLabel?.let { label -> p { a(GuideLinks.RIVAL_CONTESTS_ISSUE) { +"$label ↗" } } }
     blockQuote { b { +labels.tryItLabel }; +section.tryIt }
     section.presets?.let { ruleTable(it, rules) }
     for (shot in section.allFigures()) {
@@ -175,11 +136,13 @@ private fun ARTICLE.topic(
         }
         section.table?.let { ruleTable(it, rules) }
         code { +feature.api }
+        val bridgeTag = ReleaseTag(rules.version).tagName
+        val serverTag = ReleaseTag(rules.serverVersion).tagName
         for (url in feature.urls) {
             val resolved = url
-                .replace("{version}", "v${rules.version}")
-                .replace("{serverVersion}", "v${rules.serverVersion}")
-            a(git + resolved) {
+                .replace("{version}", bridgeTag)
+                .replace("{serverVersion}", serverTag)
+            a(GuideLinks.GITHUB_ORG + resolved) {
                 +"${labels.sourceLabel} · ${url.substringAfterLast('/')} ↗"
             }
         }
