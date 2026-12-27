@@ -1,6 +1,6 @@
 # Steam Workshop Changelog Standard
 
-Unified format, style, and length rules for player-facing changelogs under `workshop/changelog/v<X.Y.Z>/`.
+Unified format, style, and length rules for player-facing changelogs under `workshop/changelog/<X.Y.Z>/`.
 
 Technical PR lists and internal refactors belong on the GitHub Release (`game-bridge/releases`), which every Steam changelog links to at the bottom.
 
@@ -58,7 +58,7 @@ Always use the same four optional sections in this order (**omit any empty secti
 3. **Group small related changes:** Combine multiple minor F10 toggles or UI tweaks into one concise bullet rather than one bullet per checkbox.
 4. **Never list superseded work:** Reverted experiments or intermediate beta iterations do not appear in player notes.
 5. **Single source of truth (English first):**
-   - Draft and approve `workshop/changelog/v<X.Y.Z>/en.bbcode` first.
+   - Draft and approve `workshop/changelog/<X.Y.Z>/en.bbcode` first.
    - Then translate to `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko` preserving exact BBCode tags, real newlines (never literal `\n`), bullet count, and footer URL.
 6. **Separate ongoing known issues:** Keep ongoing limitations in `workshop/known-issues.md` and `workshop/description/*.bbcode`. Reserve changelog **Saves & Notes** strictly for breaking changes, save migrations, and version-to-version upgrade notes.
 7. **SemVer display (no `v` prefix):** Omit the `v` prefix in all player-facing headings and UI labels (`1.4.0`, not `v1.4.0`). Keep `v` only on Git tags and GitHub tag URLs (`releases/tag/v1.4.0`).
@@ -68,7 +68,7 @@ Always use the same four optional sections in this order (**omit any empty secti
 ## 4. Quick Local Verification
 
 ```powershell
-$file = '.\workshop\changelog\v1.4.0\en.bbcode'
+$file = '.\workshop\changelog\1.4.0\en.bbcode'
 $raw = Get-Content -LiteralPath $file -Raw
 $lines = Get-Content -LiteralPath $file
 $bullets = $lines | Where-Object { $_.StartsWith('[*]') }
