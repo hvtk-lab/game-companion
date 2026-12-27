@@ -98,9 +98,9 @@ Run the manifest checker against `game-bridge` (`<last-tag>..HEAD`):
 1. Check `workshop/known-issues.md` and follow `docs/CHANGELOG_STANDARD.md` (fixed sections, budgets, and BBCode rules).
 2. Run this preset AI prompt:
 ```text
-Draft `workshop/changelog/v<X.Y.Z>/en.bbcode` for <Mod Name> following `docs/CHANGELOG_STANDARD.md` using ONLY these 3 inputs:
+Read `game-companion/AGENTS.md` and `docs/CHANGELOG_STANDARD.md`, then draft `workshop/changelog/v<X.Y.Z>/en.bbcode` for <Mod Name> using ONLY these inputs:
 1. Final Milestone Exit Criteria: <link to Milestone Issue>
-2. Net diff / cleaned PR list since <last-tag> across `hero-ai-server` and `game-bridge` (excluding `skip-changelog`)
+2. Merged PRs since the previous mod release across `hvtk-lab/hero-ai-server` (`<server-last-tag>..<server-new-tag>`) and `hvtk-lab/game-bridge` (`<bridge-last-tag>..<bridge-new-tag>`), excluding `skip-changelog`. Inspect via `git log <from>..<to> --oneline --no-merges` and `gh pr list -R hvtk-lab/<repo> --state merged -L 100 --json number,title,labels` (filter out `skip-changelog`).
 3. `workshop/known-issues.md`
 
 Do NOT list reverted or intermediate experiments. Keep it player-facing and within the line/char budgets. Stop for my review before translating.
@@ -110,8 +110,8 @@ Do NOT list reverted or intermediate experiments. Keep it player-facing and with
 Run this preset AI prompt:
 ```text
 Read `game-companion/AGENTS.md` and compare the net changes across ALL relevant repos:
-- `../hero-ai-server`: `git diff <server-last-tag>..HEAD --stat` (plus key merged PRs)
-- `../game-bridge`: `git diff <bridge-last-tag>..HEAD --stat` (plus key merged PRs)
+- `hvtk-lab/hero-ai-server` (`<server-last-tag>..<server-new-tag>`): `git diff <from>..<to> --stat` + merged PRs via `gh pr list` excluding `skip-changelog`
+- `hvtk-lab/game-bridge` (`<bridge-last-tag>..<bridge-new-tag>`): `git diff <from>..<to> --stat` + merged PRs via `gh pr list` excluding `skip-changelog`
 - Milestone Exit Criteria: <link to Milestone Issue>
 
 Audit these English SSOT files in `game-companion`:
