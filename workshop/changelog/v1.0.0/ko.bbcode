@@ -1,11 +1,17 @@
 [h2]1.0.0 — 첫 정식 안정 버전[/h2]
 
-[b]주요 내용[/b]
+[b]신규[/b]
 [list]
-[*]장수 로컬 AI 소셜 시뮬레이션(주간 교류, 상성, 전우애, 시간 경과 감소, 의형제, 연애, 결혼 및 연적 선택).
-[*]게임 내 소셜 일지 및 장수 검색(Alt+U, EN/VI/ZH/JA/KO 지원)과 세력 및 가문 필터.
-[*]TKManager(F10) 실시간 설정 조정 및 Hvtk.Sidecar.Host를 통한 Windows x64 Java 21 런타임 내장.
-[*]플레이어 기본 유대/의형제 동기화, 다일 따라잡기 라운드 및 단축키 충돌 수정.
+[*][b]장수 관계:[/b] 장수들은 친구, 전우, 의형제, 연인이 됩니다. 시간이 지나면서 유대가 약해질 수 있습니다.
+[*][b]소셜 일지와 장수 검색:[/b] Alt+U로 캠페인 이벤트를 보거나 장수를 검색할 수 있습니다. 소셜 창은 기본적으로 게임 언어를 사용합니다.
+[*][b]실시간 조정:[/b] TKManager(F10)에서 교류 빈도를 조정할 수 있습니다. 기본값은 캠페인 1년당 교류 이벤트 15건입니다.
+[*][b]Windows 설치:[/b] Windows x64 패키지에는 Java가 포함되어 있습니다. 로컬 시뮬레이션은 게임과 함께 시작하고 종료됩니다.
 [/list]
 
-전체 릴리스 노트: [url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.0.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.0.0[/url]
+[b]수정[/b]
+[list]
+[*]기존 의형제 관계를 인식하며, 여러 날을 건너뛴 경우 놓친 주간 교류를 보정합니다.
+[*]임무 단축키와 충돌하지 않도록 Alt+U로 소셜 창을 엽니다. TKManager(F10)에서도 열 수 있습니다.
+[/list]
+
+[url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.0.0]전체 기술 릴리스 노트[/url]
