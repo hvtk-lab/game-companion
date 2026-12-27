@@ -82,7 +82,7 @@ fun TableSpec.rows(rules: Rules): List<List<String>> {
     }
     val result = if (key == "risk") {
         requireNotNull(example)
-        rules.riskBase + rows + listOf(listOf("ConflictLevel 1 / 2 / 3", "×0.5 / ×1 / ×1.5"))
+        rules.riskBase + rows + listOf(listOf("ConflictLevel 0 / 1 / 2 / 3", "×0 / ×0.5 / ×1 / ×1.5"))
     } else rows
     require(result.all { it.size == head.size }) { "Wrong column count for $key" }
     return result

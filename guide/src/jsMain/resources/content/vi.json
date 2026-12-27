@@ -53,20 +53,30 @@
       "group": "start",
       "title": "Tra cứu và Nhật ký",
       "question": "Theo dõi một phe hoặc gia tộc thế nào?",
-      "tldr": "Alt+U hiển thị điểm hiện tại với nhân vật chính, cấp độ quan hệ và các kết nối NPC đã biết.",
+      "tldr": "Alt+U ghim nhân vật của bạn, hiển thị các kết nối và sự kiện có phân trang của mọi tướng cùng Nhật ký chiến dịch có bộ lọc.",
       "bullets": [
-        "Tra cứu hiển thị mục Với người chơi (kèm cấp độ quan hệ) và tối đa 6 Kết nối NPC đã biết.",
-        "Nhật ký hiển thị nhãn kết quả và chi tiết đi kèm (tương hợp, điểm, xác suất, thiện cảm, đồng đội, chế độ, tỷ số, người thắng, giai đoạn và thành phố).",
-        "Tên thành phố trong Nhật ký tự động hiển thị theo ngôn ngữ bạn chọn, kể cả các mục cũ.",
-        "Chọn Phe & Gia tộc, cho thời gian trôi rồi bấm Làm mới. Có thể đổi tiếng Việt ngay trên bảng mà vẫn giữ ngôn ngữ game."
+        "Tra cứu ghim nhân vật chính ở đầu danh sách và hiển thị hai thẻ Kết nối và Sự kiện có phân trang cho mọi tướng, kèm bộ lọc Tất cả, Quan hệ, Gia đình và Thù địch.",
+        "Mục Kết nối hiển thị vai vế gia tộc có chiều (Cha, Mẹ, Con, Anh/Em trai, Chị/Em gái), biểu tượng trạng thái (Đã mất, Không trong cuộc chơi) và bấm để chuyển hồ sơ kèm nút Quay lại.",
+        "Nhật ký lưu tới 200 sự kiện với bộ lọc theo phe, gia tộc và thể loại (Tình cảm, Xung đột, Chiến đấu) cùng chi tiết ngữ cảnh.",
+        "Tên thành phố và nội dung tự động đổi theo ngôn ngữ hiển thị khi bạn chỉnh tại F10 → Giao diện."
       ],
-      "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Tạm dừng game khi đối chiếu bốn chỉ số với Chi tiết nhân vật.",
-      "badge": "1.3.0",
+      "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Bấm vào bất kỳ kết nối nào để mở ngay hồ sơ của tướng đó.",
+      "badge": "1.4.0",
       "figures": [
         {
-          "src": "images/01-03-GroupJournal-JournalSocial.png",
-          "alt": "Nhật ký chiến dịch hiển thị các cuộc gặp, bất đồng, độ tương hợp, rủi ro và biến động thiện cảm.",
-          "caption": "Nhật ký chiến dịch với nhãn kết quả có cấu trúc và chi tiết đi kèm cho từng cuộc gặp hoặc trận chiến."
+          "src": "images/01-01-GroupJournal-LookupPlayer.png",
+          "alt": "Màn hình Tra cứu với nhân vật người chơi được ghim và bộ lọc Kết nối có phân trang.",
+          "caption": "Tra cứu ghim nhân vật của bạn, cho phép lọc kết nối theo Quan hệ, Gia đình hoặc Thù địch và bấm vào từng tướng để xem hồ sơ."
+        },
+        {
+          "src": "images/01-04-GroupJournal-JournalMilestone.png",
+          "alt": "Nhật ký chiến dịch lọc các cột mốc như tỏ tình, kết hôn và kết nghĩa.",
+          "caption": "Nhật ký chiến dịch hiển thị các cột mốc cùng bộ lọc thể loại và chi tiết đi kèm."
+        },
+        {
+          "src": "images/01-06-GroupJournal-LookupEvents.png",
+          "alt": "Thẻ Sự kiện của một tướng trong Tra cứu hiển thị lịch sử quan hệ.",
+          "caption": "Thẻ Sự kiện liệt kê các cuộc gặp, cột mốc và thay đổi quan hệ gần đây của riêng một tướng."
         },
         {
           "src": "images/04-01-GroupNPCRelation-NPCSpouse.png",
@@ -91,12 +101,12 @@
         "Mỗi tướng chỉ gặp một người mỗi lượt, mặc định 7 ngày một lượt.",
         "Khi bạn đi xa, mod tính bù tối đa 8 lượt dựa trên danh sách và vị trí các tướng lúc bạn đến nơi.",
         "Cùng thành nhân trọng số chọn đối tác với 1,5, cùng phe nhân với 1,35. Hai hệ số này giúp họ dễ gặp nhau hơn.",
-        "Hòa thuận được 15–35 thiện cảm cộng độ tương hợp chia 4 (bỏ phần lẻ, giới hạn từ −10 đến +15). Người yêu nhân kết quả với 1,35 rồi làm tròn. Tối thiểu +6. Chỉ cộng 1 tương hợp giao lưu khi tổng tương hợp không âm.",
+        "Hòa thuận được 15–35 thiện cảm cộng độ tương hợp chia 4 (bỏ phần lẻ, giới hạn từ −10 đến +15). Cặp Ý trung nhân/Người yêu nhân kết quả với 1,35 rồi làm tròn. Tối thiểu +6. Chỉ cộng 1 tương hợp giao lưu khi tổng tương hợp không âm.",
         "Cãi vã mất tối đa 15 thiện cảm và 2 tương hợp giao lưu. Bình thường thiện cảm dừng ở 0, nhưng có thể giảm tới −900 nếu đang âm hoặc hai người đang Thù địch.",
-        "Cộng các điều chỉnh vào mức cơ bản, nhân hệ số ConflictLevel, làm tròn rồi giới hạn trong 5–50%. Với bạn bè, tri kỷ và người yêu, mỗi 250 điểm tròn giảm 1 điểm phần trăm."
+        "Đặt ConflictLevel về 0 (Tắt) để tắt hoàn toàn xung đột. Ở mức 1–3, cộng các điều chỉnh vào mức cơ bản, nhân hệ số ConflictLevel, làm tròn rồi giới hạn trong 5–50%. Với bạn bè và cặp tình cảm, mỗi 250 điểm tròn giảm 1 điểm phần trăm."
       ],
       "tryIt": "Nếu vừa qua lượt ngày 100 rồi đi đến ngày 117, hãy tìm các mục ngày 107 và 114. Lượt kế tiếp là ngày 121.",
-      "badge": "1.2.0",
+      "badge": "1.4.0",
       "table": {
         "key": "risk",
         "head": [
@@ -109,12 +119,12 @@
           "Thù địch",
           "Nóng nảy / điềm tĩnh mỗi người"
         ],
-        "example": "Ví dụ hai người bạn có tương hợp 10, quan hệ 500 điểm và không có tính cách gây ảnh hưởng. Mức cơ bản 8% giảm còn 6%. Ở mức xung đột 1, 2 và 3, xác suất lần lượt là 5%, 6% và 9% vì mức thấp nhất là 5%."
+        "example": "Ví dụ hai người bạn có tương hợp 10, quan hệ 500 điểm và không có tính cách gây ảnh hưởng. Mức cơ bản 8% giảm còn 6%. Ở mức xung đột 0, 1, 2 và 3, xác suất lần lượt là 0%, 5%, 6% và 9% vì mức thấp nhất khi bật là 5%."
       },
       "figure": {
         "src": "images/01-03-GroupJournal-JournalSocial.png",
-        "alt": "Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15).",
-        "caption": "Ảnh cũ 1.0 (đã ngừng cập nhật) — Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15). Nhật ký ghi số thiện cảm mất thực tế. Nếu chỉ còn 8 điểm thì cùng cuộc cãi vã này sẽ hiện −8."
+        "alt": "Nhật ký chiến dịch hiển thị các cuộc gặp gỡ, bất đồng, độ tương hợp và biến động thiện cảm.",
+        "caption": "Nhật ký chiến dịch ghi lại các cuộc gặp và bất đồng kèm độ tương hợp, rủi ro và biến động thiện cảm."
       }
     },
     {
@@ -158,7 +168,7 @@
         "Chỉ đồng đội cùng bên mới được tính với nhau."
       ],
       "tryIt": "Ghi lại điểm của một đồng đội trước trận. Sau trận, đối chiếu điểm và Nhật ký.",
-      "badge": "1.1.0",
+      "badge": "1.4.0",
       "table": {
         "key": "battle",
         "head": [
@@ -176,8 +186,8 @@
       },
       "figure": {
         "src": "images/01-05-GroupJournal-JournalBattle.png",
-        "alt": "Mười hai tướng cùng chiến thắng ở Thượng Đảng.",
-        "caption": "Ảnh cũ 1.1 (đã ngừng cập nhật) — Mười hai tướng cùng chiến thắng ở Thượng Đảng. Nhật ký ghi một trận tự động trên bản đồ. Nếu cả 12 đồng đội đều hợp lệ, họ tạo thành 66 cặp khác nhau."
+        "alt": "Thẻ nhật ký chiến đấu thống nhất hiển thị phe thắng, phe thua, tướng tham chiến và quân số.",
+        "caption": "Thẻ nhật ký chiến đấu thống nhất liệt kê cả hai phe, các tướng tham chiến và quân số trước/sau trận."
       }
     },
     {
@@ -185,15 +195,15 @@
       "group": "mechanics",
       "title": "Tình bạn và xa cách",
       "question": "Tri kỷ lâu ngày có thể xa cách không?",
-      "tldr": "Loại quan hệ được tách riêng khỏi cấp độ quan hệ (−3 đến 5). Quan hệ Thù địch gốc từ game được ghi nhận.",
+      "tldr": "Quan hệ được tính riêng theo từng chiều (−6 đến 7) và đồng bộ với quan hệ gốc cùng thù địch trong game.",
       "bullets": [
-        "Cấp dương: Chưa quen (0–99), Quen biết (100–299), Bạn bè (300–599), Tri kỷ (600–999), Thâm giao (1.000–1.299) và Huyền thoại (1.300+).",
-        "Cấp âm: Bất hòa (−149 đến −1), Oán hận (−299 đến −150) và Đối địch (−300 trở xuống).",
-        "Cãi vã có thể làm mất điểm. Sau hơn 372 ngày không liên lạc, điểm dương có thể giảm khi sang tháng.",
-        "Vợ chồng, anh em kết nghĩa, cha mẹ, con cái và anh chị em ruột được miễn giảm điểm."
+        "Tình cảm có thể một chiều—một người thân thiết dần trong khi người kia vẫn ôm hận.",
+        "Cấp dương: Chưa quen (0–99), Quen biết (100–299), Bạn bè (300–599), Tri kỷ (600–999), Thâm giao (1.000–1.299), Huyền thoại (1.300+), cùng bậc kết nghĩa Tri âm (1.600+) và Sinh tử chi giao (2.500+).",
+        "Cấp âm: Bất hòa (−50), Oán hận (−150), Đối địch (−300), Thù sâu (−500), Tử thù (−700) và Huyết hải thâm thù (−900 trở xuống).",
+        "Cãi vã có thể làm mất điểm. Sau hơn 372 ngày không liên lạc, điểm dương có thể giảm khi sang tháng. Vợ chồng, anh em kết nghĩa, cha mẹ, con cái và anh chị em ruột được miễn giảm điểm."
       ],
       "tryIt": "Theo dõi một cặp vừa vượt 600 điểm và xem lần gặp gần nhất trước khi kết luận vì sao điểm giảm.",
-      "badge": "1.2.0"
+      "badge": "1.4.0"
     },
     {
       "id": "proposals",
@@ -202,15 +212,15 @@
       "question": "Khi nào tướng tỏ tình, kết hôn hoặc kết nghĩa?",
       "tldr": "Mỗi tháng, cả hai phải có mặt và đủ điều kiện. Đề nghị dành cho người chơi chắc chắn xuất hiện khi đạt ngưỡng cao hơn.",
       "bullets": [
-        "Giữa hai NPC vẫn quay xác suất hằng tháng. Đề nghị gửi tới người chơi bỏ qua lượt quay và cần thêm 100 điểm cùng 4 độ tương hợp so với mức của NPC.",
-        "Thời gian chờ: 6 tháng sau khi đề nghị người chơi được gửi hoặc bị từ chối; 3 tháng nếu NPC quay trượt.",
-        "Thứ tự ưu tiên là Vợ chồng > Người yêu > Kết nghĩa. Không thể vừa kết nghĩa vừa là người yêu hoặc vợ chồng; tỏ tình hay kết hôn không bao giờ ghi đè quan hệ kết nghĩa sẵn có.",
-        "Tướng bạn đánh dấu Người thương sẽ không đề nghị kết nghĩa. Người yêu gốc chưa đồng bộ không còn gây ra đề nghị tỏ tình trùng lặp.",
-        "Tình duyên yêu cầu khác giới, đủ 18 tuổi nếu biết tuổi và mặc định chênh tối đa 15 tuổi. Có thể cưới mà chưa tỏ tình và luôn chạy chuỗi nhiệm vụ hôn lễ gốc của game.",
+        "Giữa hai NPC vẫn quay xác suất hằng tháng (sàn 5%). Đề nghị gửi tới người chơi bỏ qua lượt quay và cần thêm 100 điểm cùng 4 độ tương hợp so với mức NPC, trừ khi bạn tắt trong F10 → Đề nghị.",
+        "Điểm quan hệ cao sẽ giúp nới lỏng yêu cầu tương hợp. Cặp đạt từ 1.150 điểm trở lên có thể cầu hôn trực tiếp mà không cần tỏ tình trước.",
+        "Thời gian chờ: 6 tháng sau khi đề nghị người chơi được gửi hoặc bị từ chối; 3 tháng nếu NPC quay trượt. Cặp đã ly hôn sẽ không cầu hôn lại; tướng góa vợ/chồng có thể nhận đề nghị tình cảm trở lại.",
+        "Thứ tự ưu tiên là Vợ chồng > Ý trung nhân / Người yêu > Kết nghĩa. Quan hệ yêu đương chưa cưới được thống nhất là Ý trung nhân; không thể vừa kết nghĩa vừa có quan hệ tình cảm.",
+        "Tướng bạn đánh dấu Người thương sẽ không đề nghị kết nghĩa. Tình duyên yêu cầu khác giới, đủ 18 tuổi nếu biết tuổi và mặc định chênh tối đa 15 tuổi.",
         "Kết nghĩa yêu cầu đủ 16 tuổi nếu biết tuổi, mỗi NPC mặc định tối đa 3 anh em kết nghĩa. Quan hệ và lễ nghi áp dụng đúng cho tướng bạn chọn và được lưu bền qua các lần tải lại."
       ],
       "tryIt": "So sánh cột NPC và Người chơi bên dưới. Nếu cặp liên quan đến người chơi đạt ngưỡng mà không vướng thời gian chờ hay quan hệ xung đột, lời đề nghị sẽ xuất hiện ở tháng kế tiếp.",
-      "badge": "1.3.0",
+      "badge": "1.4.0",
       "table": {
         "key": "thresholds",
         "head": [
@@ -257,13 +267,14 @@
       "tldr": "Có. Đánh dấu Người thương trong Tra cứu để kích hoạt sự kiện tình địch và chọn một trong bốn cách xử lý.",
       "bullets": [
         "Đánh dấu Người thương trong Tra cứu sẽ hiện nhãn tương ứng, kích hoạt sự kiện tình địch bất kể giới tính hay điểm số và chặn lời đề nghị kết nghĩa với người đó.",
-        "Nếu không đánh dấu, hai người cần khác giới đã xác định và là Tri kỷ, Người yêu hoặc đạt tổng từ 600 điểm trong game hay trong mod.",
+        "Người thân, anh em kết nghĩa và bạn đời không thể đánh dấu làm Người thương—Tra cứu sẽ hiện nhãn quan hệ của hai người và tự gỡ các đánh dấu cũ.",
+        "Nếu không đánh dấu, hai người cần khác giới đã xác định và là Tri kỷ, Ý trung nhân/Người yêu hoặc đạt tổng từ 600 điểm trong game hay trong mod.",
         "Tin vào lựa chọn của người ấy sẽ so điểm và tương hợp. Thách đấu mô phỏng một cuộc so tài. Chúc phúc để hai người đến với nhau.",
         "Từ chối sẽ chặn lời đề nghị của tình địch trong 3 tháng mà không bị trừ điểm quan hệ.",
-        "Dự kiến (chưa có trong 1.3.0): đấu ba vòng thắng hai (đấu tay đôi, biện luận, giao chiến) khi đề nghị vượt qua lượt xét xác suất."
+        "Dự kiến (chưa có trong 1.4.0): đấu ba vòng thắng hai (đấu tay đôi, biện luận, giao chiến) khi đề nghị vượt qua lượt xét xác suất."
       ],
       "tryIt": "Thử đánh dấu một tướng làm Người thương trong Tra cứu rồi chờ hộp thoại tình địch bốn lựa chọn khi xét tình duyên hằng tháng.",
-      "badge": "1.3.0",
+      "badge": "1.4.0",
       "figures": [
         {
           "src": "images/01-02-GroupJournal-LookupNPC.png",
@@ -287,15 +298,15 @@
       "group": "tuning",
       "title": "Thiết lập F10",
       "question": "Muốn giao lưu nhiều hơn thì chỉnh gì?",
-      "tldr": "Cả sáu thiết lập trực tiếp đều nằm tại F10 → Heroes Have Souls trong TKManager.",
+      "tldr": "Các thiết lập được chia gọn thành bốn thẻ một trang tại F10 → Heroes Have Souls trong TKManager.",
       "bullets": [
-        "Thiết lập được quản lý tập trung bởi giao diện Social UI, áp dụng từ lượt sau và dùng chung cho các chiến dịch.",
-        "Giảm số ngày mỗi lượt sẽ chia chỉ tiêu năm ra nhiều lượt hơn. Mức xung đột 1, 2, 3 là ít, bình thường và nhiều. Đặt giảm điểm hằng năm về 0 để tắt.",
-        "Cấu hình nâng cao dùng biến môi trường HVTK_PORT, HVTK_LAUNCHER_PATH và HVTK_DB_PATH (hoặc BepInEx/config/hvtk.env). Khởi động lại game sau khi sửa.",
-        "Các khóa cấu hình cũ [Bridge] Enabled/Port, [Campaign] ScenarioId/BranchId và [Ceremonies] SkipWeddingCeremony không còn được đọc."
+        "Thẻ Mô phỏng chứa sáu thanh chỉnh nhịp độ trực tiếp (gồm ConflictLevel 0–3, với 0 là Tắt xung đột). Mọi thay đổi áp dụng ngay từ lượt kế tiếp và dùng chung giữa các chiến dịch.",
+        "Thẻ Đề nghị cho phép bật/tắt riêng lời đề nghị kết nghĩa và tình cảm gửi tới người chơi mà không dừng các cột mốc giữa NPC.",
+        "Thẻ Giao diện cho phép đổi ngôn ngữ hiển thị ngay lập tức (không cần khởi động lại), chọn phím bổ trợ và ẩn thông báo cột mốc NPC; thẻ Phím tắt đổi phím chính.",
+        "Cấu hình nâng cao dùng biến môi trường HVTK_PORT, HVTK_LAUNCHER_PATH và HVTK_DB_PATH (hoặc BepInEx/config/hvtk.env). Khởi động lại game sau khi sửa."
       ],
-      "tryIt": "Thử 20 lượt mỗi năm và xung đột mức 1 trong vài lượt, sau đó trả về thiết lập cũ.",
-      "badge": "1.3.0",
+      "tryIt": "Thử 20 lượt mỗi năm và xung đột mức 1 trong vài lượt. Dùng nút Mặc định riêng của từng mục để khôi phục.",
+      "badge": "1.4.0",
       "table": {
         "key": "settings",
         "head": [
@@ -315,7 +326,19 @@
           "Êm đềm",
           "Kịch tính"
         ]
-      }
+      },
+      "figures": [
+        {
+          "src": "images/05-01-GroupConfig-Simulation.png",
+          "alt": "Thẻ thiết lập Mô phỏng trong TKManager (F10).",
+          "caption": "Thẻ Mô phỏng với sáu thanh chỉnh nhịp độ và mức xung đột trực tiếp."
+        },
+        {
+          "src": "images/05-02-GroupConfig-Proposals.png",
+          "alt": "Thẻ thiết lập Đề nghị trong TKManager (F10).",
+          "caption": "Thẻ Đề nghị để bật/tắt riêng lời đề nghị kết nghĩa và tình cảm cho người chơi."
+        }
+      ]
     },
     {
       "id": "help",
@@ -324,15 +347,15 @@
       "question": "Alt+U không mở bảng hoặc Nhật ký trống?",
       "tldr": "Xóa bộ lọc và làm mới Nhật ký sau một lượt giao lưu.",
       "bullets": [
-        "Save cũ tự sửa khi tải: các quan hệ kết nghĩa cũ xung đột với vợ chồng hoặc người yêu, cùng các mục cấp độ trùng lặp trên cặp kết nghĩa NPC, sẽ tự động bị xóa.",
-        "Lỗi còn tồn tại ở 1.3.0: nếu bạn và phối ngẫu từng có quan hệ kết nghĩa cũ được sửa lại, dòng tiêu đề giai đoạn có thể vẫn hiện Kết nghĩa (5) dù mục Kết nối hiển thị đúng Vợ chồng.",
-        "Cơ sở dữ liệu chiến dịch tự nâng cấp từ v4 lên v6 (lưu Người thương và chi tiết Nhật ký). Hạ cấp về 1.1.0 sẽ mất dữ liệu mới này.",
-        "Tướng hành quân vẫn có thể ghé thăm.",
-        "Kiểm tra hai mod rồi khởi động lại game. Tải lại save cũ có thể xóa sự kiện thuộc tương lai.",
+        "Save cũ tự sửa khi tải: các mục tình cảm NPC trùng lặp được xóa sạch, cặp NPC chưa cưới được đổi nhãn thành Ý trung nhân và cơ sở dữ liệu tự nâng cấp lên v9.",
+        "Chơi mới cùng Tướng + Kịch bản: bắt đầu lượt chơi mới với đúng nhân vật và kịch bản cũ sẽ dùng chung ngăn lịch sử và ẩn nhật ký cũ (các quan hệ gốc trong save vẫn nguyên vẹn).",
+        "Nút Đặt lại tất cả trong F10: lỗi từ TKManager gốc khiến nút này không có tác dụng—hãy dùng nút Mặc định riêng của từng mục.",
+        "Hiển thị hồ sơ gốc: game gốc gắn nhãn Người yêu cho cặp NPC chưa cưới và không hiện tình bạn thường của người chơi. Hãy dùng Nhật ký xã giao (Alt+U) để xem nhãn Ý trung nhân và đầy đủ kết nối của bạn.",
+        "Nội tại kết nghĩa NPC–NPC: quan hệ kết nghĩa NPC do mod tạo được lưu và tải bình thường, nhưng hiệu ứng nội tại/kỹ năng gốc chưa kích hoạt. Tướng đang hành quân cũng vẫn có thể xuất hiện trong các cuộc gặp.",
         "Thoát game trước khi cập nhật hoặc gỡ mod. Khởi động lại sau khi tắt mod."
       ],
       "tryIt": "Khi báo lỗi trên Steam, ghi ngôn ngữ game, cách tái hiện và dòng liên quan trong BepInEx/LogOutput.log. Xóa thông tin cá nhân trước khi đăng.",
-      "badge": "1.3.0"
+      "badge": "1.4.0"
     }
   ]
 }
