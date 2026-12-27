@@ -11,7 +11,7 @@ Step-by-step release procedure for the Hero AI Suite (`hero-ai-contract`, `hero-
 - [ ] Confirm all milestone PRs are merged to `main` across the affected repos (`hero-ai-contract`, `hero-ai-server`, `game-bridge`).
 - [ ] Drop or revert any temporary diagnostic/debug branches (`git status` clean on `main`).
 - [ ] Complete all manual in-game QA checks listed in the Milestone Issue (owner verifies directly — G3).
-- [ ] Check that `DevTools` is **not** enabled in release builds (`game-bridge/release/Build-Workshop.ps1`).
+- [ ] Verify `DevTools` is **not** compiled into the release DLL (`Build-Workshop.ps1` omits `-p:DevTools=true`; verify the built ZIP in **Step 4A**).
 
 ---
 
@@ -65,14 +65,18 @@ Always publish upstream before downstream so every SHA-256 and commit pin is imm
 ### 2C. `game-bridge` Mod Package (`vX.Y.Z`)
 1. Open a PR updating:
    - `game-bridge/release/inputs.json` (`contract` and `server` version, commit SHA, and ZIP SHA-256).
-   - `VersionPrefix` in the mod's `.csproj` (e.g., `src/Hvtk.Social.UI/Hvtk.Social.UI.csproj`) so `Check-VersionBump.ps1` passes.
+   - `VersionPrefix` in the mod's `.csproj` (e.g., `src/Hvtk.Social.UI/Hvtk.Social.UI.csproj`) to match `vX.Y.Z`.
    - Label the version-bump PR `skip-changelog`, wait for CI, and merge to `main`.
 2. Start the disposable self-hosted release runner locally (in `game-bridge`):
    ```powershell
    ./release/Start-ReleaseRunner.ps1
    ```
 3. Tag & push `vX.Y.Z` on the reviewed `main` commit (`workshop-release.yml` builds, attests, and stages a draft GitHub Release).
-4. In the draft GitHub Release body, prepend a 2-line **Bundled Components & Player Notes** header linking to the pinned `hero-ai-contract`, `hero-ai-server`, and the Steam Workshop change notes.
+4. In the draft GitHub Release body, prepend a 2-line header above `## What's Changed` (edit in the GitHub UI or pass a UTF-8 file via `gh release edit --notes-file` — do not concatenate a `gh` stdout array in PowerShell):
+   ```markdown
+   > **Bundled Components:** [hero-ai-contract vX.Y.Z](https://github.com/hvtk-lab/hero-ai-contract/releases/tag/vX.Y.Z) · [hero-ai-server vX.Y.Z](https://github.com/hvtk-lab/hero-ai-server/releases/tag/vX.Y.Z)
+   > **Player Notes:** See the [Steam Workshop change notes](https://steamcommunity.com/sharedfiles/filedetails/changelog/3855394991).
+   ```
 5. Publish the GitHub Release after passing **Step 4A** ZIP verification.
 
 ---
@@ -155,6 +159,12 @@ gh attestation verify $zip --repo hvtk-lab/game-bridge `
 
 ./release/Test-Workshop.ps1 -Package $zip -SourceRef $ref -SourceCommit $commit -SmokeTest
 ```
+- [ ] Confirm `Hvtk.Bridge.Plugin.dll` in the extracted ZIP has no `*DevTools*` types:
+  ```powershell
+  Add-Type -Path 'C:\Program Files (x86)\Steam\steamapps\common\LegendOfHeros\BepInEx\core\Mono.Cecil.dll'
+  $asm = [Mono.Cecil.AssemblyDefinition]::ReadAssembly('.\path\to\Plugins\Hvtk.Bridge.Plugin.dll')
+  try { $asm.MainModule.GetTypes() | Where-Object { $_.FullName -like '*DevTools*' } } finally { $asm.Dispose() }
+  ```
 - [ ] Extract and run a 2-minute live in-game smoke test (clean launch, UI opens, save/reload works).
 
 ### 4B. Publish & Upload to Steam Workshop
@@ -165,7 +175,7 @@ gh attestation verify $zip --repo hvtk-lab/game-bridge `
 - [ ] Verify the unpacked Steam Workshop download matches the verified ZIP:
   ```powershell
   ./release/Test-Workshop.ps1 -Package $zip -SourceRef $ref -SourceCommit $commit `
-    -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3856046172"
+    -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3855394991"
   ```
 
 ### 4C. Close the Milestone
