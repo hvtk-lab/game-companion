@@ -1,8 +1,10 @@
+package hvtk.guide.model
+
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 
 @Serializable
@@ -97,7 +99,6 @@ fun TableSpec.rows(rules: Rules): List<List<String>> {
     require(result.all { it.size == head.size }) { "Wrong column count for $key" }
     return result
 }
-
 
 @PublishedApi internal fun validateText(value: JsonElement) {
     when (value) {

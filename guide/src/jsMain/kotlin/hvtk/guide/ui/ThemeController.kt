@@ -1,3 +1,6 @@
+package hvtk.guide.ui
+
+import hvtk.guide.model.Labels
 import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlinx.html.*
