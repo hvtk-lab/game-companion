@@ -98,15 +98,15 @@ Run the manifest checker against `game-bridge` (`<last-tag>..HEAD`):
   ```
 
 ### 3B. Draft Unified Player Changelog (English SSOT First)
-1. Check `workshop/known-issues.md` and update any newly fixed or discovered limitations.
+1. Check `workshop/known-issues.md` and follow `docs/CHANGELOG_STANDARD.md` (fixed sections, budgets, and BBCode rules).
 2. Run this preset AI prompt:
 ```text
-Draft `workshop/changelog/v<X.Y.Z>/en.bbcode` for <Mod Name> using ONLY these 3 inputs:
+Draft `workshop/changelog/v<X.Y.Z>/en.bbcode` for <Mod Name> following `docs/CHANGELOG_STANDARD.md` using ONLY these 3 inputs:
 1. Final Milestone Exit Criteria: <link to Milestone Issue>
 2. Net diff / cleaned PR list since <last-tag> across `hero-ai-server` and `game-bridge` (excluding `skip-changelog`)
-3. Previous player changelog: `workshop/changelog/v<prev>/en.bbcode` (match tone, BBCode formatting, and 4-7 highlight bullets)
+3. `workshop/known-issues.md`
 
-Do NOT list reverted or intermediate experiments. Keep it player-facing and concise. Stop for my review before translating.
+Do NOT list reverted or intermediate experiments. Keep it player-facing and within the line/char budgets. Stop for my review before translating.
 ```
 
 ### 3C. Audit Mod Description & Player Guide for Staleness
