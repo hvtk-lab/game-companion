@@ -95,8 +95,7 @@ Run the manifest checker against `game-bridge` (`<last-tag>..HEAD`):
 - Update matching `"src"` entries in `guide/src/jsMain/resources/content/*.json` if filenames changed.
 
 ### 3B. Draft Unified Player Changelog (English SSOT First)
-1. Check `workshop/known-issues.md` and follow `docs/CHANGELOG_STANDARD.md` (fixed sections, budgets, and BBCode rules).
-2. Run this preset AI prompt:
+Run this preset AI prompt (the agent reads `docs/CHANGELOG_STANDARD.md` and `workshop/known-issues.md` for you; review the draft before translating):
 ```text
 Read `game-companion/AGENTS.md` and `docs/CHANGELOG_STANDARD.md`, then draft `workshop/changelog/v<X.Y.Z>/en.bbcode` for <Mod Name> using ONLY these inputs:
 1. Final Milestone Exit Criteria: <link to Milestone Issue>
