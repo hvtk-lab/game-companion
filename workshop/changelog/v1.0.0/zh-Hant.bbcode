@@ -1,11 +1,17 @@
 [h2]1.0.0 — 首個穩定版本[/h2]
 
-[b]亮點[/b]
+[b]新增[/b]
 [list]
-[*]本機 AI 武將社交模擬（每週互動、相性、戰友情、關係衰減、結義、戀愛、婚姻以及情敵抉擇）。
-[*]遊戲內社交日誌與武將查詢（Alt+U，支援 EN/VI/ZH/JA/KO）及勢力與家族篩選。
-[*]TKManager (F10) 即時參數調整，並透過 Hvtk.Sidecar.Host 內建 Windows x64 Java 21 執行環境。
-[*]修復玩家原生關係／結義同步、多日追趕回合及快捷鍵衝突問題。
+[*][b]武將關係:[/b] 武將會結交朋友，累積戰友情，結義或發展戀情。羈絆可能隨時間淡化。
+[*][b]社交日誌與武將查詢:[/b] 按 Alt+U 查看戰役事件或查詢武將。社交視窗預設跟隨遊戲語言。
+[*][b]即時調整:[/b] 在 TKManager（F10）中調整模擬節奏。預設每個戰役年發生 15 次社交事件。
+[*][b]Windows 安裝:[/b] Windows x64 安裝包內建 Java。本機模擬隨遊戲啟動和結束。
 [/list]
 
-完整發佈說明：[url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.0.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.0.0[/url]
+[b]修復[/b]
+[list]
+[*]現在能辨識既有的結義關係，並在跳過多天時補算錯過的每週社交互動。
+[*]社交視窗改用 Alt+U 開啟，避免與任務快捷鍵衝突。也可以從 TKManager（F10）開啟。
+[/list]
+
+[url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.0.0]完整技術發行說明[/url]

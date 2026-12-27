@@ -1,18 +1,19 @@
-[h2]1.1.0 — Battle Capture & Architecture Refactor[/h2]
+[h2]1.1.0 — World Map Battle Records[/h2]
 
-[b]New Features[/b]
+[b]New[/b]
 [list]
-[*]Capture world-map delegated battles for both winning and losing sides, so AI-vs-AI and delegated battles across the map now build battlefield bonds and journal entries.
+[*][b]World map battles:[/b] Auto-resolved battles now record the participants on both sides, including battles between AI armies.
+[*][b]Battlefield bonds:[/b] Officers on both sides can now build battlefield bonds in these fights.
 [/list]
 
-[b]Bug Fixes[/b]
+[b]Fixed[/b]
 [list]
-[*]Fixed tactical battle participant capture so both winning and losing sides reliably record battle events.
+[*]Tactical battles now reliably record officers who took part on both sides.
 [/list]
 
-[b]Internal Improvements[/b]
+[b]Saves & Notes[/b]
 [list]
-[*]Refactored the social simulation engine and game bridge into feature-driven architectures with automated architecture tests (no gameplay or save-compatibility changes).
+[*]Close the game before updating. Campaign data is stored separately from the mod files.
 [/list]
 
-Full release notes: [url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.1.0]https://github.com/hvtk-lab/game-bridge/releases/tag/v1.1.0[/url]
+[url=https://github.com/hvtk-lab/game-bridge/releases/tag/v1.1.0]Full technical release notes[/url]
