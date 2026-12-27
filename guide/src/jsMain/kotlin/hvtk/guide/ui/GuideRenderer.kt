@@ -1,5 +1,6 @@
 package hvtk.guide.ui
 
+import hvtk.guide.config.GuideLinks
 import hvtk.guide.model.Guide
 import hvtk.guide.model.Labels
 import hvtk.guide.model.Rules
@@ -10,40 +11,35 @@ import kotlinx.browser.document
 import kotlinx.html.*
 import kotlinx.html.dom.append
 
-private const val git = "https://github.com/hvtk-lab/"
-private const val workshop = "https://steamcommunity.com/sharedfiles/filedetails/?id=3855394991"
-
-fun renderGuide(locale: String, languages: Map<String, String>, guide: Guide, rules: Rules) {
+fun renderGuide(locale: String, guide: Guide, rules: Rules, theme: ThemeController) {
     val labels = guide.meta
     document.body!!.append {
         header {
             nav {
                 b { i { +"義" }; span { +"HVTK Companion" } }
                 details {
-                    summary { +languages.getValue(locale) }
+                    summary { +GuideLinks.LANGUAGES.getValue(locale) }
                     div {
-                        for ((key, label) in languages) a("../$key/index.html") {
+                        for ((key, label) in GuideLinks.LANGUAGES) a("../$key/index.html") {
                             lang = key
                             if (key == locale) attributes["aria-current"] = "page"
                             +label
                         }
                     }
                 }
-                themePicker(labels)
+                theme.renderPicker(this, labels)
             }
             div("hero") {
                 div("kicker") {
                     +"${labels.title}　·　"
-                    a("${git}game-bridge/releases/tag/v${rules.version}") { +"${rules.version} ↗" }
+                    a(GuideLinks.bridgeReleaseTag(rules.version)) { +"${rules.version} ↗" }
                 }
                 h1 { +"Heroes Have Souls" }
                 p { +labels.intro }
                 details("upgrade") {
                     summary { +guide.upgrade.title }
                     ul { guide.upgrade.notes.forEach { li { +it } } }
-                    a("https://steamcommunity.com/sharedfiles/filedetails/changelog/3855394991") {
-                        +"${guide.upgrade.changelogLabel} ↗"
-                    }
+                    a(GuideLinks.STEAM_CHANGELOG) { +"${guide.upgrade.changelogLabel} ↗" }
                 }
             }
         }
@@ -82,9 +78,9 @@ fun renderGuide(locale: String, languages: Map<String, String>, guide: Guide, ru
                 button(classes = "zoom") { attributes["aria-pressed"] = "false"; img(alt = "") }
             }
             footer {
-                a(workshop) { +"Steam Workshop ↗" }
-                a("${git}hero-ai-contract/blob/main/docs/architecture/feature-map.md") { +"Feature Map ↗" }
-                a("${git}game-companion") { +"GitHub ↗" }
+                a(GuideLinks.STEAM_WORKSHOP) { +"Steam Workshop ↗" }
+                a(GuideLinks.FEATURE_MAP) { +"Feature Map ↗" }
+                a(GuideLinks.COMPANION_REPO) { +"GitHub ↗" }
             }
         }
     }
@@ -94,9 +90,7 @@ private fun FlowOrPhrasingContent.topicLink(topic: String, index: Int, text: Str
     a("#$topic") { span { +(index + 1).toString().padStart(2, '0') }; +text }
 }
 
-private fun ARTICLE.topic(
-    index: Int, section: Section, labels: Labels, rules: Rules
-) {
+private fun ARTICLE.topic(index: Int, section: Section, labels: Labels, rules: Rules) {
     id = section.id
     attributes["data-search-aliases"] = section.searchAliases.joinToString(" ")
     h2 {
@@ -111,12 +105,12 @@ private fun ARTICLE.topic(
     if (section.id == "start") {
         ol { section.bullets.forEach { li { +it } } }
         p {
-            a("https://steamcommunity.com/sharedfiles/filedetails/?id=3815704903") { +"TKUIKit ↗" }
+            a(GuideLinks.TKUIKIT_GUIDE) { +"TKUIKit ↗" }
             +"　"
-            a(workshop) { +"Steam Workshop ↗" }
+            a(GuideLinks.STEAM_WORKSHOP) { +"Steam Workshop ↗" }
         }
     } else ul { section.bullets.forEach { li { +it } } }
-    section.roadmapLabel?.let { label -> p { a("${git}hero-ai-contract/issues/32") { +"$label ↗" } } }
+    section.roadmapLabel?.let { label -> p { a(GuideLinks.RIVAL_CONTESTS_ISSUE) { +"$label ↗" } } }
     blockQuote { b { +labels.tryItLabel }; +section.tryIt }
     section.presets?.let { ruleTable(it, rules) }
     for (shot in section.allFigures()) {
@@ -143,7 +137,7 @@ private fun ARTICLE.topic(
             val resolved = url
                 .replace("{version}", "v${rules.version}")
                 .replace("{serverVersion}", "v${rules.serverVersion}")
-            a(git + resolved) {
+            a(GuideLinks.GITHUB_ORG + resolved) {
                 +"${labels.sourceLabel} · ${url.substringAfterLast('/')} ↗"
             }
         }

@@ -1,29 +1,26 @@
 package hvtk.guide
 
+import hvtk.guide.config.GuideLinks
 import hvtk.guide.model.Guide
 import hvtk.guide.model.Rules
 import hvtk.guide.model.readContent
 import hvtk.guide.model.validate
-import hvtk.guide.ui.bindControls
-import hvtk.guide.ui.initTheme
+import hvtk.guide.storage.Preferences
+import hvtk.guide.ui.ImageLightbox
+import hvtk.guide.ui.NavigationController
+import hvtk.guide.ui.ThemeController
 import hvtk.guide.ui.renderGuide
-import hvtk.guide.ui.stored
 import kotlinx.browser.document
 import kotlinx.browser.window
 import kotlin.js.Promise
 
-private val languages = mapOf(
-    "en" to "English", "zh-Hans" to "简体中文", "zh-Hant" to "繁體中文",
-    "ja" to "日本語", "ko" to "한국어", "vi" to "Tiếng Việt"
-)
-
-private fun preferredLanguage(): String {
-    stored("guide.lang")?.takeIf { it in languages }?.let { return it }
+private fun preferredLanguage(prefs: Preferences): String {
+    prefs.language?.takeIf { it in GuideLinks.LANGUAGES }?.let { return it }
     val browser = window.navigator.language.lowercase()
     if (browser.startsWith("zh")) {
         return if (Regex("hant|tw|hk|mo").containsMatchIn(browser)) "zh-Hant" else "zh-Hans"
     }
-    return browser.substringBefore('-').takeIf { it in languages } ?: "en"
+    return browser.substringBefore('-').takeIf { it in GuideLinks.LANGUAGES } ?: "en"
 }
 
 private fun load(file: String): Promise<String> =
@@ -33,22 +30,27 @@ private fun load(file: String): Promise<String> =
     }.unsafeCast<Promise<String>>()
 
 fun main() {
-    initTheme()
+    val prefs = Preferences()
+    val theme = ThemeController(prefs)
+    theme.init()
+
     val location = window.location
     val folder = location.pathname.removeSuffix("index.html").trimEnd('/').substringAfterLast('/')
-    if (folder !in languages) {
+    if (folder !in GuideLinks.LANGUAGES) {
         val prefix = if (folder == "heroes-have-souls") "" else "guide/heroes-have-souls/"
-        location.replace("$prefix${preferredLanguage()}/index.html${location.hash}")
+        location.replace("$prefix${preferredLanguage(prefs)}/index.html${location.hash}")
         return
     }
+
     Promise.all(arrayOf(load("rules.json"), load("content/$folder.json"))).then { (data, translation) ->
         val rules = readContent<Rules>(data)
         val guide = readContent<Guide>(translation)
-        guide.validate(rules.version)
+        guide.validate()
         document.documentElement!!.setAttribute("lang", folder)
         document.title = "Heroes Have Souls · ${guide.meta.title}"
-        renderGuide(folder, languages, guide, rules)
-        bindControls(folder)
+        renderGuide(folder, guide, rules, theme)
+        NavigationController(prefs).bind(folder)
+        ImageLightbox().bind()
     }.catch { error ->
         console.error(error)
         document.body!!.textContent = "Could not load Heroes Have Souls. Please reload the page."
