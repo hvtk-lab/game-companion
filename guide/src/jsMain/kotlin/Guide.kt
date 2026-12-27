@@ -40,7 +40,7 @@ fun main() {
         val guide = readContent<Guide>(translation)
         guide.validate(rules.version)
         document.documentElement!!.setAttribute("lang", folder)
-        document.title = "${guide.meta.modTitle} · ${guide.meta.title}"
+        document.title = "Heroes Have Souls · ${guide.meta.title}"
         renderGuide(folder, guide, rules)
         bindControls(folder)
     }.catch { error ->
@@ -72,7 +72,7 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
                     +"${labels.title}　·　"
                     a("${git}game-bridge/releases/tag/v${rules.version}") { +"${rules.version} ↗" }
                 }
-                h1 { +labels.modTitle }
+                h1 { +"Heroes Have Souls" }
                 p { +labels.intro }
             }
         }
