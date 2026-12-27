@@ -77,7 +77,7 @@ Prepare the English SSOT release update for <Mod Name> `v<X.Y.Z>` using ONLY the
 - `workshop/known-issues.md`
 
 Do both steps in English SSOT only, then stop for my review before translating:
-1. Draft `workshop/changelog/v<X.Y.Z>/en.bbcode` (player-facing, within line/char budgets, no reverted or internal experiments).
+1. Draft `workshop/changelog/<X.Y.Z>/en.bbcode` (player-facing, within line/char budgets, no reverted or internal experiments).
 2. Audit `workshop/description/en.bbcode`, `guide/src/jsMain/resources/content/en.json`, `guide/src/jsMain/resources/content/rules.json`, `workshop/images/raw/` (unused shots or stale captions), and `workshop/known-issues.md`. Answer:
    - Which existing statement is now FALSE?
    - Which new player-visible feature, setting, hotkey, or screenshot is MISSING?
@@ -93,7 +93,7 @@ Do both steps in English SSOT only, then stop for my review before translating:
 Once the English changelog, description, and guide changes are approved, run:
 ```text
 Translate the approved English SSOT changes in:
-- `workshop/changelog/v<X.Y.Z>/en.bbcode`
+- `workshop/changelog/<X.Y.Z>/en.bbcode`
 - `workshop/description/en.bbcode`
 - `guide/src/jsMain/resources/content/en.json`
 into `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko`.
@@ -112,7 +112,7 @@ Open 1 PR in `game-companion`, wait for `.github/workflows/pages.yml` (6-locale 
 
 - [ ] Upload the **exact unchanged verified ZIP contents** to Steam Workshop.
 - [ ] Upload updated screenshots from `workshop/images/raw/` (replacing stale ones).
-- [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/v<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
+- [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
 - [ ] After Steam finishes syncing, verify the unpacked Steam download against the verified ZIP (`game-bridge/release/README.md`):
   ```powershell
   ./release/Test-Workshop.ps1 -Package <zip> -SourceRef refs/tags/v<X.Y.Z> -SourceCommit <sha> `
