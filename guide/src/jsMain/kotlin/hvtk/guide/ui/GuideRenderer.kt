@@ -1,8 +1,10 @@
 package hvtk.guide.ui
 
+import hvtk.guide.config.GuideLanguage
 import hvtk.guide.config.GuideLinks
 import hvtk.guide.model.Guide
 import hvtk.guide.model.Labels
+import hvtk.guide.model.ReleaseTag
 import hvtk.guide.model.Rules
 import hvtk.guide.model.Section
 import hvtk.guide.model.TableSpec
@@ -11,28 +13,29 @@ import kotlinx.browser.document
 import kotlinx.html.*
 import kotlinx.html.dom.append
 
-fun renderGuide(locale: String, guide: Guide, rules: Rules, theme: ThemeController) {
+fun renderGuide(language: GuideLanguage, guide: Guide, rules: Rules, theme: ThemeController) {
     val labels = guide.meta
     document.body!!.append {
         header {
             nav {
                 b { i { +"義" }; span { +"HVTK Companion" } }
                 details {
-                    summary { +GuideLinks.LANGUAGES.getValue(locale) }
+                    summary { +language.label }
                     div {
-                        for ((key, label) in GuideLinks.LANGUAGES) a("../$key/index.html") {
-                            lang = key
-                            if (key == locale) attributes["aria-current"] = "page"
-                            +label
+                        for (option in GuideLanguage.entries) a("../${option.code}/index.html") {
+                            lang = option.code
+                            if (option == language) attributes["aria-current"] = "page"
+                            +option.label
                         }
                     }
                 }
                 theme.renderPicker(this, labels)
             }
             div("hero") {
+                val bridgeRelease = ReleaseTag(rules.version)
                 div("kicker") {
                     +"${labels.title}　·　"
-                    a(GuideLinks.bridgeReleaseTag(rules.version)) { +"${rules.version} ↗" }
+                    a(GuideLinks.bridgeReleaseTag(bridgeRelease)) { +"${bridgeRelease.version} ↗" }
                 }
                 h1 { +"Heroes Have Souls" }
                 p { +labels.intro }
@@ -133,10 +136,12 @@ private fun ARTICLE.topic(index: Int, section: Section, labels: Labels, rules: R
         }
         section.table?.let { ruleTable(it, rules) }
         code { +feature.api }
+        val bridgeTag = ReleaseTag(rules.version).tagName
+        val serverTag = ReleaseTag(rules.serverVersion).tagName
         for (url in feature.urls) {
             val resolved = url
-                .replace("{version}", "v${rules.version}")
-                .replace("{serverVersion}", "v${rules.serverVersion}")
+                .replace("{version}", bridgeTag)
+                .replace("{serverVersion}", serverTag)
             a(GuideLinks.GITHUB_ORG + resolved) {
                 +"${labels.sourceLabel} · ${url.substringAfterLast('/')} ↗"
             }

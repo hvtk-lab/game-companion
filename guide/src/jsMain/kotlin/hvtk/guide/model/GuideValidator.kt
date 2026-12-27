@@ -21,7 +21,6 @@ private val tables = mapOf(
     "settings" to "settings"
 )
 
-private val versionBadgePattern = Regex("\\d+\\.\\d+\\.\\d+")
 private val imagePathPattern = Regex("images/[A-Za-z0-9_-]+\\.png")
 
 fun Guide.validate() {
@@ -30,7 +29,7 @@ fun Guide.validate() {
     require(sections.map { it.group to it.id } == expected) { "Unexpected topic order or group" }
     for (section in sections) with(section) {
         require(bullets.isNotEmpty()) { "Missing bullets in $id" }
-        badge?.let { require(it.matches(versionBadgePattern)) { "Wrong badge in $id: $it" } }
+        badge?.let { ReleaseTag(it) }
         require(table?.key == tables[id]) { "Wrong table in $id" }
         require(presets?.key == (if (id == "settings") "presets" else null)) { "Wrong presets in $id" }
         allFigures().forEach { require(it.src.matches(imagePathPattern)) { it.src } }

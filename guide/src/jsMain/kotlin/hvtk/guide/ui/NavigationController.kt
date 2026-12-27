@@ -1,5 +1,6 @@
 package hvtk.guide.ui
 
+import hvtk.guide.config.GuideLanguage
 import hvtk.guide.search.SearchIndex
 import hvtk.guide.storage.Preferences
 import kotlinx.browser.document
@@ -11,8 +12,8 @@ import org.w3c.dom.Node
 import org.w3c.dom.asList
 
 class NavigationController(private val prefs: Preferences) {
-    fun bind(locale: String) {
-        prefs.language = locale
+    fun bind(language: GuideLanguage) {
+        prefs.language = language
         bindDevToggle()
         bindLanguageMenuDismiss()
         bindSearchAndToc()

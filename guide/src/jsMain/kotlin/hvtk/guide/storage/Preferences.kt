@@ -1,12 +1,13 @@
 package hvtk.guide.storage
 
+import hvtk.guide.config.GuideLanguage
 import kotlinx.browser.window
 
 class Preferences {
-    var language: String?
-        get() = read(KEY_LANG)
+    var language: GuideLanguage?
+        get() = GuideLanguage.fromCode(read(KEY_LANG))
         set(value) {
-            if (value != null) write(KEY_LANG, value)
+            if (value != null) write(KEY_LANG, value.code)
         }
 
     var devMode: Boolean
