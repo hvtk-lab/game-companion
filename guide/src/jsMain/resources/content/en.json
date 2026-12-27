@@ -419,7 +419,7 @@
   "upgrade": {
     "title": "Returning after an update?",
     "notes": [
-      "1.3.0 moved mod settings into the Social window and retired the old bridge configuration. In 1.4.0, use F10 → Heroes Have Souls for live settings.",
+      "1.3.0 consolidated mod settings under TKManager (F10) and retired the old bridge configuration. In 1.4.0, F10 → Heroes Have Souls organizes them into four single-page tabs.",
       "1.4.0 pins you in Lookup and adds Back navigation and Journal filters. Battle entries show both sides and troop counts when available.",
       "Loading an older save in 1.4.0 clears duplicate NPC romance entries and labels unmarried NPC courtships as Beloved."
     ],

@@ -418,9 +418,9 @@
   "upgrade": {
     "title": "Vừa cập nhật mod?",
     "notes": [
-      "Bản 1.3.0 gom cài đặt vào cửa sổ Giao hảo và bỏ cấu hình bridge cũ. Từ 1.4.0, mở F10 → Heroes Have Souls để chỉnh trực tiếp.",
+      "Bản 1.3.0 gom toàn bộ cài đặt mod vào TKManager (F10) và bỏ cấu hình bridge cũ. Từ 1.4.0, F10 → Heroes Have Souls sắp xếp chúng gọn gàng trong bốn tab một trang.",
       "Bản 1.4.0 ghim nhân vật của bạn trong Tra cứu, thêm nút Quay lại và bộ lọc Nhật ký. Mục chiến trận ghi cả hai phe và quân số khi có dữ liệu.",
-      "Khi tải bản lưu cũ trong 1.4.0, mod dọn mục tình cảm NPC trùng và đổi nhãn các cặp NPC chưa cưới thành Ý trung nhân."
+      "Khi tải bản lưu cũ trong 1.4.0, mod dọn mục tình cảm NPC trùng và đổi nhãn các cặp NPC chưa cưới thành Người thương."
     ],
     "changelogLabel": "Đọc đầy đủ ghi chú cập nhật trên Steam"
   }
