@@ -64,17 +64,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/01-GroupJournal_Campaign.png",
+          "src": "images/01-03-GroupJournal-JournalSocial.png",
           "alt": "訪問・口論・相性・リスク・好感度変化を表示する日誌。",
           "caption": "訪問や戦闘ごとの結果ラベルと詳細を確認できる日誌画面。"
         },
         {
-          "src": "images/14-GroupNPCRelation_NPCSpouse.png",
+          "src": "images/04-01-GroupNPCRelation-NPCSpouse.png",
           "alt": "武将プロフィールに表示される NPC 配偶者関係。",
           "caption": "NPC 同士の結婚は関係欄に直接表示され、ゲーム内にも記録されます。"
         },
         {
-          "src": "images/15-GroupNPCRelation_NPCSworn.png",
+          "src": "images/04-02-GroupNPCRelation-NPCSworn.png",
           "alt": "武将プロフィールに表示される NPC 義兄弟関係。",
           "caption": "NPC 同士の義兄弟関係が重複なく表示されます。"
         }
@@ -112,7 +112,7 @@
         "example": "相性10、関係値500で性格補正のない友人なら、基本の8%から2ポイント引きます。下限は5%なので、口論レベル1、2、3ではそれぞれ5%、6%、9%です。"
       },
       "figure": {
-        "src": "images/02-journal-conflict.png",
+        "src": "images/01-03-GroupJournal-JournalSocial.png",
         "alt": "袁紹と沮授が訪問中に口論（−15）。",
         "caption": "非推奨の 1.0 スクリーンショット — 袁紹と沮授が訪問中に口論（−15）。日誌には実際に失った好感度が記録されます。残り8なら−8です。"
       }
@@ -173,7 +173,7 @@
         ]
       },
       "figure": {
-        "src": "images/03-journal-battle.png",
+        "src": "images/01-05-GroupJournal-JournalBattle.png",
         "alt": "上党で12人の武将が共に勝利。",
         "caption": "非推奨の 1.1 スクリーンショット — 上党で12人の武将が共に勝利。マップ上の自動戦闘による勝利の記録。対象の味方が12人なら66組になります。"
       }
@@ -226,22 +226,22 @@
       },
       "figures": [
         {
-          "src": "images/06-GroupProposal_Marriage.png",
+          "src": "images/02-01-GroupProposal-ProposeSpouse.png",
           "alt": "結婚提案の画面。",
           "caption": "条件を満たせば告白を経ずに結婚を申し込まれることもあります。"
         },
         {
-          "src": "images/07-GroupMilestone_Spouse.png",
+          "src": "images/02-02-GroupProposal-BecomeSpouse.png",
           "alt": "結婚の演出画面。",
           "caption": "承諾した結婚は選んだ相手に正しく結び付き、ゲームに記録されます。"
         },
         {
-          "src": "images/08-GroupProposal_Sworn.png",
+          "src": "images/02-03-GroupProposal-ProposeSworn.png",
           "alt": "義兄弟提案の画面。",
           "caption": "親しい武将同士は性別に関わらず義兄弟を提案でき、NPC の上限は初期値3人です。"
         },
         {
-          "src": "images/09-GroupMilestone_Sworn.png",
+          "src": "images/02-04-GroupProposal-BecomeSworn.png",
           "alt": "義兄弟の契り演出。",
           "caption": "義兄弟はゲーム内イベントを再生し、時間による関係低下の対象外になります。"
         }
@@ -264,17 +264,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/10-GroupRival_JournalCrush.png",
+          "src": "images/01-02-GroupJournal-LookupNPC.png",
           "alt": "検索画面の意中の人ボタンとバッジ。",
           "caption": "検索画面で意中の人を指定すると、点数や NPC 関係、恋敵イベントを追えます。"
         },
         {
-          "src": "images/11-GroupRival_Prompt.png",
+          "src": "images/03-01-GroupRival-Prompt.png",
           "alt": "4択の恋敵イベント画面。",
           "caption": "NPC が意中の人に迫ったとき、委ねる・挑戦・祝福・拒否から選べます。"
         },
         {
-          "src": "images/12-GroupRival_ProfileSpouse.png",
+          "src": "images/03-02-GroupRival-ProfileSpouse.png",
           "alt": "プロフィールに表示された恋敵の結果。",
           "caption": "恋敵が成功または祝福されると、新しい関係がプロフィールに表示されます。"
         }

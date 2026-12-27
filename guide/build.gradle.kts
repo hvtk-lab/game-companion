@@ -26,4 +26,8 @@ tasks.named<ProcessResources>("jsProcessResources") {
             expand("root" to "../".repeat(path.count { it == '/' } + if (path.isEmpty()) 0 else 1))
         }
     }
+    from(rootProject.file("workshop/images/raw")) {
+        include("*.png")
+        into("assets/images")
+    }
 }

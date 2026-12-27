@@ -64,17 +64,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/01-GroupJournal_Campaign.png",
+          "src": "images/01-03-GroupJournal-JournalSocial.png",
           "alt": "显示拜访、争执、相性、风险与好感变化的战役日志。",
           "caption": "战役日志为每次拜访或战斗提供结构化的结果标签与详情。"
         },
         {
-          "src": "images/14-GroupNPCRelation_NPCSpouse.png",
+          "src": "images/04-01-GroupNPCRelation-NPCSpouse.png",
           "alt": "武将资料中的 NPC 配偶关系。",
           "caption": "NPC 婚姻直接显示在关系栏中，并同步写入游戏系统。"
         },
         {
-          "src": "images/15-GroupNPCRelation_NPCSworn.png",
+          "src": "images/04-02-GroupNPCRelation-NPCSworn.png",
           "alt": "武将资料中的 NPC 结义关系。",
           "caption": "NPC 结义关系直接显示在关系栏中，不再出现重复条目。"
         }
@@ -112,7 +112,7 @@
         "example": "例如相性10、关系500点的朋友，没有性格修正时，基础概率8%减去2个百分点。由于最低为5%，冲突等级1、2、3的概率分别是5%、6%、9%。"
       },
       "figure": {
-        "src": "images/02-journal-conflict.png",
+        "src": "images/01-03-GroupJournal-JournalSocial.png",
         "alt": "袁绍与沮授在拜访中发生争执（−15）。",
         "caption": "已弃用的 1.0 截图 — 袁绍与沮授在拜访中发生争执（−15）。日志显示实际损失。原有8点好感时，同样的争吵只会显示−8。"
       }
@@ -173,7 +173,7 @@
         ]
       },
       "figure": {
-        "src": "images/03-journal-battle.png",
+        "src": "images/01-05-GroupJournal-JournalBattle.png",
         "alt": "十二名武将在上党共同获胜。",
         "caption": "已弃用的 1.1 截图 — 十二名武将在上党共同获胜。日志记录地图上自动结算的胜利。十二名符合条件的队友可以组成66对。"
       }
@@ -226,22 +226,22 @@
       },
       "figures": [
         {
-          "src": "images/06-GroupProposal_Marriage.png",
+          "src": "images/02-01-GroupProposal-ProposeSpouse.png",
           "alt": "求婚提示窗口。",
           "caption": "符合条件时，武将可以不经表白直接求婚。"
         },
         {
-          "src": "images/07-GroupMilestone_Spouse.png",
+          "src": "images/02-02-GroupProposal-BecomeSpouse.png",
           "alt": "结婚里程碑过场。",
           "caption": "接受的婚姻会准确绑定所选武将，并写入游戏配偶关系。"
         },
         {
-          "src": "images/08-GroupProposal_Sworn.png",
+          "src": "images/02-03-GroupProposal-ProposeSworn.png",
           "alt": "结义提议窗口。",
           "caption": "亲近的武将可无视性别提议结义，NPC 默认最多三个槽位。"
         },
         {
-          "src": "images/09-GroupMilestone_Sworn.png",
+          "src": "images/02-04-GroupProposal-BecomeSworn.png",
           "alt": "结义仪式过场。",
           "caption": "结义会触发游戏原生事件，且关系不受时间衰减影响。"
         }
@@ -264,17 +264,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/10-GroupRival_JournalCrush.png",
+          "src": "images/01-02-GroupJournal-LookupNPC.png",
           "alt": "查询界面中的标记心上人按钮与徽章。",
           "caption": "在查询界面标记心上人，方便跟踪其点数、NPC 关系与情敌事件。"
         },
         {
-          "src": "images/11-GroupRival_Prompt.png",
+          "src": "images/03-01-GroupRival-Prompt.png",
           "alt": "四选一情敌事件窗口。",
           "caption": "当 NPC 追求你的心上人时，可选择由对方决定、挑战、祝福或拒绝。"
         },
         {
-          "src": "images/12-GroupRival_ProfileSpouse.png",
+          "src": "images/03-02-GroupRival-ProfileSpouse.png",
           "alt": "武将资料中的情敌事件结果。",
           "caption": "如果情敌成功或获得祝福，新关系会直接显示在武将资料中。"
         }

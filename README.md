@@ -17,8 +17,8 @@ Direct links such as `guide/heroes-have-souls/vi/#battle` override that choice.
 
 Edit translations in `guide/src/jsMain/resources/content`. Keep group and topic IDs
 consistent across locales. Shared values and source links live in `rules.json`.
-Place optional screenshots in `assets/images` and add a `figure` with translated
-alt text and caption in each locale.
+Place optional screenshots in `workshop/images/raw` (copied to `assets/images`
+during the guide build) and add a `figure` with translated alt text and caption in each locale.
 
 The [Pages workflow](.github/workflows/pages.yml) builds the browser distribution
 and checks all six translations in headless Chrome on pull requests to main.

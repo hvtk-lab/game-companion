@@ -1,0 +1,118 @@
+[
+  {
+    "file": "01-01-GroupJournal-LookupPlayer.png",
+    "group": "Journal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": [
+      "Windows/SocialWindow.cs",
+      "Formatting/LookupDetailFormatter.cs",
+      "Windows/StatusIcons.cs"
+    ]
+  },
+  {
+    "file": "01-02-GroupJournal-LookupNPC.png",
+    "group": "Journal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": [
+      "Windows/SocialWindow.cs",
+      "Formatting/LookupDetailFormatter.cs",
+      "Windows/StatusIcons.cs"
+    ]
+  },
+  {
+    "file": "01-03-GroupJournal-JournalSocial.png",
+    "group": "Journal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": [
+      "Windows/SocialWindow.cs",
+      "Formatting/JournalEventFormatter.cs"
+    ]
+  },
+  {
+    "file": "01-04-GroupJournal-JournalMilestone.png",
+    "group": "Journal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": [
+      "Windows/SocialWindow.cs",
+      "Formatting/JournalEventFormatter.cs"
+    ]
+  },
+  {
+    "file": "01-05-GroupJournal-JournalBattle.png",
+    "group": "Journal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": [
+      "Windows/SocialWindow.cs",
+      "Formatting/JournalEventFormatter.cs"
+    ]
+  },
+  {
+    "file": "01-06-GroupJournal-LookupEvents.png",
+    "group": "Journal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": [
+      "Windows/SocialWindow.cs",
+      "Formatting/JournalEventFormatter.cs"
+    ]
+  },
+  {
+    "file": "02-01-GroupProposal-ProposeSpouse.png",
+    "group": "Proposal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": ["Windows/ChoiceWindow.cs"]
+  },
+  {
+    "file": "02-02-GroupProposal-BecomeSpouse.png",
+    "group": "Proposal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": []
+  },
+  {
+    "file": "02-03-GroupProposal-ProposeSworn.png",
+    "group": "Proposal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": ["Windows/ChoiceWindow.cs"]
+  },
+  {
+    "file": "02-04-GroupProposal-BecomeSworn.png",
+    "group": "Proposal",
+    "capturedAt": "v1.4.0",
+    "uiFiles": []
+  },
+  {
+    "file": "03-01-GroupRival-Prompt.png",
+    "group": "Rival",
+    "capturedAt": "v1.3.0",
+    "uiFiles": ["Windows/ChoiceWindow.cs"]
+  },
+  {
+    "file": "03-02-GroupRival-ProfileSpouse.png",
+    "group": "Rival",
+    "capturedAt": "v1.3.0",
+    "uiFiles": []
+  },
+  {
+    "file": "04-01-GroupNPCRelation-NPCSpouse.png",
+    "group": "NPCRelation",
+    "capturedAt": "v1.3.0",
+    "uiFiles": []
+  },
+  {
+    "file": "04-02-GroupNPCRelation-NPCSworn.png",
+    "group": "NPCRelation",
+    "capturedAt": "v1.3.0",
+    "uiFiles": []
+  },
+  {
+    "file": "05-01-GroupConfig-Simulation.png",
+    "group": "Config",
+    "capturedAt": "v1.4.0",
+    "uiFiles": ["Config/SocialConfig.cs"]
+  },
+  {
+    "file": "05-02-GroupConfig-Proposals.png",
+    "group": "Config",
+    "capturedAt": "v1.4.0",
+    "uiFiles": ["Config/SocialConfig.cs"]
+  }
+]

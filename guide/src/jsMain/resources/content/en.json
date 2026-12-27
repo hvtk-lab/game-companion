@@ -64,17 +64,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/01-GroupJournal_Campaign.png",
+          "src": "images/01-03-GroupJournal-JournalSocial.png",
           "alt": "Campaign Journal showing visits, disagreements, compatibility, risk and favor changes.",
           "caption": "Campaign Journal with structured outcome tags and supporting details for each visit or battle."
         },
         {
-          "src": "images/14-GroupNPCRelation_NPCSpouse.png",
+          "src": "images/04-01-GroupNPCRelation-NPCSpouse.png",
           "alt": "NPC spouse connection shown on an officer's profile.",
           "caption": "NPC marriages appear directly under Connections and are recorded in the game's relationship system."
         },
         {
-          "src": "images/15-GroupNPCRelation_NPCSworn.png",
+          "src": "images/04-02-GroupNPCRelation-NPCSworn.png",
           "alt": "NPC sworn bond shown on an officer's profile.",
           "caption": "NPC sworn bonds appear under Connections without duplicate entries."
         }
@@ -113,7 +113,7 @@
         "example": "At compatibility 10, two friends with 500 points and no trait modifiers have a base risk of 8%. Subtract 2 points. Conflict levels 1, 2 and 3 give 5%, 6% and 9% after applying the minimum."
       },
       "figure": {
-        "src": "images/02-journal-conflict.png",
+        "src": "images/01-03-GroupJournal-JournalSocial.png",
         "alt": "Yuan Shao and Ju Shou disagree during a visit (−15).",
         "caption": "Deprecated 1.0 screenshot — Yuan Shao and Ju Shou disagree during a visit (−15). The Journal shows the actual favor lost. With 8 favor, the same argument would show −8."
       }
@@ -176,7 +176,7 @@
         ]
       },
       "figure": {
-        "src": "images/03-journal-battle.png",
+        "src": "images/01-05-GroupJournal-JournalBattle.png",
         "alt": "Twelve officers won together at Shangdang.",
         "caption": "Deprecated 1.1 screenshot — Twelve officers won together at Shangdang. An auto-resolved world-map victory in the Journal. Twelve eligible allies produce 66 distinct pairs."
       }
@@ -229,22 +229,22 @@
       },
       "figures": [
         {
-          "src": "images/06-GroupProposal_Marriage.png",
+          "src": "images/02-01-GroupProposal-ProposeSpouse.png",
           "alt": "Marriage proposal prompt.",
           "caption": "Officers can propose marriage directly without an earlier confession once eligible."
         },
         {
-          "src": "images/07-GroupMilestone_Spouse.png",
+          "src": "images/02-02-GroupProposal-BecomeSpouse.png",
           "alt": "Marriage milestone cutscene.",
           "caption": "Accepted marriages bind directly to the chosen officer and write the spouse bond into the game."
         },
         {
-          "src": "images/08-GroupProposal_Sworn.png",
+          "src": "images/02-03-GroupProposal-ProposeSworn.png",
           "alt": "Sworn sibling proposal prompt.",
           "caption": "Close allies can propose a sworn oath regardless of gender, using up to three NPC slots by default."
         },
         {
-          "src": "images/09-GroupMilestone_Sworn.png",
+          "src": "images/02-04-GroupProposal-BecomeSworn.png",
           "alt": "Sworn oath cutscene.",
           "caption": "Sworn siblings trigger the in-game oath event and are exempt from relationship decay."
         }
@@ -267,17 +267,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/10-GroupRival_JournalCrush.png",
+          "src": "images/01-02-GroupJournal-LookupNPC.png",
           "alt": "Mark as Crush toggle and Crush badge in Lookup.",
           "caption": "Mark an officer as a Crush in Lookup to track their scores, NPC connections and rival events."
         },
         {
-          "src": "images/11-GroupRival_Prompt.png",
+          "src": "images/03-01-GroupRival-Prompt.png",
           "alt": "Four-option love rival prompt.",
           "caption": "When an NPC pursues your crush, choose to let them decide, challenge, bless or reject."
         },
         {
-          "src": "images/12-GroupRival_ProfileSpouse.png",
+          "src": "images/03-02-GroupRival-ProfileSpouse.png",
           "alt": "Rival outcome shown in the officer's profile.",
           "caption": "If a rival succeeds or is blessed, their new bond appears directly in the officer's profile."
         }
