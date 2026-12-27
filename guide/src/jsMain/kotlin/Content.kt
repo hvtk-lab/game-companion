@@ -10,7 +10,7 @@ data class Guide(val meta: Labels, val groups: List<Group>, val sections: List<S
 
 @Serializable
 data class Labels(
-    val title: String, val intro: String, val searchPlaceholder: String,
+    val modTitle: String, val title: String, val intro: String, val searchPlaceholder: String,
     val devToggle: String, val tocTitle: String, val emptyState: String,
     val tryItLabel: String, val sourceLabel: String, val close: String,
     val theme: String, val system: String, val light: String, val dark: String
