@@ -31,6 +31,10 @@
 - **Behavior:** Mod-formed `NPC ↔ NPC` Sworn Brotherhood writes the native sworn bond and persists across save/reload, but does not yet trigger the base game's passive/skill settlement effects.
 - **Status:** Tracked for a follow-up milestone.
 
+### 6. Officers on the march can appear in social visits
+- **Behavior:** Officers currently marching on the world map can still be selected for same-province social visits.
+- **Status:** Known minor simulation limitation.
+
 ---
 
 ## Resolved / Historical Notes (Reference Only)
