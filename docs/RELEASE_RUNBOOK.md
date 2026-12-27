@@ -109,14 +109,20 @@ Do NOT list reverted or intermediate experiments. Keep it player-facing and with
 ### 3C. Audit Mod Description & Player Guide for Staleness
 Run this preset AI prompt:
 ```text
-Compare `git diff <last-tag>..HEAD --stat` (plus the Milestone Exit Criteria) against:
+Read `game-companion/AGENTS.md` and compare the net changes across ALL relevant repos:
+- `../hero-ai-server`: `git diff <server-last-tag>..HEAD --stat` (plus key merged PRs)
+- `../game-bridge`: `git diff <bridge-last-tag>..HEAD --stat` (plus key merged PRs)
+- Milestone Exit Criteria: <link to Milestone Issue>
+
+Audit these English SSOT files in `game-companion`:
 - `workshop/description/en.bbcode`
-- `guide/src/jsMain/resources/content/en/` and `guide/src/jsMain/resources/content/rules.json`
+- `guide/src/jsMain/resources/content/en.json` and `guide/src/jsMain/resources/content/rules.json`
+- `workshop/images/raw/` (check which screenshots are not yet shown or have outdated captions)
 - `workshop/known-issues.md`
 
 Answer only 3 questions:
 1. Which existing statement is now FALSE?
-2. Which new player-visible feature, setting, or hotkey is MISSING?
+2. Which new player-visible feature, setting, hotkey, or screenshot is MISSING?
 3. Which limitation belongs in `workshop/known-issues.md`?
 
 Propose minimal edits to the English SSOT files first and wait for my approval.
@@ -128,7 +134,7 @@ Once `en.bbcode` and English guide content are approved, run this preset AI prom
 Translate the approved English SSOT changes in:
 - `workshop/changelog/v<X.Y.Z>/en.bbcode`
 - `workshop/description/en.bbcode`
-- `guide/src/jsMain/resources/content/en/`
+- `guide/src/jsMain/resources/content/en.json`
 into `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko`.
 Preserve Steam BBCode tags, real newlines, topic IDs, and key parity across all 6 locales.
 ```
