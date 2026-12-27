@@ -38,15 +38,17 @@
       "group": "start",
       "title": "Install & connect",
       "question": "How do I start?",
-      "tldr": "Enable both mods, restart and open Alt+U in a campaign.",
+      "tldr": "Get from installation to your first look at an officer’s relationships.",
       "bullets": [
-        "Follow the TKUIKit installation guide to set up the loader.",
-        "Subscribe to Heroes Have Souls on Steam, enable both mods, then restart the game.",
-        "Load a campaign and press Alt+U. You can close the panel while officers keep meeting.",
-        "Since 1.2.0, the mod uses a single BepInEx entry point in TKManager (F10)."
+        "Install TKUIKit and its loader using the guide linked below.",
+        "Subscribe to Heroes Have Souls, enable both mods, and restart the game.",
+        "Load a campaign and open the Social window with Alt+U. You can also choose Open under F10 → Heroes Have Souls in TKManager."
       ],
-      "tryIt": "Look up a familiar officer, then refresh the Journal to check the connection.",
-      "badge": "1.2.0"
+      "tryIt": "In Lookup, select your pinned character. Open Connections and follow one officer. Check that officer’s Events, then open the campaign Journal to see what happened across the campaign.",
+      "badge": "1.2.0",
+      "searchAliases": [
+        "install setup loader TKUIKit hotkey shortcut Alt U BepInEx"
+      ]
     },
     {
       "id": "journal",
@@ -88,6 +90,9 @@
           "alt": "NPC sworn bond shown on an officer's profile.",
           "caption": "NPC sworn bonds appear under Connections without duplicate entries."
         }
+      ],
+      "searchAliases": [
+        "campaign log event history officer profile relationship family faction battle journal"
       ]
     },
     {
@@ -100,11 +105,7 @@
         "Officers need to be in the same province.",
         "Each officer can visit once per round.",
         "The default interval is seven days.",
-        "Long trips catch up at most eight rounds using the roster and locations at your destination.",
-        "Same city multiplies selection weight by 1.5, same faction by 1.35. These affect who meets, not the outcome.",
-        "Harmony gives 15–35 favor plus compatibility divided by 4 (truncate, then limit to −10…+15). Beloved/Lover pairs multiply by 1.35 and round. Minimum gain is 6. Social compatibility rises by 1 only if total compatibility is nonnegative.",
-        "Conflict costs up to 15 favor and 2 social compatibility. Favor stops at 0 normally, or can drop to −900 if favor is already negative or the pair is Hostile.",
-        "Set ConflictLevel to 0 (Off) to disable arguments completely. At levels 1–3, add the modifiers to the base, multiply by ConflictLevel, round and limit to 5–50%. Each full 250 points reduces risk by one point for friends and romantic pairs."
+        "Long trips catch up at most eight rounds using the roster and locations at your destination."
       ],
       "tryIt": "Travel from day 100 just after a round to day 117. Look for entries on days 107 and 114. The next round is due on day 121.",
       "badge": "1.4.0",
@@ -126,7 +127,13 @@
         "src": "images/01-03-GroupJournal-JournalSocial.png",
         "alt": "Campaign Journal showing social visits, disagreements, compatibility and favor changes.",
         "caption": "Campaign Journal recording social visits and disagreements with compatibility, risk and favor changes."
-      }
+      },
+      "referenceBullets": [
+        "Same city multiplies selection weight by 1.5, same faction by 1.35. These affect who meets, not the outcome.",
+        "Harmony gives 15–35 favor plus compatibility divided by 4 (truncate, then limit to −10…+15). Beloved/Lover pairs multiply by 1.35 and round. Minimum gain is 6. Social compatibility rises by 1 only if total compatibility is nonnegative.",
+        "Conflict costs up to 15 favor and 2 social compatibility. Favor stops at 0 normally, or can drop to −900 if favor is already negative or the pair is Hostile.",
+        "Set ConflictLevel to 0 (Off) to disable arguments completely. At levels 1–3, add the modifiers to the base, multiply by ConflictLevel, round and limit to 5–50%. Each full 250 points reduces risk by one point for friends and romantic pairs."
+      ]
     },
     {
       "id": "compatibility",
@@ -135,10 +142,10 @@
       "question": "What makes two officers compatible?",
       "tldr": "Compatibility changes how visits go and whether a pair can reach a milestone. It is separate from relationship points.",
       "bullets": [
-        "Add the base score (−100 to +100), social history (−10 to +6) and shared battles (0 to +18).",
-        "Within one tier, use the first matching specialty bonus. A gap of two tiers costs 6 points, a wider gap costs 14 instead."
+        "Shared experiences and traits shape how well officers get along. That affects how a visit goes and whether a bond can progress.",
+        "Use compatibility alongside relationship points when comparing two officers."
       ],
-      "tryIt": "Two officers serving the same lord with one shared hobby start with +16 before other factors. One victory brings that to +19.",
+      "tryIt": "Compare two officers from the same faction, then inspect a pair that has fought together. Look for differences in compatibility and relationship points.",
       "table": {
         "key": "base",
         "head": [
@@ -154,7 +161,11 @@
           "Jealous of a higher tier",
           "Indifference"
         ]
-      }
+      },
+      "referenceBullets": [
+        "Add the base score (−100 to +100), social history (−10 to +6) and shared battles (0 to +18).",
+        "Within one tier, use the first matching specialty bonus. A gap of two tiers costs 6 points, a wider gap costs 14 instead."
+      ]
     },
     {
       "id": "battle",
@@ -196,31 +207,34 @@
       "group": "mechanics",
       "title": "Friendship & decay",
       "question": "Can close friends drift apart?",
-      "tldr": "Relationships are directional (−6 to 7) and sync with the base game's native bonds and hostility.",
+      "tldr": "You can follow how each officer feels about the other and see why a friendship might fade.",
       "bullets": [
-        "Feelings can be one-sided—one officer can warm up while the other holds a grudge.",
+        "A relationship level summarizes one officer’s stance toward the other. A friendship can warm up in one direction while a grudge persists in the other.",
+        "A special bond, such as Spouse or Sworn Sibling, shows what the game has recorded between the pair.",
+        "Compatibility helps explain how well the next visit might go. Check it alongside the relationship level and any special bond."
+      ],
+      "tryIt": "In Lookup, open an officer’s Connections and select someone they are close to. Compare the relationship in the other officer’s view, then use Back to return to the first officer.",
+      "badge": "1.4.0",
+      "referenceBullets": [
         "Positive levels: Unacquainted (0–99), Acquaintance (100–299), Friend (300–599), Close Friend (600–999), Deep Bond (1,000–1,299), Legendary Bond (1,300+), plus sworn Kindred (1,600+) and Lifebound (2,500+).",
         "Negative levels: At Odds (−50), Grudge (−150), Antagonistic (−300), Bitter Enemies (−500), Mortal Enemies (−700) and Blood Feud (−900 or lower).",
         "Arguments can cost points. After more than 372 days apart, monthly checks may reduce positive scores. Spouses, sworn siblings, parents, children and siblings are exempt from decay."
       ],
-      "tryIt": "Follow a pair just above 600 points. Check their last visit before blaming time apart.",
-      "badge": "1.4.0"
+      "searchAliases": [
+        "one sided relationships directed stance bond bond type relationship points decay hostility"
+      ]
     },
     {
       "id": "proposals",
       "group": "milestones",
       "title": "Proposals",
       "question": "When can officers confess, marry or swear an oath?",
-      "tldr": "Each month both officers must be present and eligible. Player proposals are guaranteed once you pass the higher threshold.",
+      "tldr": "Eligible proposals to the player skip the chance roll at the monthly check. NPC couples still roll for their milestones.",
       "bullets": [
-        "NPC ↔ NPC checks keep a monthly chance roll (5% floor). NPC → Player proposals skip the roll and require +100 points and +4 compatibility above NPC thresholds, unless disabled under F10 → Proposals.",
-        "High relationship scores ease the compatibility requirement. Strong bonds (1,150+ points) can propose marriage directly without an earlier confession.",
-        "Cooldowns: 6 months after a player proposal prompt or decline; 3 months after an NPC missed roll. Divorced pairs do not re-propose; widowed officers become eligible again.",
-        "Bond priority is Spouse > Beloved / Lover > Sworn. Unmarried courtships unify as Beloved; a pair cannot hold both a sworn bond and a romantic bond.",
-        "Player-marked crushes never receive sworn-sibling proposals. Romance requires opposite genders, ages 18+ when known, and by default an age gap of at most 15 years.",
-        "Oaths require age 16+ when known and NPCs have three slots by default. Player and NPC bonds apply directly to the accepted officer and persist across reloads."
+        "Higher relationship points ease the compatibility requirement. A strong pair can qualify for a direct marriage proposal.",
+        "Marriage or romance takes priority over a sworn bond. The same pair cannot hold both bonds."
       ],
-      "tryIt": "Compare the NPC and Player columns below. If a player pair meets the threshold with no cooldown or conflicting bond, the prompt arrives next month.",
+      "tryIt": "Open F10 → Proposals and check the matching toggle. Look at the pair’s Connections before advancing to the monthly check. The starting thresholds are under Technical details.",
       "badge": "1.4.0",
       "table": {
         "key": "thresholds",
@@ -258,6 +272,22 @@
           "alt": "Sworn oath cutscene.",
           "caption": "Sworn siblings trigger the in-game oath event and are exempt from relationship decay."
         }
+      ],
+      "referenceBullets": [
+        "NPC ↔ NPC checks keep a monthly chance roll (5% floor). NPC → Player proposals skip the roll and require +100 points and +4 compatibility above NPC thresholds, unless disabled under F10 → Proposals.",
+        "High relationship scores ease the compatibility requirement. Strong bonds (1,150+ points) can propose marriage directly without an earlier confession.",
+        "Cooldowns: 6 months after a player proposal prompt or decline; 3 months after an NPC missed roll. Divorced pairs do not re-propose; widowed officers become eligible again.",
+        "Player-marked crushes never receive sworn-sibling proposals. Romance requires opposite genders, ages 18+ when known, and by default an age gap of at most 15 years.",
+        "Oaths require age 16+ when known and NPCs have three slots by default. Player and NPC bonds apply directly to the accepted officer and persist across reloads."
+      ],
+      "answers": [
+        {
+          "title": "Why didn’t I get a prompt?",
+          "text": "Check the matching player toggle in F10 → Proposals. Both officers must be present, the pair must be out of cooldown, and age, bond, slot, score, and compatibility rules still apply."
+        }
+      ],
+      "searchAliases": [
+        "why no proposal not getting prompts waiting confession marriage oath sworn eligibility"
       ]
     },
     {
@@ -265,16 +295,17 @@
       "group": "milestones",
       "title": "Love rivals",
       "question": "Can a rival pursue someone I like?",
-      "tldr": "Yes. Mark a Crush in Lookup to trigger rival prompts, and choose from four responses when an NPC makes a move.",
+      "tldr": "Mark an officer as a Crush in Lookup to qualify for rival alerts and unlock Reject on their prompts.",
       "bullets": [
-        "Marking an officer as a Crush in Lookup adds a Crush badge, triggers rival prompts regardless of gender or points, and blocks sworn-sibling proposals with them.",
-        "Family members, sworn siblings and romantic partners cannot be marked as a Crush—Lookup shows your bond badge instead, and stale marks clear automatically.",
-        "Without a Crush mark, the player and target must have known opposite genders and either be Close Friend or Beloved/Lover or reach 600+ points in the game or mod.",
-        "Let them decide compares points and compatibility. Challenge simulates a single contest. Bless lets the couple proceed.",
-        "Reject blocks the rival's proposal for 3 months with no relationship penalty.",
-        "Planned (not in 1.4.0): contest a successful proposal in a best-of-three duel, debate and army battle."
+        "Mark as Crush lets the officer qualify for rival alerts regardless of their gender or relationship points with you. It also blocks sworn-sibling proposals with that officer.",
+        "Family members, sworn siblings, and romantic partners already have a bond badge in Lookup. Stale Crush marks clear automatically.",
+        "Without a mark, alerts require known opposite genders and either Close Friend, Beloved, Lover, or at least 600 points in the game or mod.",
+        "Let them decide compares the candidates’ points and compatibility.",
+        "Challenge runs a single simulated contest.",
+        "Bless lets the couple proceed.",
+        "Reject blocks the rival’s proposal for 3 months without a relationship penalty."
       ],
-      "tryIt": "Mark an officer as a Crush in Lookup, then watch for the four-option rival prompt during monthly romance checks.",
+      "tryIt": "If a rival prompt appears, choose Let them decide and check the officer’s profile for the outcome.",
       "badge": "1.4.0",
       "figures": [
         {
@@ -292,6 +323,10 @@
           "alt": "Rival outcome shown in the officer's profile.",
           "caption": "If a rival succeeds or is blessed, their new bond appears directly in the officer's profile."
         }
+      ],
+      "roadmapLabel": "Planned playable rival contests",
+      "searchAliases": [
+        "Mark as Crush love rival contest reject"
       ]
     },
     {
@@ -301,12 +336,13 @@
       "question": "How do I change the pace?",
       "tldr": "Settings are organized into four single-page tabs under F10 → Heroes Have Souls in TKManager.",
       "bullets": [
-        "Simulation holds the six numeric pacing sliders (including ConflictLevel 0–3, where 0 turns conflicts Off). All changes apply live to upcoming rounds and carry over across campaigns.",
-        "Proposals lets you toggle player sworn and player romance prompts separately without stopping NPC–NPC milestones.",
-        "Interface lets you switch display language live (no restart needed), choose the hotkey modifier and hide NPC milestone banners; Hotkeys sets the main key.",
-        "Advanced sidecar overrides use HVTK_PORT, HVTK_LAUNCHER_PATH and HVTK_DB_PATH environment variables (or BepInEx/config/hvtk.env). Restart the game after editing."
+        "Yearly social activity sets the target interactions per officer each campaign year.",
+        "Simulation round interval sets how many in-game days pass between batches of interactions.",
+        "Conflict frequency runs from Off to High. Turn it Off for visits without arguments. Simulation changes apply to upcoming rounds and carry over across campaigns.",
+        "In Proposals, turn your sworn or romance prompts on or off independently. NPC couples can still form bonds.",
+        "Use Interface to change the display language, hotkey modifier, or NPC milestone banners. Set the shortcut’s main key in Hotkeys."
       ],
-      "tryIt": "Try 20 visits per year and conflict level 1 for a few rounds. Use each setting's individual Default button to restore it.",
+      "tryIt": "Change one setting for a few rounds and check the Journal. To restore its original default, use that setting’s Default button.",
       "badge": "1.4.0",
       "table": {
         "key": "settings",
@@ -339,24 +375,54 @@
           "alt": "F10 Proposals settings tab in TKManager.",
           "caption": "Proposals tab to toggle player sworn and romance prompts independently."
         }
+      ],
+      "referenceBullets": [
+        "Advanced sidecar overrides use HVTK_PORT, HVTK_LAUNCHER_PATH and HVTK_DB_PATH environment variables (or BepInEx/config/hvtk.env). Restart the game after editing."
+      ],
+      "searchAliases": [
+        "F10 tuning settings reset default yearly social activity simulation round interval display language conflict frequency"
       ]
     },
     {
       "id": "help",
       "group": "tuning",
       "title": "Troubleshooting",
-      "question": "Alt+U does nothing or the Journal is empty",
-      "tldr": "Clear the filters and refresh after one full round.",
+      "question": "Why won’t Alt+U open, or why is the Journal empty?",
+      "tldr": "Choose the symptom you’re seeing.",
       "bullets": [
-        "Existing saves self-correct on load: duplicate NPC romance entries are cleared, unmarried NPC courtships relabel as Beloved, and campaign databases auto-migrate to v9.",
         "Same Officer + Scenario fresh run: starting a brand-new game with the exact same officer and scenario shares a history slot and hides older journal entries (native bonds in your save stay intact).",
         "F10 Reset all button: upstream TKManager bug prevents Reset all from applying—use each setting's individual Default button instead.",
         "Native Profile display: the base game labels unmarried NPC couples as Lover and omits ordinary player friendships. Use Social Journal (Alt+U) for Beloved labels and full player connections.",
         "NPC–NPC sworn passives: mod-formed NPC sworn bonds save and reload properly, but base-game passive/skill effects for NPC pairs are not yet triggered. Officers on the march can also still appear in visits.",
         "Close the game before updating or removing the mod. Restart after disabling it."
       ],
-      "tryIt": "Report the language, reproduction steps and relevant BepInEx/LogOutput.log lines on Steam. Remove personal data first.",
-      "badge": "1.4.0"
+      "tryIt": "If the problem persists, report your mod version, language, steps to reproduce, and relevant BepInEx/LogOutput.log lines on Steam. Remove personal data first.",
+      "badge": "1.4.0",
+      "answers": [
+        {
+          "title": "Alt+U won’t open the window",
+          "text": "Load a campaign and confirm both TKUIKit and Heroes Have Souls are enabled. Restart if you just enabled either mod. Try Open under F10 → Heroes Have Souls. If that works, check your main key in Hotkeys and the modifier in Interface."
+        },
+        {
+          "title": "The window opens, but the Journal is empty",
+          "text": "Clear the Journal filters. Let one full simulation round pass (seven in-game days by default), then select Refresh. Check an officer’s Events in Lookup if you only want to see that officer’s history."
+        }
+      ],
+      "searchAliases": [
+        "empty journal no events alt u shortcut not working can't open reset settings restore defaults same officer missing history update logs"
+      ],
+      "referenceBullets": [
+        "Older campaign databases migrate automatically to schema version 9 when loaded in 1.4.0."
+      ]
     }
-  ]
+  ],
+  "upgrade": {
+    "title": "Returning after an update?",
+    "notes": [
+      "1.3.0 consolidated mod settings under TKManager (F10) and retired the old bridge configuration. In 1.4.0, F10 → Heroes Have Souls organizes them into four single-page tabs.",
+      "1.4.0 pins you in Lookup and adds Back navigation and Journal filters. Battle entries show both sides and troop counts when available.",
+      "Loading an older save in 1.4.0 clears duplicate NPC romance entries and labels unmarried NPC courtships as Beloved."
+    ],
+    "changelogLabel": "Read the full Steam change notes"
+  }
 }

@@ -38,6 +38,10 @@ nav a:hover,[aria-current]{background:var(--selected);color:var(--rust)}
 .kicker{color:var(--gold)}
 h1{font:normal clamp(36px,6vw,72px)/1.08 Georgia,serif;margin:13px 0}
 .hero p{margin:0;max-width:65%;font-size:18px}
+.upgrade{max-width:660px;margin-top:16px}
+.upgrade summary,.upgrade a{color:var(--gold);font-weight:650}
+.upgrade summary::before{content:'+ ';}
+.upgrade[open] summary::before{content:'− ';}
 a,button{color:var(--rust);text-decoration:none;font-weight:600}
 a:hover,button:hover{text-decoration:underline}
 .kicker a{color:inherit}

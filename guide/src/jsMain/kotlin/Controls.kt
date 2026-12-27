@@ -11,9 +11,12 @@ fun save(key: String, value: String) {
 
 private fun elements(selector: String) = document.querySelectorAll(selector).asList().map { it as HTMLElement }
 
+private val searchSeparators = Regex("[^\\p{L}\\p{N}]+")
+
 private fun fold(text: String): String {
     val normalized: String = text.asDynamic().normalize("NFD")
     return normalized.replace(Regex("\\p{M}"), "").lowercase().replace('đ', 'd')
+        .replace(searchSeparators, " ").trim()
 }
 
 fun bindControls(locale: String) {
@@ -39,7 +42,9 @@ private fun bindNavigation() {
     val articles = elements("article")
     val links = elements("aside a")
     val groups = elements("aside div")
-    val index = articles.mapIndexed { i, article -> fold("${article.textContent} ${links[i].textContent}") }
+    val index = articles.mapIndexed { i, article ->
+        fold("${article.textContent} ${links[i].textContent} ${article.getAttribute("data-search-aliases").orEmpty()}")
+    }
     val search = document.querySelector("[type=search]") as HTMLInputElement
     val empty = document.getElementById("empty") as HTMLElement
     val toc = document.querySelector("aside details")!!
@@ -58,9 +63,9 @@ private fun bindNavigation() {
     }
 
     fun filter() {
-        val query = fold(search.value.trim())
+        val terms = fold(search.value).split(' ').filter(String::isNotEmpty)
         articles.forEachIndexed { i, article ->
-            article.hidden = query !in index[i]
+            article.hidden = terms.any { it !in index[i] }
             links[i].hidden = article.hidden
         }
         groups.forEach { it.hidden = it.querySelector("a:not([hidden])") == null }

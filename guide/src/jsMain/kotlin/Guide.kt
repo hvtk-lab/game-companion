@@ -74,6 +74,13 @@ private fun renderGuide(locale: String, guide: Guide, rules: Rules) {
                 }
                 h1 { +"Heroes Have Souls" }
                 p { +labels.intro }
+                details("upgrade") {
+                    summary { +guide.upgrade.title }
+                    ul { guide.upgrade.notes.forEach { li { +it } } }
+                    a("https://steamcommunity.com/sharedfiles/filedetails/changelog/3855394991") {
+                        +"${guide.upgrade.changelogLabel} ↗"
+                    }
+                }
             }
         }
         main {
@@ -127,11 +134,16 @@ private fun ARTICLE.topic(
     index: Int, section: Section, labels: Labels, rules: Rules
 ) {
     id = section.id
+    attributes["data-search-aliases"] = section.searchAliases.joinToString(" ")
     h2 {
         topicLink(section.id, index, section.question)
         section.badge?.let { small { +it } }
     }
     p("lead") { +section.tldr }
+    for (answer in section.answers) {
+        h3 { +answer.title }
+        p { +answer.text }
+    }
     if (section.id == "start") {
         ol { section.bullets.forEach { li { +it } } }
         p {
@@ -140,13 +152,9 @@ private fun ARTICLE.topic(
             a(workshop) { +"Steam Workshop ↗" }
         }
     } else ul { section.bullets.forEach { li { +it } } }
-    for (spec in listOfNotNull(section.table, section.presets)) {
-        table {
-            thead { tr { spec.head.forEach { th { +it } } } }
-            tbody { for (row in spec.rows(rules)) tr { row.forEach { td { +it } } } }
-        }
-        spec.example?.let { p("example") { +it } }
-    }
+    section.roadmapLabel?.let { label -> p { a("${git}hero-ai-contract/issues/32") { +"$label ↗" } } }
+    blockQuote { b { +labels.tryItLabel }; +section.tryIt }
+    section.presets?.let { ruleTable(it, rules) }
     for (shot in section.allFigures()) {
         figure {
             a("../../../assets/${shot.src}") {
@@ -159,10 +167,13 @@ private fun ARTICLE.topic(
             figcaption { +shot.caption }
         }
     }
-    blockQuote { b { +labels.tryItLabel }; +section.tryIt }
     val feature = rules.features.getValue(section.id)
     details("tech") {
         summary { +labels.devToggle }
+        if (section.referenceBullets.isNotEmpty()) {
+            ul { section.referenceBullets.forEach { li { +it } } }
+        }
+        section.table?.let { ruleTable(it, rules) }
         code { +feature.api }
         for (url in feature.urls) {
             val resolved = url
@@ -173,4 +184,12 @@ private fun ARTICLE.topic(
             }
         }
     }
+}
+
+private fun FlowContent.ruleTable(spec: TableSpec, rules: Rules) {
+    table {
+        thead { tr { spec.head.forEach { th { +it } } } }
+        tbody { for (row in spec.rows(rules)) tr { row.forEach { td { +it } } } }
+    }
+    spec.example?.let { p("example") { +it } }
 }

@@ -6,7 +6,10 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 
 @Serializable
-data class Guide(val meta: Labels, val groups: List<Group>, val sections: List<Section>)
+data class Guide(val meta: Labels, val groups: List<Group>, val sections: List<Section>, val upgrade: Upgrade)
+
+@Serializable
+data class Upgrade(val title: String, val notes: List<String>, val changelogLabel: String)
 
 @Serializable
 data class Labels(
@@ -27,10 +30,17 @@ data class Section(
     val table: TableSpec? = null,
     val presets: TableSpec? = null,
     val figure: Screenshot? = null,
-    val figures: List<Screenshot> = emptyList()
+    val figures: List<Screenshot> = emptyList(),
+    val answers: List<Answer> = emptyList(),
+    val referenceBullets: List<String> = emptyList(),
+    val searchAliases: List<String> = emptyList(),
+    val roadmapLabel: String? = null
 ) {
     fun allFigures(): List<Screenshot> = listOfNotNull(figure) + figures
 }
+
+@Serializable
+data class Answer(val title: String, val text: String)
 
 @Serializable
 data class Screenshot(val src: String, val alt: String, val caption: String)
