@@ -17,7 +17,10 @@ param(
     [string]$TargetRef = "HEAD",
 
     [Parameter(Mandatory = $false)]
-    [string]$ManifestPath = "workshop\images\manifest.json"
+    [string]$ManifestPath = "workshop\images\manifest.json",
+
+    [Parameter(Mandatory = $false)]
+    [long]$MaxImageBytes = 2MB
 )
 
 Set-StrictMode -Version Latest
@@ -67,5 +70,19 @@ foreach ($entry in $entries) {
     }
 }
 
+$rawDir = Join-Path (Split-Path -Parent $resolvedManifest) "raw"
+$oversized = @()
+if (Test-Path $rawDir) {
+    foreach ($img in Get-ChildItem -LiteralPath $rawDir -Filter "*.png" -File | Sort-Object Name) {
+        if ($img.Length -gt $MaxImageBytes) {
+            $oversized += $img
+            Write-Output ("[TOO BIG] {0} ({1:N2} MB > {2:N2} MB)" -f $img.Name, ($img.Length / 1MB), ($MaxImageBytes / 1MB))
+        }
+    }
+}
+
 Write-Output ""
-Write-Output ("Summary: {0} stale / {1} total screenshots." -f $staleCount, $entries.Count)
+Write-Output ("Summary: {0} stale / {1} total screenshots; {2} oversized (> {3:N2} MB)." -f $staleCount, $entries.Count, $oversized.Count, ($MaxImageBytes / 1MB))
+if ($oversized.Count -gt 0) {
+    exit 1
+}

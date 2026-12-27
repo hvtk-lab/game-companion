@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+
+max_bytes=2097152
+failed=0
+
+for file in $(git diff --cached --name-only --diff-filter=ACM -- 'workshop/images/raw/*.png'); do
+  size=$(git cat-file -s ":$file")
+  if [ "$size" -gt "$max_bytes" ]; then
+    echo "ERROR: $file is ${size} bytes (exceeds 2 MB Steam Workshop limit)." >&2
+    failed=1
+  fi
+done
+
+if [ "$failed" -ne 0 ]; then
+  echo "Resize or compress the PNG(s) under 2 MB before committing." >&2
+  exit 1
+fi
