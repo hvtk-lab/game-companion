@@ -1,18 +1,19 @@
 # Workshop Cover Art — Generation Reference
 
-- **File:** `cover-16x9.jpg`
+- **File:** `cover-1x1.jpg`
 - **Generator:** Google Nano Banana (via `image-generator`)
-- **Aspect ratio:** `16:9` widescreen (textless Steam Workshop cover & preview)
+- **Aspect ratio:** `1:1` square full-bleed (Steam Workshop browse grid renders item covers as 1:1 squares)
 - **Generated:** `2026-12-27`
-- **Visual direction:** Living Social Web — Ink-Wash Tableau (textless)
+- **Visual direction:** Realistic Painterly Three Kingdoms Historical Key Art (textless)
 
 ## Exact Prompt
 
 ```text
-Traditional Chinese ink-wash painting (shuimo) meets refined Three Kingdoms historical strategy game key art, 16:9 widescreen composition. Atmospheric dark slate-teal, misty ink-black, warm rice-paper parchment, and muted antique gold palette. One unified panoramic Han-dynasty courtyard terrace overlooking misty Shan-Shui mountain peaks and lantern-lit tiled pavilions, seamlessly weaving three human relationship vignettes together without collage borders: on the left, two Three Kingdoms officers in historical lamellar armor raising ceramic wine bowls in a heartfelt sworn-brotherhood toast beneath ink-painted pine boughs, subtly linked by a delicate jade-teal ink-wash brushstroke ribbon; in the center-foreground, a dignified young general and a graceful Han noblewoman in flowing silk robes exchanging a warm, quiet glance beneath soft peach blossoms by a stone lantern, subtly linked by a fine crimson-rose red thread of fate painted in ink; on the right, a composed strategist in scholarly robes and a stern rival commander locking eyes in quiet tension across a wooden campaign map table, accented by a subtle ember-vermilion ink stroke. Grounded, historically inspired late-Han silk robes and armor, expressive natural postures, painterly brushwork, soft atmospheric mist, strong silhouette readability at thumbnail size. Strictly NO text, NO letters, NO Chinese characters, NO calligraphy, NO logos, NO UI elements, NO watermarks, NO glowing sci-fi or fantasy magic lightning.
+Cinematic realistic painterly Three Kingdoms historical strategy game key art (Total War: Three Kingdoms / classical oil and gouache painting style, no heavy black comic outlines), exact 1:1 square full-bleed composition. Dramatic warm candlelight and cool moonlight chiaroscuro inside an atmospheric late-Han wooden pavilion courtyard overlooking misty mountains at dusk. Tight, emotionally vivid medium-shot framing with large expressive faces that read clearly at small thumbnail size: on the left foreground, two battle-hardened Three Kingdoms generals in weathered bronze lamellar armor raising ceramic wine bowls in a heartfelt sworn-brotherhood toast with soft warm steam rising between them; on the right foreground, a handsome young officer and a graceful Han noblewoman in embroidered crimson-and-ivory silk robes sharing a warm, tender glance beneath drifting pink peach blossoms lit by a glowing silk lantern; between them in the shadowed doorway behind a wooden campaign map table, a sharp-eyed rival strategist in dark jade scholar robes watches quietly. Purely grounded historical atmosphere with rich fabric textures, glowing lantern rim-lighting, painterly brushstrokes, and deep cinematic depth—NO glowing magic wisps, NO fantasy energy, NO text, NO letters, NO Chinese characters, NO calligraphy, NO logos, NO borders, NO UI elements, NO watermarks.
 ```
 
 ## Notes
 
-- Kept intentionally textless so the same master image works across all 6 Steam Workshop locales (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `vi`).
-- File size is ~1.01 MB (under Steam Workshop's 2 MB preview upload limit).
+- Kept intentionally textless so the same master cover works cleanly across all locales under the single brand title `Heroes Have Souls`.
+- Full-bleed `1:1` square avoids the top/bottom black letterboxing that `16:9` covers get in the Steam Workshop browse grid.
+- File size is `857,054` bytes (~837 KiB).
