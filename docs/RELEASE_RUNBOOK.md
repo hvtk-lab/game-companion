@@ -91,11 +91,8 @@ Run the manifest checker against `game-bridge` (`<last-tag>..HEAD`):
 ./scripts/Check-StaleImages.ps1 -BridgeRepo "..\game-bridge" -SinceTag "v1.3.0"
 ```
 - Capture fresh raw PNGs only for screenshots flagged **STALE** (plus any new major UI screen, e.g., F10 Settings).
-- Update `capturedAt`, `uiFiles`, `hl`/`box`/`arrow`, and copy in `workshop/images/annotations.json`.
-- Re-render annotated images:
-  ```powershell
-  python ./workshop/images/annotate.py
-  ```
+- Update `capturedAt` and `uiFiles` in `workshop/images/manifest.json`.
+- Update matching `"src"` entries in `guide/src/jsMain/resources/content/*.json` if filenames changed.
 
 ### 3B. Draft Unified Player Changelog (English SSOT First)
 1. Check `workshop/known-issues.md` and follow `docs/CHANGELOG_STANDARD.md` (fixed sections, budgets, and BBCode rules).
@@ -170,7 +167,7 @@ gh attestation verify $zip --repo hvtk-lab/game-bridge `
 ### 4B. Publish & Upload to Steam Workshop
 - [ ] Publish the draft GitHub Release for `game-bridge vX.Y.Z`.
 - [ ] Upload the **exact unchanged ZIP contents** to Steam Workshop.
-- [ ] Upload updated screenshots from `workshop/images/` (replacing stale ones).
+- [ ] Upload updated screenshots from `workshop/images/raw/` (replacing stale ones).
 - [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/v<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
 - [ ] Verify the unpacked Steam Workshop download matches the verified ZIP:
   ```powershell

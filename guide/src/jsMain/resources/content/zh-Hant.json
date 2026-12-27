@@ -64,17 +64,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/01-GroupJournal_Campaign.png",
+          "src": "images/01-03-GroupJournal-JournalSocial.png",
           "alt": "顯示拜訪、爭執、相性、風險與好感變化的戰役日誌。",
           "caption": "戰役日誌為每次拜訪或戰鬥提供結構化的結果標籤與詳情。"
         },
         {
-          "src": "images/14-GroupNPCRelation_NPCSpouse.png",
+          "src": "images/04-01-GroupNPCRelation-NPCSpouse.png",
           "alt": "武將資料中的 NPC 配偶關係。",
           "caption": "NPC 婚姻直接顯示在關係欄中，並同步寫入遊戲系統。"
         },
         {
-          "src": "images/15-GroupNPCRelation_NPCSworn.png",
+          "src": "images/04-02-GroupNPCRelation-NPCSworn.png",
           "alt": "武將資料中的 NPC 結義關係。",
           "caption": "NPC 結義關係直接顯示在關係欄中，不再出現重複項目。"
         }
@@ -112,7 +112,7 @@
         "example": "例如相性10、關係500點的朋友，沒有性格修正時，基礎機率8%減去2個百分點。由於最低為5%，衝突等級1、2、3的機率分別是5%、6%、9%。"
       },
       "figure": {
-        "src": "images/02-journal-conflict.png",
+        "src": "images/01-03-GroupJournal-JournalSocial.png",
         "alt": "袁紹與沮授在拜訪中發生爭執（−15）。",
         "caption": "已棄用的 1.0 截圖 — 袁紹與沮授在拜訪中發生爭執（−15）。日誌顯示實際損失。原有8點好感時，同樣的爭吵只會顯示−8。"
       }
@@ -173,7 +173,7 @@
         ]
       },
       "figure": {
-        "src": "images/03-journal-battle.png",
+        "src": "images/01-05-GroupJournal-JournalBattle.png",
         "alt": "十二名武將在上黨共同獲勝。",
         "caption": "已棄用的 1.1 截圖 — 十二名武將在上黨共同獲勝。日誌記錄地圖上自動結算的勝利。十二名符合條件的隊友可以組成66對。"
       }
@@ -226,22 +226,22 @@
       },
       "figures": [
         {
-          "src": "images/06-GroupProposal_Marriage.png",
+          "src": "images/02-01-GroupProposal-ProposeSpouse.png",
           "alt": "求婚提示視窗。",
           "caption": "符合條件時，武將可以不經表白直接求婚。"
         },
         {
-          "src": "images/07-GroupMilestone_Spouse.png",
+          "src": "images/02-02-GroupProposal-BecomeSpouse.png",
           "alt": "結婚里程碑過場。",
           "caption": "接受的婚姻會準確綁定所選武將，並寫入遊戲配偶關係。"
         },
         {
-          "src": "images/08-GroupProposal_Sworn.png",
+          "src": "images/02-03-GroupProposal-ProposeSworn.png",
           "alt": "結義提議視窗。",
           "caption": "親近的武將可無視性別提議結義，NPC 預設最多三個欄位。"
         },
         {
-          "src": "images/09-GroupMilestone_Sworn.png",
+          "src": "images/02-04-GroupProposal-BecomeSworn.png",
           "alt": "結義儀式過場。",
           "caption": "結義會觸發遊戲原生事件，且關係不受時間衰減影響。"
         }
@@ -264,17 +264,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/10-GroupRival_JournalCrush.png",
+          "src": "images/01-02-GroupJournal-LookupNPC.png",
           "alt": "查詢介面中的標記心上人按鈕與徽章。",
           "caption": "在查詢介面標記心上人，方便追蹤其點數、NPC 關係與情敵事件。"
         },
         {
-          "src": "images/11-GroupRival_Prompt.png",
+          "src": "images/03-01-GroupRival-Prompt.png",
           "alt": "四選一情敵事件視窗。",
           "caption": "當 NPC 追求你的心上人時，可選擇由對方決定、挑戰、祝福或拒絕。"
         },
         {
-          "src": "images/12-GroupRival_ProfileSpouse.png",
+          "src": "images/03-02-GroupRival-ProfileSpouse.png",
           "alt": "武將資料中的情敵事件結果。",
           "caption": "如果情敵成功或獲得祝福，新關係會直接顯示在武將資料中。"
         }

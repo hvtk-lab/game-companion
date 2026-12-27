@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks workshop/images/annotations.json against git diff in game-bridge to flag stale screenshots.
+Checks workshop/images/manifest.json against git diff in game-bridge to flag stale screenshots.
 
 .EXAMPLE
 ./scripts/Check-StaleImages.ps1 -BridgeRepo "..\game-bridge" -SinceTag "v1.3.0"
@@ -17,7 +17,7 @@ param(
     [string]$TargetRef = "HEAD",
 
     [Parameter(Mandatory = $false)]
-    [string]$ManifestPath = "workshop\images\annotations.json"
+    [string]$ManifestPath = "workshop\images\manifest.json"
 )
 
 Set-StrictMode -Version Latest

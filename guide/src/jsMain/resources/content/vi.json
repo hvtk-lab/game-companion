@@ -64,17 +64,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/01-GroupJournal_Campaign.png",
+          "src": "images/01-03-GroupJournal-JournalSocial.png",
           "alt": "Nhật ký chiến dịch hiển thị các cuộc gặp, bất đồng, độ tương hợp, rủi ro và biến động thiện cảm.",
           "caption": "Nhật ký chiến dịch với nhãn kết quả có cấu trúc và chi tiết đi kèm cho từng cuộc gặp hoặc trận chiến."
         },
         {
-          "src": "images/14-GroupNPCRelation_NPCSpouse.png",
+          "src": "images/04-01-GroupNPCRelation-NPCSpouse.png",
           "alt": "Kết nối vợ chồng giữa các NPC trên hồ sơ tướng.",
           "caption": "Hôn nhân giữa các NPC hiện trực tiếp ở mục Kết nối và được ghi nhận vào hệ thống quan hệ của game."
         },
         {
-          "src": "images/15-GroupNPCRelation_NPCSworn.png",
+          "src": "images/04-02-GroupNPCRelation-NPCSworn.png",
           "alt": "Kết nối kết nghĩa giữa các NPC trên hồ sơ tướng.",
           "caption": "Quan hệ kết nghĩa giữa các NPC hiện ở mục Kết nối và không còn bị trùng lặp."
         }
@@ -112,7 +112,7 @@
         "example": "Ví dụ hai người bạn có tương hợp 10, quan hệ 500 điểm và không có tính cách gây ảnh hưởng. Mức cơ bản 8% giảm còn 6%. Ở mức xung đột 1, 2 và 3, xác suất lần lượt là 5%, 6% và 9% vì mức thấp nhất là 5%."
       },
       "figure": {
-        "src": "images/02-journal-conflict.png",
+        "src": "images/01-03-GroupJournal-JournalSocial.png",
         "alt": "Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15).",
         "caption": "Ảnh cũ 1.0 (đã ngừng cập nhật) — Viên Thiệu và Thư Thụ bất đồng khi gặp nhau (−15). Nhật ký ghi số thiện cảm mất thực tế. Nếu chỉ còn 8 điểm thì cùng cuộc cãi vã này sẽ hiện −8."
       }
@@ -175,7 +175,7 @@
         ]
       },
       "figure": {
-        "src": "images/03-journal-battle.png",
+        "src": "images/01-05-GroupJournal-JournalBattle.png",
         "alt": "Mười hai tướng cùng chiến thắng ở Thượng Đảng.",
         "caption": "Ảnh cũ 1.1 (đã ngừng cập nhật) — Mười hai tướng cùng chiến thắng ở Thượng Đảng. Nhật ký ghi một trận tự động trên bản đồ. Nếu cả 12 đồng đội đều hợp lệ, họ tạo thành 66 cặp khác nhau."
       }
@@ -228,22 +228,22 @@
       },
       "figures": [
         {
-          "src": "images/06-GroupProposal_Marriage.png",
+          "src": "images/02-01-GroupProposal-ProposeSpouse.png",
           "alt": "Hộp thoại đề nghị kết hôn.",
           "caption": "Tướng đủ điều kiện có thể cầu hôn trực tiếp mà không cần tỏ tình trước."
         },
         {
-          "src": "images/07-GroupMilestone_Spouse.png",
+          "src": "images/02-02-GroupProposal-BecomeSpouse.png",
           "alt": "Hoạt cảnh cột mốc kết hôn.",
           "caption": "Kết hôn được gắn đúng với tướng bạn chấp nhận và ghi trực tiếp vào game."
         },
         {
-          "src": "images/08-GroupProposal_Sworn.png",
+          "src": "images/02-03-GroupProposal-ProposeSworn.png",
           "alt": "Hộp thoại đề nghị kết nghĩa.",
           "caption": "Bạn thân có thể đề nghị kết nghĩa không phân biệt giới tính, mặc định tối đa 3 vị trí cho mỗi NPC."
         },
         {
-          "src": "images/09-GroupMilestone_Sworn.png",
+          "src": "images/02-04-GroupProposal-BecomeSworn.png",
           "alt": "Hoạt cảnh lễ kết nghĩa.",
           "caption": "Anh em kết nghĩa kích hoạt sự kiện gốc trong game và được miễn giảm điểm theo thời gian."
         }
@@ -266,17 +266,17 @@
       "badge": "1.3.0",
       "figures": [
         {
-          "src": "images/10-GroupRival_JournalCrush.png",
+          "src": "images/01-02-GroupJournal-LookupNPC.png",
           "alt": "Nút đánh dấu Người thương và nhãn trong Tra cứu.",
           "caption": "Đánh dấu Người thương trong Tra cứu để theo dõi điểm số, kết nối NPC và sự kiện tình địch."
         },
         {
-          "src": "images/11-GroupRival_Prompt.png",
+          "src": "images/03-01-GroupRival-Prompt.png",
           "alt": "Hộp thoại tình địch gồm bốn lựa chọn.",
           "caption": "Khi có NPC theo đuổi người thương, chọn để người ấy quyết định, thách đấu, chúc phúc hoặc từ chối."
         },
         {
-          "src": "images/12-GroupRival_ProfileSpouse.png",
+          "src": "images/03-02-GroupRival-ProfileSpouse.png",
           "alt": "Kết quả tình địch hiển thị trên hồ sơ tướng.",
           "caption": "Nếu tình địch thành công hoặc được chúc phúc, quan hệ mới sẽ hiện trực tiếp trên hồ sơ tướng."
         }
