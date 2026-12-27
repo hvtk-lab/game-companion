@@ -11,7 +11,7 @@ Technical PR lists and internal refactors belong on the GitHub Release (`game-br
 Always use the same four optional sections in this order (**omit any empty section**). Use bold lead-ins (`[*][b]Topic:[/b]`) under **New** and **Changed** instead of inventing ad-hoc headings per release.
 
 ```bbcode
-[h2]vX.Y.Z — Short Theme Title (3–6 words)[/h2]
+[h2]X.Y.Z — Short Theme Title (3–6 words)[/h2]
 
 [b]New[/b]
 [list]
@@ -40,7 +40,7 @@ Always use the same four optional sections in this order (**omit any empty secti
 
 ## 2. Length & Density Budgets (`en.bbcode`)
 
-| Metric | Patch / Minor (`vX.Y.Z`) | Major Milestone |
+| Metric | Patch / Minor (`X.Y.Z`) | Major Milestone |
 | --- | --- | --- |
 | **Max total lines** | ≤ 25 lines | ≤ 35 lines |
 | **Bullets** | 4–8 bullets | 8–14 bullets |
@@ -61,6 +61,7 @@ Always use the same four optional sections in this order (**omit any empty secti
    - Draft and approve `workshop/changelog/v<X.Y.Z>/en.bbcode` first.
    - Then translate to `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko` preserving exact BBCode tags, real newlines (never literal `\n`), bullet count, and footer URL.
 6. **Separate ongoing known issues:** Keep ongoing limitations in `workshop/known-issues.md` and `workshop/description/*.bbcode`. Reserve changelog **Saves & Notes** strictly for breaking changes, save migrations, and version-to-version upgrade notes.
+7. **SemVer display (no `v` prefix):** Omit the `v` prefix in all player-facing headings and UI labels (`1.4.0`, not `v1.4.0`). Keep `v` only on Git tags and GitHub tag URLs (`releases/tag/v1.4.0`).
 
 ---
 
