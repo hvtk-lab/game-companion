@@ -53,7 +53,9 @@ Always use the same four optional sections in this order (**omit any empty secti
 
 ## 3. Content Rules
 
-1. **Player-facing only:** Omit `Internal Improvements` (refactors, CI, build/test chores, architecture rewrites) unless the player directly sees the effect (e.g., faster startup or moved config files).
+1. **Player-facing only (litmus test):**
+   - **Include** only changes a player directly **sees, clicks, configures, or feels in-game** (new features, UI/hotkey/setting changes, gameplay or install/compatibility fixes, save/upgrade impacts, or noticeable startup/resource improvements).
+   - **Omit** (keep on the GitHub technical release notes only) changes that only affect **log output, diagnostic details, internal guards with no visible symptom, refactors, tests, or CI**—even if they help troubleshoot bug reports.
 2. **No implementation jargon:** Never include DLL names, DTO/class names, PR numbers, or internal flags. Describe what the player sees in-game.
 3. **Group small related changes:** Combine multiple minor F10 toggles or UI tweaks into one concise bullet rather than one bullet per checkbox.
 4. **Never list superseded work:** Reverted experiments or intermediate beta iterations do not appear in player notes.
