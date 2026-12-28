@@ -113,14 +113,14 @@ Open 1 PR in `game-companion`, wait for `.github/workflows/pages.yml` (6-locale 
 ## Phase 4 — Steam Upload & Close Milestone
 
 - [ ] Extract the **exact unchanged verified ZIP** to a staging folder (e.g. `$env:USERPROFILE\Downloads\heroes-have-souls-<X.Y.Z>`). Do not overwrite or repack files.
-- [ ] Create a `.vdf` file pointing `contentfolder` to that extracted folder (keep `changenote` short plain text; paste full per-locale BBCode notes in the Workshop UI):
+- [ ] Create a `.vdf` file pointing `contentfolder` to that extracted folder (set `changenote` to the exact `[h2]` title line from `en.bbcode` with no BBCode; paste full per-locale BBCode notes in the Workshop UI afterwards):
   ```text
   "workshopitem"
   {
       "appid"            "3020510"
       "publishedfileid"  "3855394991"
       "contentfolder"    "C:\\Users\\<User>\\Downloads\\heroes-have-souls-<X.Y.Z>"
-      "changenote"       "<X.Y.Z> — <short summary>. Full notes: https://github.com/hvtk-lab/game-bridge/releases/tag/v<X.Y.Z>"
+      "changenote"       "<X.Y.Z> — <Short Title>"
   }
   ```
 - [ ] Upload to Steam Workshop via SteamCMD:
