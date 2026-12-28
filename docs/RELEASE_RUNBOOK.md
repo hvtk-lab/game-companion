@@ -41,6 +41,8 @@ Present the exact list first and wait for my "apply labels" approval before call
 ```
 
 ### 1B. Cut Technical Releases in Dependency Order
+For a `game-bridge`-only patch (no `hero-ai-contract` or `hero-ai-server` changes), skip steps 1–2 and keep the existing pins in `release/inputs.json`.
+
 1. **`hero-ai-contract` (`vX.Y.Z`):** Tag & push `vX.Y.Z` on green `main`, wait for `publish.yml`, and promote to Latest.
 2. **`hero-ai-server` (`vX.Y.Z`):** Merge a `skip-changelog` PR bumping `contract = "<X.Y.Z>"` in `gradle/libs.versions.toml`, tag & push `vX.Y.Z` on `main`, wait for `publish.yml`, and promote to Latest.
 3. **`game-bridge` (`vX.Y.Z`):** Merge a `skip-changelog` PR updating `release/inputs.json` and `.csproj` `VersionPrefix`. Start the disposable release runner (`./release/Start-ReleaseRunner.ps1`), then tag & push `vX.Y.Z` on `main` to stage the draft GitHub Release.
@@ -110,13 +112,28 @@ Open 1 PR in `game-companion`, wait for `.github/workflows/pages.yml` (6-locale 
 
 ## Phase 4 — Steam Upload & Close Milestone
 
-- [ ] Upload the **exact unchanged verified ZIP contents** to Steam Workshop.
+- [ ] Extract the **exact unchanged verified ZIP** to a staging folder (e.g. `$env:USERPROFILE\Downloads\heroes-have-souls-<X.Y.Z>`). Do not overwrite or repack files.
+- [ ] Create a `.vdf` file pointing `contentfolder` to that extracted folder (keep `changenote` short plain text; paste full per-locale BBCode notes in the Workshop UI):
+  ```text
+  "workshopitem"
+  {
+      "appid"            "3020510"
+      "publishedfileid"  "3855394991"
+      "contentfolder"    "C:\\Users\\<User>\\Downloads\\heroes-have-souls-<X.Y.Z>"
+      "changenote"       "<X.Y.Z> — <short summary>. Full notes: https://github.com/hvtk-lab/game-bridge/releases/tag/v<X.Y.Z>"
+  }
+  ```
+- [ ] Upload to Steam Workshop via SteamCMD:
+  ```powershell
+  steamcmd +login <your-steam-user> +workshop_build_item "$env:USERPROFILE\Downloads\heroes-have-souls-<X.Y.Z>.vdf" +quit
+  ```
 - [ ] Upload updated screenshots from `workshop/images/raw/` (replacing stale ones).
 - [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
-- [ ] After Steam finishes syncing, verify the unpacked Steam download against the verified ZIP (`game-bridge/release/README.md`):
+- [ ] After Steam finishes syncing, verify the unpacked Steam download against the verified ZIP from the `game-bridge` repo root (`game-bridge/release/README.md`):
   ```powershell
   ./release/Test-Workshop.ps1 -Package <zip> -SourceRef refs/tags/v<X.Y.Z> -SourceCommit <sha> `
     -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3855394991"
   ```
+- [ ] Delete the temporary `.vdf` and staging folder after verification (or keep only the verified ZIP).
 - [ ] Check off all remaining Exit Criteria on the Milestone Issue and close it.
 - [ ] Optional 30s G4 check: log any genuinely new engineering insight to `anki-inbox.tsv`.
