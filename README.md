@@ -1,12 +1,12 @@
 # Game Companion
 
+[Local development](AGENTS.md) · [Suite documentation](https://github.com/hvtk-lab/hero-ai-contract/blob/main/docs/README.md) · [Shared changes](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md)
+
 Player guides and companion tools for Heroes' Vow: Three Kingdoms.
 
 ## Heroes Have Souls guide
 
-Run `./gradlew :guide:jsBrowserDistribution` with JDK 21. On Windows use
-`gradlew.bat :guide:jsBrowserDistribution`. Gradle manages Node.js and Yarn.
-For local development run `./gradlew :guide:jsBrowserDevelopmentRun`.
+See [local build commands](AGENTS.md#4-build-and-verification) and the [published guide](https://hvtk-lab.github.io/game-companion/).
 
 Kotlin/JS builds the interface with kotlinx.html in the browser. Serve
 `guide/build/dist/js/productionExecutable` over HTTP to preview the release.
@@ -15,10 +15,7 @@ Opening files directly from disk will block the JSON requests. JavaScript is req
 The root picks the saved language or browser language, with English as fallback.
 Direct links such as `guide/heroes-have-souls/vi/#battle` override that choice.
 
-Edit translations in `guide/src/jsMain/resources/content`. Keep group and topic IDs
-consistent across locales. Shared values and source links live in `rules.json`.
-Place optional screenshots in `workshop/images/raw` (copied to `assets/images`
-during the guide build) and add a `figure` with translated alt text and caption in each locale.
+See [repository conventions](AGENTS.md#3-repository-conventions) for translations and image sources. Shared values and source links live in `rules.json`. Supply translated alt text and captions for figures.
 
 The [Pages workflow](.github/workflows/pages.yml) builds the browser distribution
 and checks all six translations in headless Chrome on pull requests to main.
@@ -38,14 +35,14 @@ Run the desktop app with `--devtools` to open the Command Playground instead
 of the player dashboard. It talks directly to the bridge plugin's loopback
 devtools endpoint (`127.0.0.1:18421` by default, override with
 `--bridge-port`) to probe the four native relationship metric setters on a
-loaded save and read back before/after counters. The bridge side only exists
-in dev builds (`-p:DevTools=true`); see `docs/native/devtools-ipc.md` in
-`game-bridge`. Never point it at a save you care about until the probe
-behavior is understood.
+loaded save and read back before/after counters. The [bridge developer protocol](https://github.com/hvtk-lab/game-bridge/blob/main/docs/native/devtools-ipc.md) requires a development build. Metric probes can change the loaded campaign. Back up the relevant save first and preserve the original.
 
 ## Interactive dashboard
 
-The Compose Multiplatform desktop/web app uses the local AI server.
-Its Gradle build remains independent of the static guide.
+The [Compose client](src/commonMain/kotlin/io/github/hvtklab/heroai/dashboard/Dashboard.kt) polls the social overview. Desktop connects to loopback port 18420 by default (`--port`). Web uses the page origin. The static player guide runs independently of this client.
+
+## Releases
+
+Use the [release runbook](docs/RELEASE_RUNBOOK.md) for order and evidence and the [changelog standard](docs/CHANGELOG_STANDARD.md) for player-facing notes.
 
 > Fan-made project. Not affiliated with, endorsed by, or sponsored by FreeWing. No game assets are distributed here.

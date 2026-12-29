@@ -2,34 +2,28 @@
 
 Step-by-step release procedure for the Hero AI Suite (`hero-ai-contract`, `hero-ai-server`, `game-bridge`, and `game-companion`).
 
-> **Multi-mod note:** `game-bridge` may host more than one mod package over time. Keep **technical releases** per component/mod package on GitHub, and keep **player-facing assets** (changelog, Workshop description, screenshots, known issues, Player Guide) unified **per mod** in `game-companion` (currently `workshop/` and `guide/` for *Heroes Have Souls*; when a second mod is added, nest per-mod assets under `workshop/<mod-slug>/`).
-
----
+Use the [release policy](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md#5-releases), [tag formats](https://github.com/hvtk-lab/.github/blob/main/VERSIONING.md) and [changelog standard](CHANGELOG_STANDARD.md). Work from the named checkout in each step. Track the reviewed commits, independent component tags, verification results and pending approvals on the milestone. A new shared spec can describe future work. Confirm the selected release actually contains each player-facing change.
 
 ## Phase 0 — Pre-Release QA Gate
 
-- [ ] Confirm all milestone PRs are merged to `main` across `hero-ai-contract`, `hero-ai-server`, and `game-bridge`.
-- [ ] Clean up any temporary debug branches (`git status` clean on `main`).
-- [ ] Complete all manual in-game QA checks listed in the Milestone Issue (owner verifies directly — G3).
-
----
+- [ ] Identify the milestone PRs in each component. Before tagging each component, confirm its release changes and upstream pin updates have merged into `main`.
+- [ ] Check each release checkout for local edits. Verify the reviewed commit and matching CI result before tagging.
+- [ ] Complete the milestone's manual in-game QA checks and record the tested package and outcome.
 
 ## Phase 1 — Code & Verified GitHub Releases
 
-Always publish upstream before downstream so every commit SHA and ZIP digest is immutable.
+Publish upstream first so downstream pins can identify the exact reviewed artifacts.
 
 ### 1A. Audit & Clean PR Labels Since the Previous Release
+For each component, use the previous stable release tag and the proposed release commit. Inspect the merged PRs in that Git range. The organization uses merge commits. Review any other commits in the range separately. Publication times can miss work merged after the tag commit and before the release was published.
+
 ```powershell
-foreach ($repo in @('hero-ai-contract', 'hero-ai-server', 'game-bridge')) {
-  $prev = gh release view -R "hvtk-lab/$repo" --json tagName,publishedAt | ConvertFrom-Json
-  Write-Output "=== $repo (since $($prev.tagName) / $($prev.publishedAt)) ==="
-  gh pr list -R "hvtk-lab/$repo" --state merged -L 60 --json number,title,mergedAt,labels |
-    ConvertFrom-Json |
-    Where-Object { $_.mergedAt -gt $prev.publishedAt } |
-    Sort-Object number |
-    ForEach-Object { "#{0}`t[{1}]`t{2}" -f $_.number, (($_.labels.name) -join ','), $_.title }
-}
+$previous = Read-Host 'Previous stable tag'
+$candidate = Read-Host 'Reviewed commit'
+git log --first-parent --oneline "$previous..$candidate"
 ```
+
+For each PR number, run `gh pr view <number> --json number,title,labels,mergedAt` in that checkout. For a first release use `git log --first-parent --oneline "$candidate"`.
 
 Preset AI prompt:
 ```text
@@ -41,12 +35,16 @@ Present the exact list first and wait for my "apply labels" approval before call
 ```
 
 ### 1B. Cut Technical Releases in Dependency Order
-1. **`hero-ai-contract` (`vX.Y.Z`):** Tag & push `vX.Y.Z` on green `main`, wait for `publish.yml`, and promote to Latest.
-2. **`hero-ai-server` (`vX.Y.Z`):** Merge a `skip-changelog` PR bumping `contract = "<X.Y.Z>"` in `gradle/libs.versions.toml`, tag & push `vX.Y.Z` on `main`, wait for `publish.yml`, and promote to Latest.
-3. **`game-bridge` (`vX.Y.Z`):** Merge a `skip-changelog` PR updating `release/inputs.json` and `.csproj` `VersionPrefix`. Start the disposable release runner (`./release/Start-ReleaseRunner.ps1`), then tag & push `vX.Y.Z` on `main` to stage the draft GitHub Release.
+Reuse verified upstream releases when the pins are unchanged.
 
-### 1C. Verify Draft ZIP & Publish `game-bridge` Release (G3)
-- [ ] Download the draft Workshop ZIP into `game-bridge` and run the verification commands in `game-bridge/release/README.md` (`gh attestation verify` + `./release/Test-Workshop.ps1 ... -SmokeTest`).
+1. **Contract.** Tag a reviewed, green commit. Verify the automatically published packages and attested fixtures from `publish.yml`.
+2. **Server.** Review the contract pin in `gradle/libs.versions.toml`. After merge, tag the server commit and verify the automatically published distribution.
+3. **Bridge.** Review `release/inputs.json`, component digests and the plugin version together. Apply the [pin check](https://github.com/hvtk-lab/game-bridge/blob/main/AGENTS.md#2-boundary-invariants-game-bridge) on the proposed branch before merge. Follow the [packaging guide](https://github.com/hvtk-lab/game-bridge/blob/main/release/README.md) for the runner, approved tag and draft creation. Keep pin-only maintenance PRs under `skip-changelog`.
+
+### 1C. Verify the bridge draft and publish
+
+- [ ] Download the draft ZIP and complete the [attestation and smoke checks](https://github.com/hvtk-lab/game-bridge/blob/main/release/README.md#verify-the-download) from the tagged checkout.
+
 - [ ] Extract the verified ZIP and run a 2-minute live in-game smoke test (clean launch, UI opens, save/reload works).
 - [ ] Prepend the 2-line header above `## What's Changed` in the draft release body (via GitHub UI or `gh release edit --notes-file` with UTF-8), then publish the GitHub Release:
   ```markdown
@@ -68,7 +66,7 @@ Present the exact list first and wait for my "apply labels" approval before call
 - Update `capturedAt` and `uiFiles` in `workshop/images/manifest.json` (and matching `"src"` entries in `guide/src/jsMain/resources/content/*.json` if filenames changed).
 
 ### 2B. Draft Changelog & Audit Description / Guide (English SSOT)
-Run this single preset AI prompt (only 2 inputs needed — the agent derives the bundled `hero-ai-server` tag and compare ranges from the `game-bridge` GitHub Release):
+Use the published bridge release and milestone with the local known issues list. Verify the bundled versions against the package lock.
 ```text
 Read `game-companion/AGENTS.md` and `docs/CHANGELOG_STANDARD.md`.
 Prepare the English SSOT release update for <Mod Name> `v<X.Y.Z>` using ONLY these inputs:
@@ -100,11 +98,11 @@ into `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko`.
 Preserve Steam BBCode tags, real newlines, topic IDs, and key parity across all 6 locales.
 ```
 
-### 3B. Verify Guide Build Locally & Merge (G3)
-```powershell
-.\gradlew.bat :guide:jsBrowserDistribution
-```
-Open 1 PR in `game-companion`, wait for `.github/workflows/pages.yml` (6-locale headless Chrome check), and merge to `main` to deploy GitHub Pages.
+### 3B. Verify the guide and deploy
+
+Run the [guide release build](../AGENTS.md#4-build-and-verification).
+
+Open a PR in `game-companion`. After the [six-locale Chrome check](../.github/workflows/pages.yml) passes and the maintainer merges it, verify the production deployment on `main`.
 
 ---
 
@@ -113,10 +111,10 @@ Open 1 PR in `game-companion`, wait for `.github/workflows/pages.yml` (6-locale 
 - [ ] Upload the **exact unchanged verified ZIP contents** to Steam Workshop.
 - [ ] Upload updated screenshots from `workshop/images/raw/` (replacing stale ones).
 - [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
-- [ ] After Steam finishes syncing, verify the unpacked Steam download against the verified ZIP (`game-bridge/release/README.md`):
+- [ ] After Steam finishes syncing, switch to `game-bridge` and verify the unpacked Steam download against the verified ZIP (`game-bridge/release/README.md`):
   ```powershell
   ./release/Test-Workshop.ps1 -Package <zip> -SourceRef refs/tags/v<X.Y.Z> -SourceCommit <sha> `
     -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3855394991"
   ```
 - [ ] Check off all remaining Exit Criteria on the Milestone Issue and close it.
-- [ ] Optional 30s G4 check: log any genuinely new engineering insight to `anki-inbox.tsv`.
+- [ ] Record any release-specific verification limits on the milestone. Route changed guidance to the owning document.

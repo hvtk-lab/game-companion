@@ -63,14 +63,13 @@ Always use the same four optional sections in this order (**omit any empty secti
    - Draft and approve `workshop/changelog/<X.Y.Z>/en.bbcode` first.
    - Then translate to `vi`, `zh-Hans`, `zh-Hant`, `ja`, and `ko` preserving exact BBCode tags, real newlines (never literal `\n`), bullet count, and footer URL.
 6. **Separate ongoing known issues:** Keep ongoing limitations in `workshop/known-issues.md` and `workshop/description/*.bbcode`. Reserve changelog **Saves & Notes** strictly for breaking changes, save migrations, and version-to-version upgrade notes.
-7. **SemVer display (no `v` prefix):** Omit the `v` prefix in all player-facing headings and UI labels (`1.4.0`, not `v1.4.0`). Keep `v` only on Git tags and GitHub tag URLs (`releases/tag/v1.4.0`).
-
----
+7. Follow [versioning](https://github.com/hvtk-lab/.github/blob/main/VERSIONING.md) for headings and tag URLs. Use the [runbook](RELEASE_RUNBOOK.md) for publication order.
 
 ## 4. Quick Local Verification
 
 ```powershell
-$file = '.\workshop\changelog\1.4.0\en.bbcode'
+$version = Read-Host 'Workshop version without v'
+$file = Join-Path 'workshop/changelog' "$version/en.bbcode"
 $raw = Get-Content -LiteralPath $file -Raw
 $lines = Get-Content -LiteralPath $file
 $bullets = $lines | Where-Object { $_.StartsWith('[*]') }
