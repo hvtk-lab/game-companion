@@ -35,7 +35,7 @@ Present the exact list first and wait for my "apply labels" approval before call
 ```
 
 ### 1B. Cut Technical Releases in Dependency Order
-Reuse verified upstream releases when the pins are unchanged.
+Reuse verified upstream releases when the pins are unchanged. For a bridge-only patch with unchanged upstream inputs, keep the existing pins in `release/inputs.json` and go straight to step 3.
 
 1. **Contract.** Tag a reviewed, green commit. Verify the automatically published packages and attested fixtures from `publish.yml`.
 2. **Server.** Review the contract pin in `gradle/libs.versions.toml`. After merge, tag the server commit and verify the automatically published distribution.
@@ -53,6 +53,12 @@ Reuse verified upstream releases when the pins are unchanged.
   ```
 
 ---
+
+### 1D. Verify feature coverage before writing player notes
+
+- [ ] Read `release/inputs.json` at the published bridge tag. Compare the pinned server and contract commits with the upstream tags and the verified ZIP manifest.
+- [ ] For each player-visible change, follow the [feature map](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/feature-map.md#capability-coverage) to its specification, tagged source and tests. Record live verification separately. Leave design-only or unverified outcomes out of the release claims.
+- [ ] If behavior or package contents changed, update `hero-ai-contract/openspec/feature-map.md` in a reviewed contract PR. Link the release and evidence, preserve historical coverage and record the PR on the milestone. Route changed guarantees through the [shared change workflow](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md).
 
 ## Phase 2 — Player Assets in English SSOT (`game-companion`)
 
@@ -108,13 +114,38 @@ Open a PR in `game-companion`. After the [six-locale Chrome check](../.github/wo
 
 ## Phase 4 — Steam Upload & Close Milestone
 
-- [ ] Upload the **exact unchanged verified ZIP contents** to Steam Workshop.
+- [ ] Extract the **verified ZIP** into a new, empty staging folder. Preserve the archive layout and contents. Keep the ZIP and upload descriptor outside the folder.
+- [ ] Create `heroes-have-souls-<X.Y.Z>.vdf` in Downloads. Replace the placeholders, set `contentfolder` to the absolute staging path and copy only the English `[h2]` title from `workshop/changelog/<X.Y.Z>/en.bbcode` into `changenote`. Remove the BBCode tags. Full localized notes follow in the Workshop UI.
+
+  ```text
+  "workshopitem"
+  {
+      "appid"           "3020510"
+      "publishedfileid" "3855394991"
+      "contentfolder"   "C:\\Users\\<User>\\Downloads\\heroes-have-souls-<X.Y.Z>"
+      "changenote"      "<X.Y.Z> — <Short Title>"
+  }
+  ```
+
+- [ ] Confirm the item ID, staging folder and upload approval. Run SteamCMD with the publishing account and verify the success message for the expected item before continuing.
+
+  ```powershell
+  $version = Read-Host 'Workshop version without v'
+  $account = Read-Host 'Steam account name'
+  $vdf = Join-Path $env:USERPROFILE "Downloads\heroes-have-souls-$version.vdf"
+  steamcmd +login $account +workshop_build_item "$vdf" +quit
+  ```
 - [ ] Upload updated screenshots from `workshop/images/raw/` (replacing stale ones).
 - [ ] Paste updated `workshop/description/*.bbcode` and `workshop/changelog/<X.Y.Z>/*.bbcode` (real newlines, never literal `\n`).
 - [ ] After Steam finishes syncing, switch to `game-bridge` and verify the unpacked Steam download against the verified ZIP (`game-bridge/release/README.md`):
   ```powershell
-  ./release/Test-Workshop.ps1 -Package <zip> -SourceRef refs/tags/v<X.Y.Z> -SourceCommit <sha> `
+  $package = Read-Host 'Full path to the verified ZIP'
+  $tag = "refs/tags/v$version"
+  $commit = git rev-parse --verify "$tag^{commit}"
+  if ($LASTEXITCODE -ne 0) { throw "Cannot resolve $tag" }
+  ./release/Test-Workshop.ps1 -Package $package -SourceRef $tag -SourceCommit $commit `
     -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3855394991"
   ```
-- [ ] Check off all remaining Exit Criteria on the Milestone Issue and close it.
+- [ ] After verification succeeds, remove the temporary VDF and staging folder created for this upload. Keep the verified ZIP.
 - [ ] Record any release-specific verification limits on the milestone. Route changed guidance to the owning document.
+- [ ] Check off all remaining Exit Criteria on the Milestone Issue and close it.

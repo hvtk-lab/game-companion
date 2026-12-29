@@ -2,6 +2,8 @@
 
 [Local development](AGENTS.md) · [Suite documentation](https://github.com/hvtk-lab/hero-ai-contract/blob/main/docs/README.md) · [Shared changes](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/README.md)
 
+Before describing a feature to players, check the [feature map](https://github.com/hvtk-lab/hero-ai-contract/blob/main/openspec/feature-map.md#capability-coverage) against the published package. Design entries describe future behavior.
+
 Player guides and companion tools for Heroes' Vow: Three Kingdoms.
 
 ## Heroes Have Souls guide
