@@ -389,10 +389,11 @@
       "question": "Vì sao Alt+U không mở bảng hoặc Nhật ký trống?",
       "tldr": "Chọn trường hợp bạn đang gặp để kiểm tra đúng chỗ.",
       "bullets": [
+        "Lịch sử đồng bộ theo save: mỗi tướng và kịch bản có lịch sử giao hảo riêng; khi tải lại một bản lưu cũ hơn, Nhật ký, quan hệ và các lời đề nghị đang chờ sẽ tự động tua ngược về đúng ngày đó.",
         "Chơi mới cùng Tướng + Kịch bản: bắt đầu lượt chơi mới với đúng nhân vật và kịch bản cũ sẽ dùng chung ngăn lịch sử và ẩn nhật ký cũ (các quan hệ gốc trong save vẫn nguyên vẹn).",
         "Nút Đặt lại tất cả trong F10: lỗi từ TKManager gốc khiến nút này không có tác dụng—hãy dùng nút Mặc định riêng của từng mục.",
         "Hiển thị hồ sơ gốc: game gốc gắn nhãn Người yêu cho cặp NPC chưa cưới và không hiện tình bạn thường của người chơi. Hãy dùng Nhật ký xã giao (Alt+U) để xem nhãn Ý trung nhân và đầy đủ kết nối của bạn.",
-        "Nội tại kết nghĩa NPC–NPC: quan hệ kết nghĩa NPC do mod tạo được lưu và tải bình thường, nhưng hiệu ứng nội tại/kỹ năng gốc chưa kích hoạt. Tướng đang hành quân cũng vẫn có thể xuất hiện trong các cuộc gặp.",
+        "Tướng đang hành quân: tướng đang hành quân trên bản đồ vẫn có thể xuất hiện trong các lượt thăm hỏi cùng châu/tỉnh.",
         "Thoát game trước khi cập nhật hoặc gỡ mod. Khởi động lại sau khi tắt mod."
       ],
       "tryIt": "Nếu vẫn gặp lỗi, hãy báo phiên bản mod, ngôn ngữ, các bước tái hiện và những dòng liên quan trong BepInEx/LogOutput.log trên Steam. Hãy xóa thông tin cá nhân trước.",

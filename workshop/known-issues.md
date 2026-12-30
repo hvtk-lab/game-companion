@@ -27,15 +27,11 @@
 - **Cause:** Base-game design (`Player ↔ NPC` ordinary friendship lives in the four progression counters + stage rather than the `RelationLevels` dictionary used by `NPC ↔ NPC` pairs). The mod intentionally does not inject ordinary player friendships into that dictionary to avoid corrupting native scores or duplicating cards.
 - **Where to view:** Use the base game's **Officer List** or the mod's **Social Journal (`Alt+U`)** (the Player is pinned at the top of the officer list with full click-to-jump support).
 
-### 5. NPC–NPC Sworn Brotherhood passive/skill settlement
-- **Behavior:** Mod-formed `NPC ↔ NPC` Sworn Brotherhood writes the native sworn bond and persists across save/reload, but does not yet trigger the base game's passive/skill settlement effects.
-- **Status:** Tracked for a follow-up milestone.
-
-### 6. Officers on the march can appear in social visits
+### 5. Officers on the march can appear in social visits
 - **Behavior:** Officers currently marching on the world map can still be selected for same-province social visits.
 - **Status:** Known minor simulation limitation.
 
-### 7. Extended family, same-clan & in-save kinship edge cases
+### 6. Extended family, same-clan & in-save kinship edge cases
 - **Behavior:** Direct blood ties listed in the base game's officer table (`Hero.json`) are blocked from Sworn Brotherhood and Romance. However, **extended family** (grandparents, uncles/aunts, cousins, step-parents), **same-clan relatives** without direct parent/child links (e.g., Cao Cao & Cao Ren in `GentryInfo.json`), and **in-save generated children or custom officers** (absent from static `Hero.json`) can currently still form sworn bonds, romance, or trigger Love Rival prompts.
 - **Impact:** Rare immersion-breaking bonds or romantic prompts involving relatives/clanmates (e.g., a Love Rival prompt over a player's own family member).
 - **Status:** Top priority fix for the upcoming **relationship graph** update — expanding kinship, clan, and household (heads & retainers) coverage plus automatic reconciliation for existing saves.

@@ -390,10 +390,11 @@
       "question": "Why won’t Alt+U open, or why is the Journal empty?",
       "tldr": "Choose the symptom you’re seeing.",
       "bullets": [
+        "Save-safe history & rewind: each officer and scenario keeps its own social history, and reloading an earlier save automatically rewinds the Journal, relationships, and pending proposals back to that date.",
         "Same Officer + Scenario fresh run: starting a brand-new game with the exact same officer and scenario shares a history slot and hides older journal entries (native bonds in your save stay intact).",
         "F10 Reset all button: upstream TKManager bug prevents Reset all from applying—use each setting's individual Default button instead.",
         "Native Profile display: the base game labels unmarried NPC couples as Lover and omits ordinary player friendships. Use Social Journal (Alt+U) for Beloved labels and full player connections.",
-        "NPC–NPC sworn passives: mod-formed NPC sworn bonds save and reload properly, but base-game passive/skill effects for NPC pairs are not yet triggered. Officers on the march can also still appear in visits.",
+        "Officers on the march: officers currently marching on the world map can still appear in same-province social visits.",
         "Close the game before updating or removing the mod. Restart after disabling it."
       ],
       "tryIt": "If the problem persists, report your mod version, language, steps to reproduce, and relevant BepInEx/LogOutput.log lines on Steam. Remove personal data first.",
