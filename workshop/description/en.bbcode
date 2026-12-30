@@ -4,33 +4,29 @@ Hundreds of legendary heroes, and somehow none of them can make a friend, hold a
 
 Heroes Have Souls gives the entire roster the living social life only the player had. Officers carry their own one-sided feelings and grudges, approach you with oaths or romance, and form real native friendships, sworn brotherhoods, and marriages across the map—even far beyond your sight.
 
-Spend two weeks on the road, press [b]Alt+U[/b], and see who grew close, who fell out, and who tied the knot while you were away.
+Spend two weeks on the road, press [b]Alt+U[/b], and see who grew close, who fell out, and who tied the knot while you were away. Explore the [url=https://hvtk-lab.github.io/game-companion/]Player Guide[/url] for full mechanics and tuning tips.
 
-[b]Curious how it all works?[/b]
-Explore the [url=https://hvtk-lab.github.io/game-companion/]Player Guide[/url] to discover how friendships develop, what makes a proposal possible, and how to tune social activity to your liking.
+[h2]How it works[/h2]
+[list]
+[*][b]One-sided friendships & grudges:[/b] Officers in the same province meet over time—especially when sharing a city or lord. Feelings are independent, so one officer may warm up while the other holds a grudge, and friendships can fade after a year apart.
+[*][b]Shared battles:[/b] Fighting side by side builds trust, especially after a victory. Battles record both sides, participating officers, and troop counts in the Journal.
+[*][b]Monthly proposals & oaths:[/b] Each month, eligible officers may swear an oath, confess their feelings, or marry. High scores alone don't guarantee a proposal, and when someone approaches you, you decide how to answer.
+[*][b]Save-safe history & rewind:[/b] Each officer and scenario keeps its own social history. Reloading an earlier save automatically rewinds the Journal, relationships, and pending proposals back to that date.
+[/list]
 
-[h2]Follow a friendship[/h2]
-Pick two officers in the same province and watch them over a few weeks. Sharing a city or serving the same lord makes a meeting more likely. Relationships can be one-sided—one officer may warm up while the other holds a grudge.
-
-Fighting side by side builds trust, especially after a victory, and battles record both sides, participating officers and troop counts in the Journal. Friendships can fade after a year apart.
-
-[h2]When someone makes a proposal[/h2]
-Each month, eligible officers may swear an oath, confess their feelings or marry. A high score alone won’t guarantee a proposal. When someone approaches you, you decide how to answer.
-
+[hr][/hr]
 [h2]Try it in your campaign[/h2]
 [olist]
 [*]Follow the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3815704903]TKUIKit installation guide[/url] to set up the loader first.
-[*]Subscribe to Heroes Have Souls, enable both mods and restart the game.
-[*]Load a campaign. Press [b]Alt+U[/b], search for an officer and explore their connections (filter by Bonds, Family or Hostile, and click any officer to jump to their profile). Open the Journal and filter by faction, family or category (Romance, Conflict, Battle).
+[*]Subscribe to Heroes Have Souls, enable both mods, and restart the game.
+[*]Load a campaign and press [b]Alt+U[/b] to search officers (filter by Bonds, Family, or Hostile; click any officer to jump to their profile) or browse the Journal by faction, family, or category (Romance, Conflict, Battle).
 [/olist]
 
-[b]Want more control?[/b] Open [b]F10 → Heroes Have Souls[/b] in TKManager. Under [b]Simulation[/b], raise the yearly interaction target or set Conflict frequency from Off to High (by default, social rounds run every 7 in-game days). Toggle player sworn or romance prompts separately under [b]Proposals[/b], and switch display language live or hide NPC milestone banners under [b]Interface[/b].
-
-[b]Save-safe history:[/b] Each officer and scenario keeps its own social history, and reloading an earlier save automatically rewinds the Journal, relationships, and pending proposals back to that date.
-
-[b]Updating or removing the mod?[/b] Close the game first. Disabling the mod takes full effect after a restart.
-
-[b]Languages:[/b] English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Tiếng Việt
+[list]
+[*][b]F10 controls:[/b] Open [b]F10 → Heroes Have Souls[/b] in TKManager. Adjust yearly interaction target and Conflict frequency (Off–High; default 7-day rounds) under [b]Simulation[/b], toggle player sworn/romance prompts under [b]Proposals[/b], and switch language live or hide NPC banners under [b]Interface[/b].
+[*][b]Updating or removing:[/b] Close the game first. Disabling the mod takes full effect after a restart.
+[*][b]Languages:[/b] English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Tiếng Việt
+[/list]
 
 [hr][/hr]
 [h2]Current limits & known issues[/h2]
@@ -50,18 +46,21 @@ Each month, eligible officers may swear an oath, confess their feelings or marry
 [*][b]Per-playthrough history isolation:[/b] Separate journal histories even when you start a fresh run with the same officer and scenario.
 [/list]
 
-These features are planned and may change based on player feedback.
+These plans may change based on player feedback—which unexpected friendships, fallouts, or proposals surprised you most in your Journal?
 
-[b]What surprised you in your Journal?[/b]
-Which officers became unlikely friends? Did anyone fall out or make an unexpected proposal? Share your campaign stories and tell me what you'd love to see next.
+[hr][/hr]
+[h2]Open Source & Credits[/h2]
+Heroes Have Souls is open source—feedback, bug reports, and contributions are welcome. Enable [b]Technical details[/b] in the [url=https://hvtk-lab.github.io/game-companion/]Player Guide[/url] to inspect rules, APIs, and source links.
 
-[h2]Open Source[/h2]
-Heroes Have Souls is an open-source project. Feedback, bug reports and contributions are welcome!
+[list]
+[*][url=https://github.com/hvtk-lab/game-bridge]Game Bridge[/url] — in-game BepInEx plugin & UI
+[*][url=https://github.com/hvtk-lab/hero-ai-server]Social Engine[/url] — local social simulation & history database
+[*][url=https://github.com/hvtk-lab/hero-ai-contract]Documentation & Contracts[/url] — architecture specs & wire schemas
+[*][url=https://github.com/hvtk-lab/game-companion]Game Companion[/url] — Player Guide & Workshop assets
+[/list]
 
-[url=https://github.com/hvtk-lab/game-bridge]Game Bridge[/url] · [url=https://github.com/hvtk-lab/hero-ai-server]Social Engine[/url] · [url=https://github.com/hvtk-lab/hero-ai-contract]Documentation & Contracts[/url] · [url=https://github.com/hvtk-lab/game-companion]Game Companion[/url]
-
-Interested in the implementation? Enable [b]Technical details[/b] in the [url=https://hvtk-lab.github.io/game-companion/]Player Guide[/url] to explore the underlying rules, APIs and source code for each mechanic.
-
-[h2]Credits[/h2]
-Compatibility calculations are inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3830591006]Officer Proficiency Growth[/url] by LeeAntonio. Thank you.
-Sworn Bond events are inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3807670765]Swift Bonds (速结良缘)[/url] by PaulGao. Thank you.
+[b]Credits[/b]
+[list]
+[*]Compatibility calculations inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3830591006]Officer Proficiency Growth[/url] by LeeAntonio.
+[*]Sworn Bond events inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3807670765]Swift Bonds (速结良缘)[/url] by PaulGao.
+[/list]
