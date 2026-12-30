@@ -2,13 +2,15 @@
 
 Step-by-step release procedure for the Hero AI Suite (`hero-ai-contract`, `hero-ai-server`, `game-bridge`, and `game-companion`).
 
-Use the [release policy](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md#5-releases), [tag formats](https://github.com/hvtk-lab/.github/blob/main/VERSIONING.md) and [changelog standard](CHANGELOG_STANDARD.md). Work from the named checkout in each step. Track the reviewed commits, independent component tags, verification results and pending approvals on the milestone. A new shared spec can describe future work. Confirm the selected release actually contains each player-facing change.
+Use the [release policy](https://github.com/hvtk-lab/.github/blob/main/WORKFLOW.md#5-releases), [tag formats](https://github.com/hvtk-lab/.github/blob/main/VERSIONING.md) and [changelog standard](CHANGELOG_STANDARD.md). Work from the named checkout in each step. A new shared spec can describe future work. Confirm the selected release actually contains each player-facing change.
+
+Use the [GitHub milestone](https://github.com/hvtk-lab/hero-ai-contract/milestones) description for the release goal, exclusions, exit criteria, pending approvals and final evidence links. Keep acceptance checks, reviewed commits and PRs, test results and in-game QA on each feature issue. Closing the last issue can precede publication. Keep the milestone open through Workshop verification.
 
 ## Phase 0 — Pre-Release QA Gate
 
 - [ ] Identify the milestone PRs in each component. Before tagging each component, confirm its release changes and upstream pin updates have merged into `main`.
 - [ ] Check each release checkout for local edits. Verify the reviewed commit and matching CI result before tagging.
-- [ ] Complete the milestone's manual in-game QA checks and record the tested package and outcome.
+- [ ] Complete the milestone's manual in-game QA checks. Record the tester, tested package, outcome and limitations on each affected feature issue.
 
 ## Phase 1 — Code & Verified GitHub Releases
 
@@ -77,7 +79,7 @@ Use the published bridge release and milestone with the local known issues list.
 Read `game-companion/AGENTS.md` and `docs/CHANGELOG_STANDARD.md`.
 Prepare the English SSOT release update for <Mod Name> `v<X.Y.Z>` using ONLY these inputs:
 - Published GitHub Release `v<X.Y.Z>` in `hvtk-lab/game-bridge` (`gh release view v<X.Y.Z> -R hvtk-lab/game-bridge`), which already contains the cleaned tag-to-tag PR list, compare range, and bundled `hero-ai-server` tag (also read `gh release view` for that `hero-ai-server` tag)
-- Final Milestone Exit Criteria: <link to Milestone Issue>
+- Release scope, exit criteria and verified outcomes from <GitHub milestone URL> and its linked feature issues
 - `workshop/known-issues.md`
 
 Do both steps in English SSOT only, then stop for my review before translating:
@@ -147,5 +149,5 @@ Open a PR in `game-companion`. After the [six-locale Chrome check](../.github/wo
     -SteamContentDirectory "C:\Program Files (x86)\Steam\steamapps\workshop\content\3020510\3855394991"
   ```
 - [ ] After verification succeeds, remove the temporary VDF and staging folder created for this upload. Keep the verified ZIP.
-- [ ] Record any release-specific verification limits on the milestone. Route changed guidance to the owning document.
-- [ ] Check off all remaining Exit Criteria on the Milestone Issue and close it.
+- [ ] Update the milestone description with component tags, verified package, feature map PR, Workshop verification result and any limits. Route changed guidance to the owning document.
+- [ ] Confirm all in-scope issues are resolved, required approvals are recorded and every exit criterion is met. Close the GitHub milestone. If verification fails, leave it open and link the issue tracking the gap.
