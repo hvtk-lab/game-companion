@@ -78,10 +78,18 @@ internal fun Dashboard(client: HttpClient, baseUrl: String) {
                             if (overview.relationships.isEmpty()) item { Text("No relationships recorded yet.") }
                             items(overview.relationships) { relation ->
                                 val metrics = relation.metrics
-                                val label = (relation.specialRole?.name ?: relation.relationLevel?.name ?: "UNACQUAINTED").title()
+                                val bondLabel = relation.bond?.name?.title()
+                                val familyLabel = relation.familyFacts
+                                    .takeIf { it.isNotEmpty() }
+                                    ?.joinToString(", ") { it.code.name.title() }
+                                val subtitleParts = buildList {
+                                    add(bondLabel ?: relation.relationLevel?.name?.title() ?: "Unacquainted")
+                                    if (familyLabel != null) add("Family: $familyLabel")
+                                    add("${metrics.total} points")
+                                }
                                 Entry(
                                     "${relation.heroA.name} & ${relation.heroB.name}",
-                                    "$label · ${metrics.total} points",
+                                    subtitleParts.joinToString(" · "),
                                     "Favor ${metrics.favor} · Respect ${metrics.respect} · " +
                                         "Gratitude ${metrics.gratitude} · Approval ${metrics.approval}",
                                 )
