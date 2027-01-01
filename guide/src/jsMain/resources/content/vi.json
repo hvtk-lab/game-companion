@@ -57,18 +57,19 @@
       "question": "Theo dõi một phe hoặc gia tộc thế nào?",
       "tldr": "Alt+U ghim nhân vật của bạn, hiển thị các kết nối và sự kiện có phân trang của mọi tướng cùng Nhật ký chiến dịch có bộ lọc.",
       "bullets": [
-        "Tra cứu ghim nhân vật chính ở đầu danh sách và hiển thị hai thẻ Kết nối và Sự kiện có phân trang cho mọi tướng, kèm bộ lọc Tất cả, Quan hệ, Gia đình và Thù địch.",
-        "Mục Kết nối hiển thị vai vế gia tộc có chiều (Cha, Mẹ, Con, Anh/Em trai, Chị/Em gái), biểu tượng trạng thái (Đã mất, Không trong cuộc chơi) và bấm để chuyển hồ sơ kèm nút Quay lại.",
-        "Nhật ký lưu tới 200 sự kiện với bộ lọc theo phe, gia tộc và thể loại (Tình cảm, Xung đột, Chiến đấu) cùng chi tiết ngữ cảnh.",
+        "Tra cứu ghim nhân vật chính ở đầu danh sách và hiển thị hai thẻ Quan hệ và Sự kiện có phân trang cho mọi tướng, kèm 6 bộ lọc: Tất cả, Kết giao, Huyết thống, Gia tộc, Phủ đệ và Thù địch. Bộ lọc Phủ đệ chỉ hiển thị các vai trò thuộc phủ đệ cá nhân của bạn.",
+        "Mục Quan hệ hiển thị cả người thân huyết thống, đồng tộc và môn khách ngay cả khi chưa có điểm quan hệ (— nghĩa là chưa có điểm đo được; 0 là điểm 0 đo được thật). Bấm Chi tiết trên từng dòng để xem mọi lý do đi kèm (kể cả nhãn Lịch sử hoặc Lần cuối ghi nhận) mà không rời trang hiện tại.",
+        "Mục Quan hệ hiển thị vai vế có chiều, biểu tượng trạng thái (Đã mất, Chưa xuất hiện) và bấm vào tên tướng để chuyển hồ sơ kèm nút Quay lại.",
+        "Nhật ký lưu tới 200 sự kiện với bộ lọc theo phe, thân quyến và thể loại (Tình duyên, Xung đột, Chiến trận) cùng chi tiết ngữ cảnh.",
         "Tên thành phố và nội dung tự động đổi theo ngôn ngữ hiển thị khi bạn chỉnh tại F10 → Giao diện."
       ],
-      "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Bấm vào bất kỳ kết nối nào để mở ngay hồ sơ của tướng đó.",
-      "badge": "1.4.0",
+      "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Bấm tên tướng để mở hồ sơ, hoặc bấm Chi tiết để xem đồng thời các liên kết huyết thống, gia tộc và phủ đệ.",
+      "badge": "1.5.0",
       "figures": [
         {
           "src": "images/01-01-GroupJournal-LookupPlayer.png",
-          "alt": "Màn hình Tra cứu với nhân vật người chơi được ghim và bộ lọc Kết nối có phân trang.",
-          "caption": "Tra cứu ghim nhân vật của bạn, cho phép lọc kết nối theo Quan hệ, Gia đình hoặc Thù địch và bấm vào từng tướng để xem hồ sơ."
+          "alt": "Màn hình Tra cứu với nhân vật người chơi được ghim và bộ lọc Quan hệ có phân trang.",
+          "caption": "Tra cứu ghim nhân vật của bạn, cho phép lọc theo Kết giao, Huyết thống, Gia tộc, Phủ đệ hoặc Thù địch, xem Chi tiết hoặc bấm vào từng tướng để mở hồ sơ."
         },
         {
           "src": "images/01-04-GroupJournal-JournalMilestone.png",
