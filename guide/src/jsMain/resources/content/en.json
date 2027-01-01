@@ -57,18 +57,19 @@
       "question": "How do I follow a family or faction?",
       "tldr": "Alt+U shows the pinned Player, every officer's paged connections and events, and a filterable campaign Journal.",
       "bullets": [
-        "Lookup pins your character at the top and shows paged Connections and Events tabs for any officer, with All, Bonds, Family and Hostile filters.",
-        "Connections show directed family roles (Father, Mother, Child, Brother, Sister), status icons (Deceased, Not in play) and click-to-inspect navigation with Back.",
+        "Lookup pins your character at the top and shows paged Connections and Events tabs for any officer, with All, Bonds, Family, Clan, Household and Hostile filters. Household shows ties within your personal household only.",
+        "Connections include relatives, clan peers and household retainers even before a score exists (— means no measured score yet; 0 is a measured zero). Open Details on any row to see all supported reasons, including Historical or Last known qualifiers, without leaving the page.",
+        "Connections show directed family roles, status icons (Deceased, Not in play) and click-to-inspect navigation with Back.",
         "The Journal holds up to 200 entries with faction, family and category filters (Romance, Conflict, Battle) plus contextual outcome details.",
         "City names and entries localize automatically when you change the display language under F10 → Interface."
       ],
-      "tryIt": "With Vietnamese names, type Lo Tuc to find Lỗ Túc. Click any connection to jump straight to that officer's profile.",
-      "badge": "1.4.0",
+      "tryIt": "With Vietnamese names, type Lo Tuc to find Lỗ Túc. Click an officer to inspect their profile, or open Details to see overlapping family, clan and household ties.",
+      "badge": "1.5.0",
       "figures": [
         {
           "src": "images/01-01-GroupJournal-LookupPlayer.png",
           "alt": "Lookup view with the Player pinned and paged Connections filters.",
-          "caption": "Lookup pins your character and lets you filter connections by Bonds, Family or Hostile and click any officer to inspect them."
+          "caption": "Lookup pins your character and lets you filter connections by Bonds, Family, Clan, Household or Hostile, inspect Details or click any officer to open their profile."
         },
         {
           "src": "images/01-04-GroupJournal-JournalMilestone.png",
