@@ -59,7 +59,7 @@
       "bullets": [
         "Tra cứu ghim nhân vật chính ở đầu danh sách và hiển thị hai thẻ Quan hệ và Sự kiện có phân trang cho mọi tướng, kèm 6 bộ lọc: Tất cả, Kết giao, Huyết thống, Gia tộc, Phủ đệ và Thù địch. Bộ lọc Phủ đệ chỉ hiển thị các vai trò thuộc phủ đệ cá nhân của bạn.",
         "Mục Quan hệ hiển thị cả người thân huyết thống, đồng tộc và môn khách ngay cả khi chưa có điểm quan hệ (— nghĩa là chưa có điểm đo được; 0 là điểm 0 đo được thật). Bấm Chi tiết trên từng dòng để xem mọi lý do đi kèm (kể cả nhãn Lịch sử hoặc Lần cuối ghi nhận) mà không rời trang hiện tại.",
-        "Mục Quan hệ hiển thị vai vế có chiều, biểu tượng trạng thái (Đã mất, Chưa xuất hiện) và bấm vào tên tướng để chuyển hồ sơ kèm nút Quay lại.",
+        "Mục Quan hệ hiển thị vai vế có chiều, biểu tượng trạng thái (Bạn, Đã mất) và bấm vào tên tướng để chuyển hồ sơ kèm nút Quay lại.",
         "Nhật ký lưu tới 200 sự kiện với bộ lọc theo phe, thân quyến và thể loại (Tình duyên, Xung đột, Chiến trận) cùng chi tiết ngữ cảnh.",
         "Tên thành phố và nội dung tự động đổi theo ngôn ngữ hiển thị khi bạn chỉnh tại F10 → Giao diện."
       ],

@@ -59,7 +59,7 @@
       "bullets": [
         "Lookup pins your character at the top and shows paged Connections and Events tabs for any officer, with All, Bonds, Family, Clan, Household and Hostile filters. Household shows ties within your personal household only.",
         "Connections include relatives, clan peers and household retainers even before a score exists (— means no measured score yet; 0 is a measured zero). Open Details on any row to see all supported reasons, including Historical or Last known qualifiers, without leaving the page.",
-        "Connections show directed family roles, status icons (Deceased, Not in play) and click-to-inspect navigation with Back.",
+        "Connections show directed family roles, status icons (You, Deceased) and click-to-inspect navigation with Back.",
         "The Journal holds up to 200 entries with faction, family and category filters (Romance, Conflict, Battle) plus contextual outcome details.",
         "City names and entries localize automatically when you change the display language under F10 → Interface."
       ],
