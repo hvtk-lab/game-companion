@@ -31,10 +31,12 @@
 - **Behavior:** Officers currently marching on the world map can still be selected for same-province social visits.
 - **Status:** Known minor simulation limitation.
 
-### 6. Extended family, same-clan & in-save kinship edge cases
-- **Behavior:** Direct blood ties listed in the base game's officer table (`Hero.json`) are blocked from Sworn Brotherhood and Romance. However, **extended family** (grandparents, uncles/aunts, cousins, step-parents), **same-clan relatives** without direct parent/child links (e.g., Cao Cao & Cao Ren in `GentryInfo.json`), and **in-save generated children or custom officers** (absent from static `Hero.json`) can currently still form sworn bonds, romance, or trigger Love Rival prompts.
-- **Impact:** Rare immersion-breaking bonds or romantic prompts involving relatives/clanmates (e.g., a Love Rival prompt over a player's own family member).
-- **Status:** Top priority fix for the upcoming **relationship graph** update — expanding kinship, clan, and household (heads & retainers) coverage plus automatic reconciliation for existing saves.
+### 6. Incomplete family records in older campaigns
+
+- **Missing labels** — Some relatives may have no family label after an upgrade if the game no longer reports the connection. A missing label does not prove two officers are unrelated.
+- **Proposal checks** — Conflicting records that could establish a prohibited tie may delay a proposal. Sharing a clan alone is allowed.
+- **Existing bonds** — The mod can remove an invalid sworn bond between related NPCs while preserving their relationship points. Do not assume it will undo every existing bond or marriage.
+- **Future relatives** — If you first update after a character’s birth year, the mod may lack the earlier evidence needed to distinguish a suppressed birth from a death.
 
 ---
 

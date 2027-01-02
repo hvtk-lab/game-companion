@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "serverVersion": "1.3.0",
+  "version": "1.5.0",
+  "serverVersion": "2.0.0",
   "features": {
     "compatibility": {
       "api": "POST /api/v1/events/batch · day_tick",
@@ -46,6 +46,7 @@
     "proposals": {
       "api": "POST /api/v1/events/batch · player_decision",
       "urls": [
+        "hero-ai-server/blob/{serverVersion}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/ProposalEligibility.kt",
         "hero-ai-server/blob/{serverVersion}/src/main/kotlin/io/github/hvtklab/heroai/server/domain/social/feature/milestone/MonthlyMajorEventsProcessor.kt",
         "game-bridge/blob/{version}/src/Hvtk.Bridge.Plugin/Lifecycle/SocialSession.cs"
       ]
@@ -53,6 +54,7 @@
     "journal": {
       "api": "GET / POST /api/v1/social/journal",
       "urls": [
+        "hero-ai-server/blob/{serverVersion}/src/main/kotlin/io/github/hvtklab/heroai/server/service/SocialLookupProjector.kt",
         "game-bridge/blob/{version}/src/Hvtk.Bridge.Plugin/Lifecycle/SocialSession.cs"
       ]
     },

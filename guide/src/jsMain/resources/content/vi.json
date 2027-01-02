@@ -54,22 +54,37 @@
       "id": "journal",
       "group": "start",
       "title": "Tra cứu và Nhật ký",
-      "question": "Theo dõi một phe hoặc gia tộc thế nào?",
+      "question": "Làm sao phân biệt họ hàng và gia thần?",
       "tldr": "Alt+U ghim nhân vật của bạn, hiển thị các kết nối và sự kiện có phân trang của mọi tướng cùng Nhật ký chiến dịch có bộ lọc.",
       "bullets": [
-        "Tra cứu ghim nhân vật chính ở đầu danh sách và hiển thị hai thẻ Quan hệ và Sự kiện có phân trang cho mọi tướng, kèm 6 bộ lọc: Tất cả, Kết giao, Huyết thống, Gia tộc, Phủ đệ và Thù địch. Bộ lọc Phủ đệ chỉ hiển thị các vai trò thuộc phủ đệ cá nhân của bạn.",
-        "Mục Quan hệ hiển thị cả người thân huyết thống, đồng tộc và môn khách ngay cả khi chưa có điểm quan hệ (— nghĩa là chưa có điểm đo được; 0 là điểm 0 đo được thật). Bấm Chi tiết trên từng dòng để xem mọi lý do đi kèm (kể cả nhãn Lịch sử hoặc Lần cuối ghi nhận) mà không rời trang hiện tại.",
-        "Mục Quan hệ hiển thị vai vế có chiều, biểu tượng trạng thái (Bạn, Đã mất) và bấm vào tên tướng để chuyển hồ sơ kèm nút Quay lại.",
+        "Chọn nhân vật được ghim của bạn hoặc một tướng khác. Trong Quan hệ, chọn Huyết thống để tìm họ hàng, Gia tộc để tìm người cùng tộc và Phủ đệ để xem ai phục vụ trong phủ của bạn.",
+        "Một tướng có thể khớp nhiều bộ lọc nhưng chỉ hiện một lần. Nhãn quan hệ thay đổi theo bộ lọc. Mở Chi tiết để xem các liên hệ khác, họ hàng bên nội hay bên ngoại và nhãn Lịch sử hoặc Lần cuối ghi nhận.",
+        "Biểu tượng Bạn chỉ nhân vật của bạn. Dấu † chỉ tướng đã mất. Dấu — nghĩa là chưa ghi nhận điểm, còn 0 là điểm thực tế.",
         "Nhật ký lưu tới 200 sự kiện với bộ lọc theo phe, thân quyến và thể loại (Tình duyên, Xung đột, Chiến trận) cùng chi tiết ngữ cảnh.",
         "Tên thành phố và nội dung tự động đổi theo ngôn ngữ hiển thị khi bạn chỉnh tại F10 → Giao diện."
       ],
-      "tryIt": "Nếu dùng tên Việt, gõ Lo Tuc để tìm Lỗ Túc. Bấm tên tướng để mở hồ sơ, hoặc bấm Chi tiết để xem đồng thời các liên kết huyết thống, gia tộc và phủ đệ.",
+      "tryIt": "Nếu chơi Tào Tháo ở Quan Độ, hãy tra Tào Hồng và tìm Tào Nhân trong Huyết thống. Nếu cả hai cùng phục vụ trong phủ, chuyển sang Phủ đệ. So sánh vai trò anh em họ và đồng liêu trong phủ rồi mở Chi tiết để xem cả hai.",
       "badge": "1.5.0",
       "figures": [
         {
           "src": "images/01-01-GroupJournal-LookupPlayer.png",
           "alt": "Màn hình Tra cứu với nhân vật người chơi được ghim và bộ lọc Quan hệ có phân trang.",
-          "caption": "Tra cứu ghim nhân vật của bạn, cho phép lọc theo Kết giao, Huyết thống, Gia tộc, Phủ đệ hoặc Thù địch, xem Chi tiết hoặc bấm vào từng tướng để mở hồ sơ."
+          "caption": "Tra cứu ghim nhân vật của bạn. Lọc theo Kết giao, Huyết thống, Gia tộc, Phủ đệ hoặc Thù địch, mở Chi tiết hoặc chọn tướng có thể xem rồi nhấn Quay lại."
+        },
+        {
+          "src": "images/01-07-GroupJournal-LookupDetails.png",
+          "alt": "Chi tiết về Tôn Sách và Thái Sử Từ.",
+          "caption": "Xem lời thề kết nghĩa và thông tin gia tộc của hai tướng trong cùng một bảng."
+        },
+        {
+          "src": "images/01-08-GroupJournal-LookupFamily.png",
+          "alt": "Họ hàng của Tôn Sách.",
+          "caption": "Chọn Huyết thống để xem vai vế từng người."
+        },
+        {
+          "src": "images/01-09-GroupJournal-LookupClan.png",
+          "alt": "Gia tộc của Tôn Sách.",
+          "caption": "Chọn Gia tộc để xem người cùng tộc, kể cả khi chưa biết quan hệ huyết thống."
         },
         {
           "src": "images/01-04-GroupJournal-JournalMilestone.png",
@@ -104,7 +119,8 @@
       "tldr": "Một cuộc gặp có thể giúp hai người thân hơn hoặc khiến họ cãi nhau.",
       "bullets": [
         "Hai tướng phải ở cùng châu.",
-        "Mỗi tướng chỉ gặp một người mỗi lượt, mặc định 7 ngày một lượt.",
+        "Mỗi tướng chỉ được thăm một lần mỗi lượt.",
+        "Mặc định mỗi lượt cách nhau 7 ngày.",
         "Khi bạn đi xa, mod tính bù tối đa 8 lượt dựa trên danh sách và vị trí các tướng lúc bạn đến nơi."
       ],
       "tryIt": "Nếu vừa qua lượt ngày 100 rồi đi đến ngày 117, hãy tìm các mục ngày 107 và 114. Lượt kế tiếp là ngày 121.",
@@ -231,11 +247,12 @@
       "question": "Khi nào tướng tỏ tình, kết hôn hoặc kết nghĩa?",
       "tldr": "Trong lượt kiểm tra hằng tháng, lời ngỏ đủ điều kiện gửi đến người chơi được xét thẳng. Các cặp NPC vẫn phải qua bước xét xác suất.",
       "bullets": [
+        "Mod chặn kết nghĩa, tỏ tình và kết hôn mới giữa những người đã xác nhận có chung huyết thống, kể cả anh chị em họ. Cùng tộc hoặc cùng chủ không đủ để chặn lời đề nghị.",
         "Điểm quan hệ cao giúp giảm yêu cầu về độ hợp nhau. Một cặp đủ thân thiết có thể cầu hôn trực tiếp.",
         "Quan hệ hôn nhân hoặc tình cảm được ưu tiên hơn kết nghĩa. Một cặp chỉ có thể giữ một trong hai loại quan hệ."
       ],
       "tryIt": "Kiểm tra công tắc trong Proposals và mục Quan hệ của hai tướng trước khi chờ đến lượt kiểm tra hằng tháng. Xem ngưỡng cơ bản trong Chi tiết kỹ thuật.",
-      "badge": "1.4.0",
+      "badge": "1.5.0",
       "table": {
         "key": "thresholds",
         "head": [
@@ -283,7 +300,7 @@
       "answers": [
         {
           "title": "Vì sao chưa thấy lời ngỏ?",
-          "text": "Kiểm tra công tắc tương ứng trong F10 → Proposals. Cả hai tướng phải có mặt và đã hết thời gian chờ. Tuổi, loại quan hệ, số chỗ kết nghĩa, điểm và độ hợp nhau cũng ảnh hưởng đến điều kiện."
+          "text": "Kiểm tra công tắc tương ứng trong F10 → Proposals. Xem Huyết thống và mở Chi tiết của cặp tướng. Dữ liệu phả hệ mâu thuẫn có thể khiến lời đề nghị bị hoãn. Cả hai tướng phải có mặt và đã hết thời gian chờ. Tuổi, loại quan hệ, số chỗ kết nghĩa, điểm và độ hợp nhau cũng ảnh hưởng đến điều kiện."
         }
       ],
       "searchAliases": [
@@ -298,7 +315,7 @@
       "tldr": "Đánh dấu một tướng là Người thương trong Tra cứu để nhận thông báo tình địch và có lựa chọn Từ chối.",
       "bullets": [
         "Đánh dấu người thương giúp tướng đó đủ điều kiện nhận thông báo tình địch bất kể giới tính hay điểm quan hệ với bạn. Dấu này cũng chặn lời đề nghị kết nghĩa với tướng đó.",
-        "Gia tộc, huynh đệ kết nghĩa và người đã có quan hệ tình cảm với bạn sẽ hiện nhãn quan hệ. Dấu Người thương cũ không còn hợp lệ sẽ tự được xóa.",
+        "Chỉ tướng đang hoạt động mới có thể được đánh dấu. Không thể chọn họ hàng đã xác nhận, anh chị em kết nghĩa hoặc người đã có quan hệ tình cảm với bạn. Mod tự xóa dấu khi không còn hợp lệ.",
         "Nếu không có dấu Người thương, hai người phải khác giới và đã biết giới tính, đồng thời đạt mức Bạn thân, Ý trung nhân, Tình nhân hoặc ít nhất 600 điểm trong game hay mod.",
         "Tin vào lựa chọn của người ấy sẽ so điểm và độ hợp nhau của các đối thủ.",
         "Thách đấu mô phỏng một cuộc so tài.",
@@ -306,12 +323,12 @@
         "Từ chối chặn lời ngỏ của tình địch trong 3 tháng và không trừ điểm quan hệ."
       ],
       "tryIt": "Khi nhận được lời nhắc về tình địch, chọn Tin vào lựa chọn của người ấy rồi xem kết quả trong hồ sơ của tướng.",
-      "badge": "1.4.0",
+      "badge": "1.5.0",
       "figures": [
         {
           "src": "images/01-02-GroupJournal-LookupNPC.png",
-          "alt": "Nút đánh dấu Người thương và nhãn trong Tra cứu.",
-          "caption": "Đánh dấu Người thương trong Tra cứu để theo dõi điểm số, kết nối NPC và sự kiện tình địch."
+          "alt": "Đánh dấu Người thương trong hồ sơ Tôn Sách.",
+          "caption": "Chọn một tướng đủ điều kiện trong Tra cứu để đánh dấu Người thương và theo dõi sự kiện tình địch."
         },
         {
           "src": "images/03-01-GroupRival-Prompt.png",
@@ -413,13 +430,14 @@
         "nhật ký trống không có sự kiện Alt U không mở phím tắt không hoạt động đặt lại cài đặt mất lịch sử log"
       ],
       "referenceBullets": [
-        "Khi tải bản lưu cũ trong 1.4.0, cơ sở dữ liệu chiến dịch tự nâng cấp lên phiên bản lược đồ 9."
+        "Bản 1.5.0 nâng lược đồ cơ sở dữ liệu chiến dịch trên máy lên phiên bản 15. Nhãn huyết thống cũ có thể mất nếu game không còn cung cấp dữ liệu."
       ]
     }
   ],
   "upgrade": {
     "title": "Vừa cập nhật mod?",
     "notes": [
+      "Trong 1.5.0, dùng Gia tộc và Phủ đệ để xem từng loại quan hệ. Hai NPC có họ hàng có thể chấm dứt kết nghĩa không hợp lệ dù điểm vẫn cao. Mở Chi tiết để xem các quan hệ còn lại.",
       "Bản 1.3.0 gom toàn bộ cài đặt mod vào TKManager (F10) và bỏ cấu hình bridge cũ. Từ 1.4.0, F10 → Heroes Have Souls sắp xếp chúng gọn gàng trong bốn tab một trang.",
       "Bản 1.4.0 ghim nhân vật của bạn trong Tra cứu, thêm nút Quay lại và bộ lọc Nhật ký. Mục chiến trận ghi cả hai phe và quân số khi có dữ liệu.",
       "Khi tải bản lưu cũ trong 1.4.0, mod dọn mục tình cảm NPC trùng và đổi nhãn các cặp NPC chưa cưới thành Người thương."
