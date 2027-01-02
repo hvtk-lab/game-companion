@@ -37,6 +37,7 @@
 - **Proposal checks** — Conflicting records that could establish a prohibited tie may delay a proposal. Sharing a clan alone is allowed.
 - **Existing bonds** — The mod can remove an invalid sworn bond between related NPCs while preserving their relationship points. Do not assume it will undo every existing bond or marriage.
 - **Future relatives** — If you first update after a character’s birth year, the mod may lack the earlier evidence needed to distinguish a suppressed birth from a death.
+- **Curated genealogy coverage:** When the base game omits parent records needed to connect cousins or extended relatives, curated historical supplements currently cover the **Cao of Pei** and **Xiahou of Qiao** lines (for example, Cao Cao & Cao Ren). Other clans will be added gradually as gaps turn up. Please leave a comment if you spot missing family links in your campaign.
 
 ---
 
